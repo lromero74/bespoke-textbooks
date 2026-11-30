@@ -4,7 +4,7 @@ Textbooks written for one reader, start to finish. Each book is built around wha
 
 ## The books
 
-- [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) — relativity, from GPS clocks to the edge of the observable universe. Version 11.0.0, 15 chapters, 109 pages, 75 photographs, 16 "Going Deeper" worked-example boxes.
+- [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) — relativity, from GPS clocks to the edge of the observable universe. Version 12.0.0, 16 chapters, 117 pages, 76 photographs, 16 "Going Deeper" worked-example boxes.
 
 ## How a book is built
 
