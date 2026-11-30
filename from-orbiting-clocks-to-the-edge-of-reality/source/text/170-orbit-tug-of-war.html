@@ -1,13 +1,13 @@
 <div class="pagebreak"></div>
-<div class="chapterhead"><div class="kicker">Chapter 8</div><h2 class="chapter">The Relativistic Tug-of-War in Orbit</h2></div>
+<div class="chapterhead"><div class="kicker">Chapter {{N}}</div><h2 class="chapter">The Relativistic Tug-of-War in Orbit</h2></div>
 <div class="intro"><p>Everything so far has been theory. This chapter is where relativity punches a timecard: the clocks in orbit above your head, right now, are running at different rates from the clock on your wall, and if engineers ignored that, your phone would not know where you are. Two effects, one satellite, and a winner that changes with altitude.</p></div>
 <div class="primer"><b class="t">Beginner Primer: Two Effects, One Clock</b><br>
-You now know both rules separately: moving fast slows a clock (Chapter 4), and sitting deep in gravity slows a clock (Chapter 6). An orbiting satellite does both at once &mdash; it races around Earth <i>and</i> sits above the surface in weaker gravity. The two effects pull in opposite directions, and which one wins depends on altitude.</div>
+You now know both rules separately: moving fast slows a clock (Chapter {{ref:moving-clocks}}), and sitting deep in gravity slows a clock (Chapter {{ref:general-relativity}}). An orbiting satellite does both at once &mdash; it races around Earth <i>and</i> sits above the surface in weaker gravity. The two effects pull in opposite directions, and which one wins depends on altitude.</div>
 
 <div class="figure photo hero"><img src="v8photos_small/earth.jpg" alt="Earth from low orbit at sunrise">
-<div class="cap"><b>Figure 8.1:</b> Earth from low orbit at sunrise: the thin blue line of the atmosphere over a sleeping continent. Every clock in this picture &mdash; on the ground and in orbit &mdash; is ticking at a slightly different rate.</div></div>
+<div class="cap"><b>Figure {{F}}:</b> Earth from low orbit at sunrise: the thin blue line of the atmosphere over a sleeping continent. Every clock in this picture &mdash; on the ground and in orbit &mdash; is ticking at a slightly different rate.</div></div>
 
-<h3>8.1 Both speed and gravity slow time down</h3>
+<h3>{{S}} Both speed and gravity slow time down</h3>
 <p>When an object orbits Earth, two separate relativistic effects act on its onboard clock at the exact same time:</p>
 <ul>
 <li><b>Velocity slowdown (Special Relativity):</b> moving rapidly through space causes a clock to tick more slowly than a stationary clock.</li>
@@ -17,8 +17,8 @@ You now know both rules separately: moving fast slows a clock (Chapter 4), and s
 Think of gravity as water resistance slowing down your stride. Standing on Earth's surface is like wading through waist-deep water &mdash; gravity slows your clock noticeably. Climbing into high orbit is like moving into ankle-deep water: the water isn't pushing you forward or "speeding you up," it is simply holding you back less than the deep water on the ground. Meanwhile, running fast through that shallow water (orbital speed) creates its own drag that slows your clock back down.</div>
 
 <div class="figure photo"><img src="v10photos_small/ch08-atomic-clock.jpg" alt="A caesium atomic clock in a laboratory">
-<div class="cap"><b>Figure 8.2:</b> A caesium atomic clock, one of the two kinds (caesium and rubidium) that keep GPS time. Its atoms tick more than 9 billion times a second, steadily enough that a drift of microseconds a day &mdash; the size of the relativistic effects in this chapter &mdash; matters.</div></div>
-<h3>8.2 Low Earth Orbit vs. GPS altitude</h3>
+<div class="cap"><b>Figure {{F}}:</b> A caesium atomic clock, one of the two kinds (caesium and rubidium) that keep GPS time. Its atoms tick more than 9 billion times a second, steadily enough that a drift of microseconds a day &mdash; the size of the relativistic effects in this chapter &mdash; matters.</div></div>
+<h3>{{S}} Low Earth Orbit vs. GPS altitude</h3>
 <p>Which effect wins depends on how high and how fast a spacecraft orbits:</p>
 <ul>
 <li><b>International Space Station (&asymp;408 km altitude):</b> the ISS zips around Earth at &asymp;7.66 km/s (&asymp;17,100 mph). At this low altitude, gravity is still &asymp;90% as strong as on the ground, so high-speed slowdown dominates. Speed slows its clocks by about 28 microseconds per day, altitude speeds them by only about 3.6, so ISS clocks run net slower than Earth clocks by <b>about 25 microseconds per day</b> (28.2 &minus; 3.6 &asymp; 24.6).</li>
@@ -26,13 +26,13 @@ Think of gravity as water resistance slowing down your stride. Standing on Earth
 <li><b>How GPS stays accurate:</b> without relativistic corrections, that 38-microsecond daily drift would add roughly 11 km (7 miles) of navigation error every single day. Engineers tune GPS atomic clocks slightly slow before launch (from 10.23 MHz to 10.22999999543 MHz) and apply software updates for minor orbital wobbles.</li>
 </ul> <div class="deeper"><b class="t">Going Deeper: The GPS Corrections, Worked Out</b><br> Both GPS corrections come from two short calculations. <b>Example 1: Special relativity, the moving clock.</b><br> <b>Setup:</b> v = 3.87 km/s = 3,870 m/s, c = 3 &times; 10<sup>8</sup> m/s. A clock moving at v runs slow by a fraction v&sup2;/2c&sup2;.<br> <b>Work:</b> <div class="worked">fraction = v&sup2;/2c&sup2;<br>&nbsp;&nbsp;= (3,870)&sup2; / (2 &times; (3 &times; 10<sup>8</sup>)&sup2;)<br>&nbsp;&nbsp;= 1.50 &times; 10<sup>7</sup> / 1.8 &times; 10<sup>17</sup><br>&nbsp;&nbsp;= 8.3 &times; 10<sup>&minus;11</sup><br>per day = 8.3 &times; 10<sup>&minus;11</sup> &times; 86,400 s<br>&nbsp;&nbsp;= 7.2 &times; 10<sup>&minus;6</sup> s<br>&nbsp;&nbsp;= <b>7.2 &micro;s slow</b></div> Matching the &minus;7 in this chapter. <b>Example 2: General relativity, the higher clock.</b><br> <b>Setup:</b> R = 6.37 &times; 10<sup>6</sup> m, r = 2.66 &times; 10<sup>7</sup> m, GM = 3.99 &times; 10<sup>14</sup>. A clock higher up runs fast by &Delta;U/c&sup2;, where &Delta;U is the difference in gravitational potential energy per kilogram between the ground and the orbit.<br> <b>Work:</b> <div class="worked">&Delta;U = GM(1/R &minus; 1/r)<br>&nbsp;&nbsp;= 3.99 &times; 10<sup>14</sup> &times; (1/6.37 &times; 10<sup>6</sup> &minus; 1/2.66 &times; 10<sup>7</sup>)<br>&nbsp;&nbsp;= 3.99 &times; 10<sup>14</sup> &times; 1.19 &times; 10<sup>&minus;7</sup><br>&nbsp;&nbsp;= 4.76 &times; 10<sup>7</sup> J/kg<br>&Delta;U/c&sup2; = 4.76 &times; 10<sup>7</sup> / (3 &times; 10<sup>8</sup>)&sup2;<br>&nbsp;&nbsp;= 4.76 &times; 10<sup>7</sup> / 9 &times; 10<sup>16</sup><br>&nbsp;&nbsp;= 5.3 &times; 10<sup>&minus;10</sup><br>per day = 5.3 &times; 10<sup>&minus;10</sup> &times; 86,400 s<br>&nbsp;&nbsp;= 4.58 &times; 10<sup>&minus;5</sup> s<br>&nbsp;&nbsp;= <b>45.7 &micro;s fast</b></div> Matching the +45. Add them: 45.7 &minus; 7.2 = +38.5 microseconds a day, and the factory offset in this chapter follows from exactly that. <b>Try it:</b> the ISS moves at 7.66 km/s. Its special-relativistic slowing is about 28 microseconds a day. Check it with v&sup2;/2c&sup2;.</div>
 <div class="figure photo"><img src="v9photos_small/ch6-gps.jpg" alt="GPS satellites above Earth at night">
-<div class="cap"><b>Figure 8.3:</b> GPS satellites in constellation above Earth. Each one carries an atomic clock that must be corrected for relativity &mdash; without the correction, your position would drift by kilometres every day.</div></div>
+<div class="cap"><b>Figure {{F}}:</b> GPS satellites in constellation above Earth. Each one carries an atomic clock that must be corrected for relativity &mdash; without the correction, your position would drift by kilometres every day.</div></div>
 <div class="figure"><img src="v7figs/fig4-1-clockshift.png" alt="Clock shift versus altitude">
-<div class="cap"><b>Figure 8.4:</b> Comparing reduced gravitational slowdown (green) against orbital velocity slowdown (red) across altitudes. The blue curve shows the net clock shift relative to Earth's surface. The ISS point sits at &minus;25 &micro;s/day.</div></div>
+<div class="cap"><b>Figure {{F}}:</b> Comparing reduced gravitational slowdown (green) against orbital velocity slowdown (red) across altitudes. The blue curve shows the net clock shift relative to Earth's surface. The ISS point sits at &minus;25 &micro;s/day.</div></div>
 
 <div class="figure photo"><img src="v9photos_small/ch6-iss.jpg" alt="The International Space Station above Earth's limb">
-<div class="cap"><b>Figure 8.5:</b> The International Space Station above Earth&rsquo;s limb. Its clocks run slower than yours by about 25 microseconds a day &mdash; motion wins over altitude, down here in low orbit.</div></div>
-<h3>8.3 Why nobody parks GPS at the 1.5&times; "zero-drift" altitude</h3>
+<div class="cap"><b>Figure {{F}}:</b> The International Space Station above Earth&rsquo;s limb. Its clocks run slower than yours by about 25 microseconds a day &mdash; motion wins over altitude, down here in low orbit.</div></div>
+<h3>{{S}} Why nobody parks GPS at the 1.5&times; "zero-drift" altitude</h3>
 <p>At roughly 1.5 times Earth's radius from Earth's centre (&asymp;3,185 km altitude), orbital speed slowdown and reduced gravitational slowdown cancel out completely. Yet almost no operational satellites live there:</p>
 <ul>
 <li><b>Inner Van Allen Radiation Belt:</b> an altitude of &asymp;3,200 km sits dead-centre in Earth's inner radiation belt, where trapped high-energy protons rapidly fry electronics and solar panels.</li>
@@ -40,11 +40,11 @@ Think of gravity as water resistance slowing down your stride. Standing on Earth
 <li><b>Orbital Debris Trap:</b> atmospheric drag is negligible at 3,200 km, so dead hardware stays in orbit for millennia.</li>
 </ul>
 <div class="figure photo"><img src="v10photos_small/ch08-belts.jpg" alt="Earth surrounded by two glowing donut-shaped radiation belts">
-<div class="cap"><b>Figure 8.6:</b> Earth wrapped in its Van Allen radiation belts: an inner belt of trapped protons and an outer belt of electrons, held in place by the magnetic field. The zero-drift altitude sits dead-centre in the inner belt.</div></div>
+<div class="cap"><b>Figure {{F}}:</b> Earth wrapped in its Van Allen radiation belts: an inner belt of trapped protons and an outer belt of electrons, held in place by the magnetic field. The zero-drift altitude sits dead-centre in the inner belt.</div></div>
 <div class="figure"><img src="v7figs/fig4-2-vanallen.png" alt="Van Allen belts and orbital zones">
-<div class="cap"><b>Figure 8.7:</b> Cross-section of Earth's orbital neighbourhood (schematic, not to scale). The 1.5&times; Earth-radius crossover sits inside the hazardous inner Van Allen radiation belt, while GPS, at 20,200 km, flies inside the outer belt itself &mdash; which is why its electronics are radiation-hardened.</div></div>
+<div class="cap"><b>Figure {{F}}:</b> Cross-section of Earth's orbital neighbourhood (schematic, not to scale). The 1.5&times; Earth-radius crossover sits inside the hazardous inner Van Allen radiation belt, while GPS, at 20,200 km, flies inside the outer belt itself &mdash; which is why its electronics are radiation-hardened.</div></div>
 
-<div class="quick"><b class="t">Chapter 8 Quick Check</b><br>
+<div class="quick"><b class="t">Chapter {{N}} Quick Check</b><br>
 <b>Q1:</b> Does weak gravity in high orbit actively "speed up" time, or simply slow it down less than Earth's surface?<br>
 <b>Q2:</b> Why would placing GPS satellites at the 1.5&times; Earth-radius zero-drift altitude be impractical?</div>
 
