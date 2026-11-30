@@ -28,11 +28,8 @@ jobs:
       - name: Source checks (cross-references, images, alt text, Quick Checks, ...)
         run: make check
 
-      - name: Regenerate the line-art figures that have a generator
-        run: make figures
-
-      - name: Figures in the repo match their generators
-        run: git diff --exit-code -- '*.png'
+      - name: Regenerate the line-art figures and compare them with the committed ones
+        run: make figures-check
 
       - name: Build the PDF
         run: make pdf
