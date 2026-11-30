@@ -12,7 +12,7 @@ to something other than its last digit (e.g. 212,000 is rounded to thousands).
 A result that is not found, or is not the correct rounding, is an error.
 """
 import re
-from math import pi, sqrt
+from math import acosh, log, pi, sinh, sqrt
 
 import checklib
 from checklib import Report, build, plain
@@ -153,6 +153,76 @@ def main():
     check("one part in 1e12 of the Earth-Moon distance (mm)", 1e-12 * 384400e6, r"= (0\.38) mm")
     check("one part in 1e12 of Earth's diameter (um)", 1e-12 * 12742e9, r"= (12\.7) µm")
     check("one part in 1e12 of 1.5e11 m (cm)", 1.5e11 * 1e-12 * 100, r"is (15) centimetres", unit=1)
+    # ---- Keeping Time (height corrections)
+    g, day_s = 9.8, 86400.0
+    check("1 km height correction", g * 1000 / c ** 2, r"= (1\.09 × 10\^\(-13\))", any_match=True)
+    check("1 km height correction per day (s)", g * 1000 / c ** 2 * day_s, r"= (9\.4 × 10\^\(-9\)) s")
+    check("1 km height correction per day (ns)", g * 1000 / c ** 2 * day_s * 1e9, r"= (9\.4) nanoseconds")
+    check("1,650 m height correction", g * 1650 / c ** 2, r"= (1\.80 × 10\^\(-13\))")
+    check("1,650 m correction per day (s)", g * 1650 / c ** 2 * day_s, r"= (1\.55 × 10\^\(-8\)) s")
+    check("1,650 m correction per day (ns)", g * 1650 / c ** 2 * day_s * 1e9, r"= (15\.5) nanoseconds")
+    check("height that gains 1 ns per day (try-it answer)", 1e-9 / day_s * c ** 2 / g, r"About (\d+) metres", unit=1)
+    # ---- Journeying to the Stars
+    ly_km, c_true, yr = 9.4607304725808e12, 299792458.0, 365.25 * 86400
+    check("Proxima at Voyager 1's speed (years)", 4.24 * ly_km / 16.9 / yr, r"would take about ([\d,]+) years", unit=1000)
+    check("digits in the chemical-rocket mass ratio", (0.1 * c / 4.5e3) / 2.302585093, r"about ([\d,]+) digits", unit=100)
+    gam2 = 1 / sqrt(1 - 0.2 ** 2)
+    check("gamma at 0.2c", gam2, r"= (1\.02062)\s")
+    check("kinetic energy of a 1 g probe at 0.2c", (gam2 - 1) * 0.001 * c ** 2, r"= (1\.86 × 10\^\(12\)) J")
+    check("that energy in tonnes of TNT", (gam2 - 1) * 0.001 * c ** 2 / 4.184e9, r"about (\d+) tonnes of TNT", unit=10)
+    check("trip time by Earth's clock at 0.2c", 4.24 / 0.2, r"= (21\.2) years")
+    check("trip time by the probe's clock at 0.2c", 4.24 / 0.2 / gam2, r"= (20\.8) years")
+    a_g, d = 9.80665, 4.24 * ly_km * 1000
+    ship = 2 * c_true / a_g * acosh(1 + a_g * d / (2 * c_true ** 2)) / yr
+    earth = 2 * c_true / a_g * sinh(acosh(1 + a_g * d / (2 * c_true ** 2))) / yr
+    check("one-g trip, traveller's years", ship, r"arrive in about ([\d.]+) years of their own time", unit=0.1)
+    check("one-g trip, Earth years", earth, r"while about ([\d.]+) years pass", unit=0.1)
+    check("kinetic energy of a microgram dust grain (kg of TNT)", (gam2 - 1) * 1e-9 * c ** 2 / 4.184e6, r"as much energy as ([\d.]+) kilogram of TNT", unit=0.1)
+    check("signal travel time", 4.24, r"need ([\d.]+) years to come home", unit=0.1)
+    check("question and answer", 2 * 4.24, r"would take ([\d.]+) years", unit=0.1)
+    g5 = 1 / sqrt(1 - 0.25)
+    check("gamma at 0.5c", g5, r"&gamma; = ([\d.]+)\.".replace("&gamma;", "γ") if False else r"γ = (1\.1547)\.")
+    check("trip at 0.5c by Earth's clock (try-it answer)", 4.24 / 0.5, r"takes 4\.24 / 0\.5 = (8\.48) years")
+    check("trip at 0.5c by the probe's clock (try-it answer)", 4.24 / 0.5 / g5, r"= (7\.34) years by the probe")
+    # ---- Quantum Mechanics in Your Pocket
+    E650 = 6.63e-34 * 3e8 / 650e-9
+    check("650 nm photon energy (J)", E650, r"= (3\.06 × 10\^\(-19\)) J\s")
+    check("650 nm photon energy (eV)", E650 / 1.6e-19, r"= (1\.91) eV")
+    lam = 6.63e-34 * 3e8 / (1.12 * 1.6e-19)
+    check("silicon cutoff wavelength (m)", lam, r"= (1\.11 × 10\^\(-6\)) m")
+    check("silicon cutoff wavelength (nm)", lam * 1e9, r"= 1\.11 × 10\^\(-6\) m\s*\n?\s*= ([\d,]+) nm", unit=10)
+    check("MRI frequency at 1.5 tesla (try-it answer)", 42.577 * 1.5, r"(63\.9) MHz")
+    # ---- How Stars Shine and Die
+    mH, mHe = 1.007825, 4.002603
+    check("four hydrogen atoms (u)", 4 * mH, r"= (4\.031300) u")
+    check("mass defect (u)", 4 * mH - mHe, r"= (0\.028697) u")
+    check("mass defect fraction", (4 * mH - mHe) / (4 * mH), r"= (0\.00712)\s")
+    check("mass defect percent", (4 * mH - mHe) / (4 * mH) * 100, r"= (0\.712)% of the mass")
+    check("energy per helium nucleus (MeV)", (4 * mH - mHe) * 931.5, r"= (26\.7) MeV")
+    Es = 0.10 * 1.99e30 * 0.007 * c ** 2
+    check("energy available to the Sun's core", Es, r"= (1\.25 × 10\^\(44\)) J")
+    check("Sun's burning time (s)", Es / 3.83e26, r"= (3\.27 × 10\^\(17\)) s")
+    check("Sun's burning time (billion years)", Es / 3.83e26 / 3.156e7 / 1e9, r"= (10\.4) billion years")
+    Mns = 1.4 * 1.99e30
+    Vns = 4 / 3 * pi * 12000 ** 3
+    check("neutron-star mass (kg)", Mns, r"= (2\.79 × 10\^\(30\)) kg")
+    check("neutron-star volume (m^3)", Vns, r"= (7\.24 × 10\^\(12\)) m³")
+    check("neutron-star density (try-it answer)", Mns / Vns, r"About (3\.85 × 10\^\(17\)) kg/m³")
+    # ---- The First Minutes
+    check("helium mass fraction, n/p = 1/7", 2 * (1 / 7) / (1 + 1 / 7), r"= 2 / 8\s*\n?\s*= (0\.25)")
+    check("neutron decay from 1/6 to 1/7 (s)", 878 * log(7 / 6), r"= (135) s")
+    check("ln(7/6)", log(7 / 6), r"878 × (0\.1542)")
+    check("helium mass fraction, n/p = 1/6 (try-it answer)", 2 * (1 / 6) / (1 + 1 / 6), r"= 2/7 = (0\.286)")
+    # ---- The Arrow of Time
+    from math import comb
+    check("ways to get 50 heads in 100 coins", comb(100, 50), r"= 100! / \(50! 50!\) = (1\.01 × 10\^\(29\))")
+    check("outcomes of 100 coins", 2 ** 100, r"2\^\(100\) = (1\.27 × 10\^\(30\))")
+    check("probability of exactly 50 heads", comb(100, 50) / 2 ** 100, r"= (0\.0796)", any_match=True)
+    check("probability of all heads", 1 / 2 ** 100, r"= (7\.9 × 10\^\(-31\))")
+    check("ln of the 50-heads microstates", log(comb(100, 50)), r"× (66\.8)")
+    check("entropy of the even split (J/K)", 1.38e-23 * log(comb(100, 50)), r"= (9\.2 × 10\^\(-22\)) J/K")
+    check("black-hole entropy over k (try-it answer)", 4 * pi * G * 1.99e30 ** 2 / (hbar * c), r"= (1\.05 × 10\^\(77\))\.")
+
     # ---- generic: every "X km/s (≈Y mph)" pair in the book
     for m in re.finditer(r"(\d+(?:\.\d+)?) km/s \(≈?([\d,]+) mph\)", text):
         kms, mph = float(m.group(1)), float(m.group(2).replace(",", ""))

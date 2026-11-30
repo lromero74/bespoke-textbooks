@@ -236,10 +236,11 @@ def check_text(full, raw):
             R.err(f"unbalanced parentheses: ...{t[:90]!r}")
         if t.count("“") != t.count("”"):
             R.err(f"unbalanced curly double quotes: ...{t[:90]!r}")
-    flat = re.sub(r"\s+", " ", plain(body))
-    for m in re.finditer(r"\b([A-Za-z]{2,})\s+\1\b", flat, flags=re.I):
-        if m.group(1).lower() not in ("that", "had"):
-            R.err(f"doubled word '{m.group(0)}': ...{flat[max(0, m.start() - 40):m.end() + 40]!r}")
+    for line in plain(body).splitlines():          # within one block of text, never across a heading and its paragraph
+        flat = re.sub(r"\s+", " ", line)
+        for m in re.finditer(r"\b([A-Za-z]{2,}) \1\b", flat, flags=re.I):
+            if m.group(1).lower() not in ("that", "had"):
+                R.err(f"doubled word '{m.group(0)}': ...{flat[max(0, m.start() - 40):m.end() + 40]!r}")
     # prose pointing at figures
     labels = set(re.findall(r'<b id="fig-[\d-]+">Figure ([\d.]+):', full))
     prose = re.sub(r'<b id="fig-[\d-]+">Figure [\d.]+:</b>', "", re.sub(r'<table class="toc.*?</table>', "", body, flags=re.S))

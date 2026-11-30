@@ -57,6 +57,8 @@ li { margin: 4pt 0; }
 .analogy b.t { color: #1d4ed8; }
 .warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
 .warn b.t { color: #92400e; }
+.myth { background: #fdf2f8; border: 1px solid #f9a8d4; border-left: 4px solid #be185d; border-radius: 6px; padding: 10px 12px; margin: 12px 0; font-size: 10pt; line-height: 1.45; break-inside: avoid; font-family: "DejaVu Sans", sans-serif; }
+.myth b.t { color: #9d174d; }
 .quick { background: #f5f3ff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 10px 12px; margin: 12px 0; page-break-inside: avoid; }
 .deeper { background: #fefce8; border: 1px solid #facc15; border-left: 4px solid #a16207; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
 .deeper b.t { color: #854d0e; }
@@ -106,3 +108,7 @@ a { color: inherit; text-decoration: none; }
 .ref { font-family: "DejaVu Sans", sans-serif; font-size: 8.8pt; line-height: 1.4; margin: 3pt 0; padding-left: 26pt; text-indent: -26pt; break-inside: avoid; }
 .refnum { display: inline-block; width: 22pt; text-indent: 0; font-weight: bold; color: #475569; }
 .ref a.doi { color: #1d4ed8; word-break: break-all; }
+
+table.timeline { break-inside: auto; }
+table.timeline tr { break-inside: avoid; }
+table.timeline td:first-child { width: 4.6em; font-weight: bold; white-space: nowrap; }

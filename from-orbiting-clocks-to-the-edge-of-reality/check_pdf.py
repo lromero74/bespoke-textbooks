@@ -249,6 +249,10 @@ def main():
     if bib and [int(x) for x in bib] != list(range(1, len(bib) + 1)):
         R.err("bibliography numbering is not 1..N in order")
 
+    for readme in (HERE / "README.md", HERE.parent / "README.md"):
+        for m in re.finditer(r"(\d+) pages", readme.read_text(encoding="utf8")):
+            if int(m.group(1)) != n:
+                R.err(f"{readme.relative_to(HERE.parent)} says {m.group(0)!r} but the PDF has {n} pages")
     R.finish(f"{n} pages, {len(parts)} parts, {internal} internal + {ext} external links, {len(figs)} figures located")
 
 
