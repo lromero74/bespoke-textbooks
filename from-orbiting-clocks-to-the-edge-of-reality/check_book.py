@@ -58,6 +58,11 @@ for f in files:
     if not re.search(r"<b>Ch %d:</b>" % n, text):
         err(f"chapter {n} ({f.name}): no '<b>Ch {n}:</b>' entry in the answer key")
 
+# --- licenses present
+for lic in ("LICENSE", "LICENSE-CONTENT.txt"):
+    if not (HERE.parent / lic).is_file():
+        err(f"missing {lic} at the repository root")
+
 # --- required front-matter content
 if "AI-generated content" not in text:
     err("the AI-generation disclaimer is missing from the front matter")

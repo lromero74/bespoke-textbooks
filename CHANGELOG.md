@@ -8,8 +8,9 @@ printed in the book (see each book's README).
   by the build (no hand renumbering); the Contents is generated; images live in one
   `images/{photos,figures}` tree named by topic; fonts are bundled; dependencies are pinned;
   `make setup / check / pdf / figures`; `check_book.py` source checks; provenance record.
+- License: CC BY-NC-SA 4.0 for the books, MIT for the build code.
 - Still to do: generator scripts for the 13 line-art figures that have none (see
-  `source/images/PROVENANCE.md`); license; arrow-of-time chapter, appendices generated from
+  `source/images/PROVENANCE.md`); arrow-of-time chapter, appendices generated from
   the text, misconception boxes.
 
 ## [12.0.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality)

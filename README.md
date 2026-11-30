@@ -28,6 +28,17 @@ See [`from-orbiting-clocks-to-the-edge-of-reality/source/BUILD.md`](from-orbitin
 for how a book's source is organised (one file per chapter, numbering done by the build) and
 [`CHANGELOG.md`](CHANGELOG.md) for what changed in each version.
 
+## License
+
+- **The books** (chapter text, glossary, answer keys, photographs, line-art figures and the
+  built PDFs) are licensed [CC BY-NC-SA 4.0](LICENSE-CONTENT.txt): share and adapt with
+  credit, non-commercially, under the same license.
+- **The build code** (`build.py`, `check_book.py`, `check_version.sh`, `figures-src/*.py`,
+  the `Makefile` and the CI workflow) is licensed [MIT](LICENSE).
+- The bundled DejaVu fonts keep their own free license (`source/fonts/LICENSE-DejaVu.txt`).
+- Much of the content is AI-generated (below). Where AI output carries no copyright in your
+  jurisdiction there is nothing to license; the licenses apply to the extent rights exist.
+
 ## About this content
 
 The books are AI-generated: several models (Muse, Claude, Gemini) wrote them and reviewed and
