@@ -24,8 +24,9 @@ class Sandbox:
 
     def __init__(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="bookcheck-"))
-        for f in ("LICENSE", "LICENSE-CONTENT.txt"):
+        for f in ("LICENSE", "LICENSE-CONTENT.txt", "CHANGELOG.md", "README.md"):
             shutil.copy(ROOT / f, self.tmp / f)
+        shutil.copytree(ROOT / "tools", self.tmp / "tools")
         self.book = self.tmp / BOOK.name
         shutil.copytree(BOOK, self.book, ignore=shutil.ignore_patterns("*.pdf", "book.html", "__pycache__", "tests", ".figs-orig"))
         self.text = self.book / "source" / "text"
@@ -144,6 +145,24 @@ class SourceChecks(CheckTests):
     def test_missing_license(self):
         (self.sb.tmp / "LICENSE-CONTENT.txt").unlink()
         self.fails("check_book.py", "missing LICENSE-CONTENT.txt")
+
+    # ---- references to position in the book
+    def test_relative_chapter_reference(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>We turn to this in the next chapter. ", 1)
+        self.fails("check_book.py", "goes stale when chapters are added")
+
+    def test_stale_final_chapter_claim(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>That is the final chapter's job. ", 1)
+        self.fails("check_book.py", "says 'final/closing chapter'")
+
+    def test_release_without_changelog_entry(self):
+        p = self.sb.tmp / "CHANGELOG.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("## [" + (self.sb.book / "VERSION").read_text().strip() + "]", "## [0.0.0]"), encoding="utf-8")
+        self.fails("check_book.py", "has no entry for the current version")
+
+    def test_readme_count_out_of_date(self):
+        self.sb.edit("README.md", "16 chapters", "3 chapters")
+        self.fails("check_book.py", "but the book has")
 
     # ---- numbers
     def test_wrong_rounding_of_a_worked_example(self):

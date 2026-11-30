@@ -85,7 +85,7 @@ def apply_override(key, entry, spec):
     needle = ov["requires_title_contains"]
     if needle.lower() not in entry["title"].lower() and needle.lower() not in ov.get("title", "").lower():
         raise RuntimeError(f"override for {key} no longer matches the fetched record")
-    for field in ("authors", "title", "container"):
+    for field in ("authors", "title", "container", "year", "volume"):
         if field in ov:
             entry[field] = ov[field]
     entry["override_reason"] = ov["reason"]

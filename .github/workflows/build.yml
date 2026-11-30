@@ -46,12 +46,17 @@ jobs:
           name: textbook-pdf
           path: from-orbiting-clocks-to-the-edge-of-reality/From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf
 
-      - name: Attach the PDF to the GitHub Release (tags only)
+      - name: Publish the GitHub Release with its changes and the PDF (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           PDF=from-orbiting-clocks-to-the-edge-of-reality/From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
-            && gh release upload "$GITHUB_REF_NAME" "$PDF" --clobber \
-            || gh release create "$GITHUB_REF_NAME" "$PDF" --title "$GITHUB_REF_NAME" --generate-notes
+          # the notes come from CHANGELOG.md; this fails (and no release is made) if the version has no entry
+          python3 tools/release_notes.py "${GITHUB_REF_NAME#v}" > release-notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.md
+            gh release upload "$GITHUB_REF_NAME" "$PDF" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$PDF" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+          fi

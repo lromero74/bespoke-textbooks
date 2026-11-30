@@ -485,5 +485,360 @@
    "reason": "Crossref's title contains MathML that flattens to 'K 2 0'; restored as K₂⁰ (K-two-zero meson)",
    "requires_title_contains": "Decay of the K"
   }
+ },
+ "essen-parry-1955": {
+  "doi": "10.1038/176280a0",
+  "anchors": [
+   "Essen"
+  ],
+  "tier": "primary"
+ },
+ "dimarcq-2024": {
+  "doi": "10.1088/1681-7575/ad17d2",
+  "anchors": [
+   "optical clocks",
+   "redefin"
+  ],
+  "tier": "primary"
+ },
+ "kervella-2017": {
+  "doi": "10.1051/0004-6361/201629930",
+  "anchors": [
+   "Proxima"
+  ],
+  "tier": "primary"
+ },
+ "anglada-2016": {
+  "doi": "10.1038/nature19106",
+  "anchors": [
+   "Proxima b"
+  ],
+  "tier": "primary"
+ },
+ "marx-1966": {
+  "doi": "10.1038/211022a0",
+  "anchors": [
+   "Marx"
+  ],
+  "tier": "primary"
+ },
+ "parkin-2018": {
+  "doi": "10.1016/j.actaastro.2018.08.035",
+  "anchors": [
+   "Starshot"
+  ],
+  "tier": "primary"
+ },
+ "bardeen-brattain-1948": {
+  "doi": "10.1103/PhysRev.74.230",
+  "anchors": [
+   "Bardeen"
+  ],
+  "tier": "primary"
+ },
+ "maiman-1960": {
+  "doi": "10.1038/187493a0",
+  "anchors": [
+   "Maiman"
+  ],
+  "tier": "primary"
+ },
+ "fowler-nordheim-1928": {
+  "doi": "10.1098/rspa.1928.0091",
+  "anchors": [
+   "Fowler"
+  ],
+  "tier": "primary"
+ },
+ "gamow-1928": {
+  "doi": "10.1007/BF01343196",
+  "anchors": [
+   "Gamow"
+  ],
+  "tier": "primary",
+  "override": {
+   "container": "Zeitschrift für Physik",
+   "reason": "Crossref's record has a corrupted character (U+FFFD) where 'ü' belongs",
+   "requires_title_contains": "Quantentheorie des Atomkernes"
+  }
+ },
+ "lauterbur-1973": {
+  "doi": "10.1038/242190a0",
+  "anchors": [
+   "Lauterbur"
+  ],
+  "tier": "primary"
+ },
+ "arute-2019": {
+  "doi": "10.1038/s41586-019-1666-5",
+  "anchors": [
+   "Google",
+   "53"
+  ],
+  "tier": "primary"
+ },
+ "pan-zhang-2022": {
+  "doi": "10.1103/PhysRevLett.129.090502",
+  "anchors": [
+   "classical"
+  ],
+  "tier": "primary"
+ },
+ "shor-1994": {
+  "doi": "10.1109/SFCS.1994.365700",
+  "anchors": [
+   "Shor"
+  ],
+  "tier": "primary",
+  "override": {
+   "year": 1994,
+   "reason": "Crossref's record has no publication date; the paper is in the proceedings of the 35th Annual Symposium on Foundations of Computer Science, held in 1994",
+   "requires_title_contains": "discrete logarithms"
+  }
+ },
+ "ekert-1991": {
+  "doi": "10.1103/PhysRevLett.67.661",
+  "anchors": [
+   "Ekert"
+  ],
+  "tier": "primary"
+ },
+ "bethe-1939": {
+  "doi": "10.1103/PhysRev.55.434",
+  "anchors": [
+   "Bethe"
+  ],
+  "tier": "primary"
+ },
+ "borexino-2018": {
+  "doi": "10.1038/s41586-018-0624-y",
+  "anchors": [
+   "Borexino"
+  ],
+  "tier": "primary"
+ },
+ "connelly-2012": {
+  "doi": "10.1126/science.1226919",
+  "anchors": [
+   "4.57",
+   "4.6 billion"
+  ],
+  "tier": "primary"
+ },
+ "chandrasekhar-1931": {
+  "doi": "10.1086/143324",
+  "anchors": [
+   "Chandrasekhar"
+  ],
+  "tier": "primary"
+ },
+ "chadwick-1932": {
+  "doi": "10.1038/129312a0",
+  "anchors": [
+   "Chadwick"
+  ],
+  "tier": "primary"
+ },
+ "hewish-1968": {
+  "doi": "10.1038/217709a0",
+  "anchors": [
+   "pulsar"
+  ],
+  "tier": "primary"
+ },
+ "miller-2019": {
+  "doi": "10.3847/2041-8213/ab50c5",
+  "anchors": [
+   "kilometres"
+  ],
+  "tier": "primary"
+ },
+ "hirata-1987": {
+  "doi": "10.1103/PhysRevLett.58.1490",
+  "anchors": [
+   "1987A"
+  ],
+  "tier": "primary"
+ },
+ "bbfh-1957": {
+  "doi": "10.1103/RevModPhys.29.547",
+  "anchors": [
+   "Burbidge"
+  ],
+  "tier": "primary"
+ },
+ "kasen-2017": {
+  "doi": "10.1038/nature24453",
+  "anchors": [
+   "neutron-star"
+  ],
+  "tier": "primary"
+ },
+ "alpher-1948": {
+  "doi": "10.1103/PhysRev.73.803",
+  "anchors": [
+   "Alpher"
+  ],
+  "tier": "primary"
+ },
+ "gonzalez-2021": {
+  "doi": "10.1103/PhysRevLett.127.162501",
+  "anchors": [
+   "neutron"
+  ],
+  "tier": "primary"
+ },
+ "izotov-2014": {
+  "doi": "10.1093/mnras/stu1771",
+  "anchors": [
+   "helium"
+  ],
+  "tier": "primary"
+ },
+ "cooke-2018": {
+  "doi": "10.3847/1538-4357/aaab53",
+  "anchors": [
+   "deuterium"
+  ],
+  "tier": "primary"
+ },
+ "guth-1981": {
+  "doi": "10.1103/PhysRevD.23.347",
+  "anchors": [
+   "Guth"
+  ],
+  "tier": "primary"
+ },
+ "linde-1982": {
+  "doi": "10.1016/0370-2693(82)91219-9",
+  "anchors": [
+   "Linde"
+  ],
+  "tier": "primary"
+ },
+ "albrecht-steinhardt-1982": {
+  "doi": "10.1103/PhysRevLett.48.1220",
+  "anchors": [
+   "Steinhardt"
+  ],
+  "tier": "primary"
+ },
+ "planck-2018-inflation": {
+  "doi": "10.1051/0004-6361/201833887",
+  "anchors": [
+   "inflation"
+  ],
+  "tier": "primary"
+ },
+ "bicep-keck-2021": {
+  "doi": "10.1103/PhysRevLett.127.151301",
+  "anchors": [
+   "gravitational waves"
+  ],
+  "tier": "primary"
+ },
+ "clausius-1865": {
+  "doi": "10.1002/andp.18652010702",
+  "anchors": [
+   "Clausius"
+  ],
+  "tier": "primary"
+ },
+ "boltzmann-1877": {
+  "doi": "10.3390/e17041971",
+  "anchors": [
+   "Boltzmann"
+  ],
+  "tier": "primary"
+ },
+ "cplear-1998": {
+  "doi": "10.1016/S0370-2693(98)01356-2",
+  "anchors": [
+   "kaon"
+  ],
+  "tier": "primary"
+ },
+ "babar-2012": {
+  "doi": "10.1103/PhysRevLett.109.211801",
+  "anchors": [
+   "B meson"
+  ],
+  "tier": "primary"
+ },
+ "bekenstein-1973": {
+  "doi": "10.1103/PhysRevD.7.2333",
+  "anchors": [
+   "Bekenstein"
+  ],
+  "tier": "primary"
+ },
+ "iers-leap-seconds": {
+  "url": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat",
+  "must_contain": [
+   "1972",
+   "2017",
+   "TAI-UTC"
+  ],
+  "publisher": "International Earth Rotation and Reference Systems Service (IERS)",
+  "display_title": "Leap_Second.dat: table of TAI-UTC",
+  "anchors": [
+   "leap second"
+  ],
+  "tier": "official"
+ },
+ "nist-gamma-p": {
+  "url": "https://physics.nist.gov/cgi-bin/cuu/Value?gammapbar",
+  "must_contain": [
+   "42.577"
+  ],
+  "publisher": "NIST, CODATA recommended values",
+  "display_title": "Proton gyromagnetic ratio over 2 pi",
+  "anchors": [
+   "42.577",
+   "MRI"
+  ],
+  "tier": "official"
+ },
+ "cyburt-2016": {
+  "doi": "10.1103/RevModPhys.88.015004",
+  "anchors": [
+   "lithium"
+  ],
+  "tier": "review",
+  "seek_primary": {
+   "queries": [
+    "primordial lithium-7 problem big bang nucleosynthesis predicted observed abundance discrepancy"
+   ],
+   "rejected": [],
+   "note": "Used only for the statement that the lithium-7 discrepancy is unresolved; a review is the right kind of source for the state of an open problem."
+  }
+ },
+ "cgpm-2026-res5": {
+  "url": "https://www.bipm.org/en/cgpm-2026/resolution-5",
+  "must_contain": [
+   "continuous UTC will become effective",
+   "UT1"
+  ],
+  "publisher": "Bureau International des Poids et Mesures (BIPM)",
+  "display_title": "Resolution 5 of the 28th CGPM (2026): On the use and future development of UTC",
+  "anchors": [
+   "leap second",
+   "2027"
+  ],
+  "tier": "official"
+ },
+ "cgpm-2026-res4": {
+  "url": "https://www.bipm.org/en/cgpm-2026/resolution-4",
+  "must_contain": [
+   "optical frequency standards",
+   "2030"
+  ],
+  "publisher": "Bureau International des Poids et Mesures (BIPM)",
+  "display_title": "Resolution 4 of the 28th CGPM (2026): On the future redefinition of the second",
+  "anchors": [
+   "2030",
+   "redefin"
+  ],
+  "tier": "official"
  }
 }

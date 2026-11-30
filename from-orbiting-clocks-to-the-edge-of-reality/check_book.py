@@ -71,6 +71,12 @@ def check_structure(files, numbers, letters, raw):
         for m in re.finditer(r"Appendix [A-Z]\b(?! &mdash;)", text):
             if "<h2" not in text[max(0, m.start() - 20):m.start()]:
                 R.err(f"{name}: hand-typed appendix letter '{m.group(0)}' (use {{{{aref:slug}}}})")
+        last = max(numbers.values())
+        for m in re.finditer(r"\b(next chapter|previous chapter|preceding chapter|following chapter|last chapter|earlier chapter|later chapter|"
+                             r"first half|second half|opening chapter)\b", text, flags=re.I):
+            R.err(f"{name}: relative position '{m.group(0)}' goes stale when chapters are added (name the chapter: Chapter {{{{ref:slug}}}})")
+        if re.search(r"\b(final|closing) chapter\b", text, flags=re.I) and numbers.get(build.slug_of(f)) != last:
+            R.err(f"{name}: says 'final/closing chapter' but it is not the last chapter")
         bal = Balance()
         bal.feed(re.sub(r"<!DOCTYPE[^>]*>", "", text))
         for p in bal.problems[:3]:
@@ -243,6 +249,30 @@ def check_text(full, raw):
 
 
 # ------------------------------------------------------------------------------------ front
+def check_counts(full, numbers):
+    """The READMEs state counts about the book; they must match what the book really contains."""
+    photos = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/photos/" in s})
+    figs = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/figures/" in s})
+    for readme in (HERE / "README.md", HERE.parent / "README.md"):
+        t = readme.read_text(encoding="utf8")
+        for pat, actual, what in ((r"(\d+) chapters", len(numbers), "chapters"), (r"(\d+) photographs", photos, "photographs"),
+                                  (r"(\d+) line diagrams", figs, "line diagrams")):
+            for m in re.finditer(pat, t):
+                if int(m.group(1)) != actual:
+                    R.err(f"{readme.relative_to(HERE.parent)} says {m.group(0)!r} but the book has {actual} {what}")
+        for m in re.finditer(r"Version (\d+\.\d+\.\d+)", t):
+            if m.group(1) != (HERE / "VERSION").read_text().strip():
+                R.err(f"{readme.relative_to(HERE.parent)} says Version {m.group(1)} but VERSION is {(HERE / 'VERSION').read_text().strip()}")
+
+
+def check_changelog():
+    """Every version needs a CHANGELOG entry: it becomes the release notes, so a release can never omit its changes."""
+    version = (HERE / "VERSION").read_text().strip()
+    r = subprocess.run([sys.executable, str(HERE.parent / "tools" / "release_notes.py"), version], capture_output=True, text=True)
+    if r.returncode != 0:
+        R.err(f"CHANGELOG.md has no entry for the current version {version}: {r.stderr.strip()}")
+
+
 def check_front(full):
     for lic in ("LICENSE", "LICENSE-CONTENT.txt"):
         if not (HERE.parent / lic).is_file():
@@ -265,6 +295,8 @@ def main():
     check_images(full)
     check_citations(files, numbers, letters, raw)
     check_text(full, raw)
+    check_counts(full, numbers)
+    check_changelog()
     check_front(full)
     R.finish(f"{len(numbers)} chapters, {len(letters)} appendices, {len(re.findall('<img ', full))} images, "
              f"{len(re.findall('class=\"cite\"', full))} citation markers")

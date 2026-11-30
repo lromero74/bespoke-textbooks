@@ -20,7 +20,7 @@ or a page is filled in here; nothing is renumbered by hand:
     {{cite:key,...}} numbered citation(s) [n]; numbers follow first appearance in the book
     {{BIBLIOGRAPHY}} the cited sources, formatted from bib/lock.json only
     {{TOC}} {{LOF}}  Contents and List of Figures (page numbers are resolved by the PDF engine)
-    {{STYLE}} {{VERSION}}
+    {{STYLE}} {{VERSION}}   {{COUNT:photos}} {{COUNT:figures}} {{COUNT:chapters}} (measured)
 
 Needs: weasyprint and pdftotext (poppler); see ../requirements.txt.
 Output: ../From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf (book.html is generated, git-ignored).
@@ -208,6 +208,11 @@ def assemble(body_start=None):
     css = css.replace("/*BODYSTART*/", f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else "")
     text = text.replace("{{STYLE}}", css)
     text = text.replace("{{VERSION}}", (SRC.parent / "VERSION").read_text().strip())
+    # counts the book states about itself are measured, never typed
+    srcs = set(re.findall(r'<img src="([^"]+)"', text))
+    text = text.replace("{{COUNT:photos}}", str(sum(1 for s in srcs if "/photos/" in s)))
+    text = text.replace("{{COUNT:figures}}", str(sum(1 for s in srcs if "/figures/" in s)))
+    text = text.replace("{{COUNT:chapters}}", str(len(numbers)))
     text = re.sub(r"\{\{aref:([a-z0-9-]+)\}\}", lambda m: f'<a class="xref" href="#app-{m.group(1)}">{letters[m.group(1)]}</a>', text)
     # answer-key labels stay plain; every other chapter reference becomes a link
     text = re.sub(r"<b>Ch \{\{ref:([a-z0-9-]+)\}\}",
