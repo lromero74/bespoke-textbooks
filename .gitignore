@@ -1,5 +1,7 @@
 # generated
 book.html
+# built PDFs are CI release assets, not tracked (see README / CHANGELOG)
+*.pdf
 __pycache__/
 *.pyc
 .venv/

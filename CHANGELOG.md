@@ -4,6 +4,7 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book (see each book's README).
 
 ## [Unreleased]
+- The built PDF is no longer tracked in git; CI builds it and attaches it to the GitHub Release for each version tag (earlier PDFs remain in git history).
 - Build and repository structure: chapters, sections, figures and cross-references are numbered
   by the build (no hand renumbering); the Contents is generated; images live in one
   `images/{photos,figures}` tree named by topic; fonts are bundled; dependencies are pinned;
