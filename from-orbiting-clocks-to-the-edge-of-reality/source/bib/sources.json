@@ -814,8 +814,61 @@
    "queries": [
     "primordial lithium-7 problem big bang nucleosynthesis predicted observed abundance discrepancy"
    ],
-   "rejected": [],
-   "note": "Used only for the statement that the lithium-7 discrepancy is unresolved; a review is the right kind of source for the state of an open problem."
+   "rejected": [
+    {
+     "doi": "10.1103/physrevd.78.083010",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1134/s1063776119040058",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1016/j.astropartphys.2024.102995",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1086/511028",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1103/physrevd.111.063508",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1007/s41365-024-01423-3",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1142/9789812816931_0005",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "doi": "10.1007/978-94-009-6487-7_4",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "url": "inspire:698728",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "url": "inspire:1646651",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "url": "inspire:1813679",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "url": "inspire:1751491",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    },
+    {
+     "url": "inspire:1680945",
+     "reason": "reviewed 2026-11-30 by title and abstract: proposed explanations of the lithium problem (catalysed nucleosynthesis, scalar-tensor gravity, primordial black holes, non-thermal cosmic rays), nuclear reaction-rate studies and reviews; none is a more primary account of the predicted-versus-observed discrepancy, which is now cited to Cyburt, Fields and Olive 2008"
+    }
+   ],
+   "note": "The size of the predicted-versus-observed gap is cited to the primary paper (Cyburt, Fields and Olive 2008). This review is kept only for the statement that the problem is still unresolved, a claim about the state of a field that no single primary paper can make."
   }
  },
  "cgpm-2026-res5": {
@@ -850,6 +903,13 @@
   "doi": "10.1098/rsta.1995.0028",
   "anchors": [
    "milliseconds"
+  ],
+  "tier": "primary"
+ },
+ "cyburt-2008": {
+  "doi": "10.1088/1475-7516/2008/11/012",
+  "anchors": [
+   "lithium"
   ],
   "tier": "primary"
  }

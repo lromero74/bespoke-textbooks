@@ -4,7 +4,7 @@ Everything in this folder is committed as a **source asset**; the build never re
 That is what lets anyone who clones the repo rebuild the same book. This file says honestly
 where each kind of image came from and what can and cannot be regenerated.
 
-## Photographs (photos/, 76 images)
+## Photographs (photos/, 83 images)
 
 All photographs in the book are AI-generated illustrations (the book says so to readers).
 They cannot be regenerated: image generation is not deterministic, and for 75 of the 76 the
@@ -33,9 +33,21 @@ No other edits. No text, people, or watermarks in the image.
 Suggested credit line: "Chapter art: AI-generated illustration."
 ```
 
-## Line-art figures (figures/, 16 images)
 
-**Reproducible (5):** `atomic-clock-loop.png`, `bell-setup.png`, `lensing-geometry.png`, `gamma.png`, `assist.png`.
+### Version 13.0.0 hero photographs (AI-generated; recorded by the Muse seat, 2026-11-30)
+
+All six were made with the session's image-generation tool (the "Nano Banana" image model) from a text prompt; none is a photograph or derived from one. Each was resized to 900x600 with no other edits. Prompts, verbatim:
+
+- `photos/precision-clocks.jpg`: "Wide photograph of a precision timekeeping laboratory at night: atomic clock racks with glowing indicators and a large wall display of world time zones, a tall window revealing a starry observatory sky with a telescope dome silhouette, photorealistic, no people, no readable text, no watermark"
+- `photos/light-sail.jpg`: "Wide cinematic view of a tiny mirror-bright light sail spacecraft riding a faint blue laser beam from far below, a single brilliant distant star ahead in a dark starfield, sense of immense scale and speed, photorealistic space art, no people, no text, no watermark"
+- `photos/silicon-chip.jpg`: "Extreme close-up photograph of a silicon computer chip surface, glowing copper circuit traces and transistor structures catching blue and gold light, shallow depth of field, dark background, photorealistic macro photography, no people, no readable text, no watermark"
+- `photos/stellar-nursery.jpg`: "Wide photograph of a star-forming nebula, glowing teal and amber gas clouds with dark dust lanes and a cluster of brilliant newborn stars at the center, deep space telescope imagery style, photorealistic, no people, no text, no watermark"
+- `photos/primordial-plasma.jpg`: "Wide abstract photograph of glowing primordial plasma, seething orange and gold incandescent clouds with brighter white-hot knots and dark red cooler filaments, no distinct objects or stars, all-over texture of the hot early universe, photorealistic, no people, no text, no watermark"
+- `photos/shattering-glass.jpg`: "High-speed photograph of a drinking glass shattering mid-air, frozen shards and droplets suspended in a dark studio, single large crack propagating across the largest fragment, dramatic side lighting on black background, photorealistic, no people, no text, no watermark"
+
+## Line-art figures (figures/, 22 images)
+
+**Reproducible (11):** `atomic-clock-loop.png`, `bell-setup.png`, `lensing-geometry.png`, `gamma.png`, `assist.png`, `leap-seconds.png`, `trip-time.png`, `band-gap.png`, `mass-defect.png`, `neutron-proton.png`, `coin-microstates.png`.
 Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the root
 `requirements.txt`, bundled DejaVu Sans). `make figures` regenerates them; the regenerated
 files were verified pixel-identical to the committed ones. `gamma.png` and `assist.png` were rebuilt from computed values in version 12.1.0, which corrected two numbers in the earlier art (Parker Solar Probe gamma 1.000000002 -> 1.0000002051; Pioneer 10 11.9 -> 11.8 km/s, matching the Chapter 9 table).

@@ -161,7 +161,7 @@ class SourceChecks(CheckTests):
         self.fails("check_book.py", "has no entry for the current version")
 
     def test_readme_count_out_of_date(self):
-        self.sb.edit("README.md", "16 chapters", "3 chapters")
+        self.sb.edit("README.md", "22 chapters", "3 chapters")
         self.fails("check_book.py", "but the book has")
 
     # ---- numbers

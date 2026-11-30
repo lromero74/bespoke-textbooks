@@ -94,7 +94,8 @@ def main():
         title = norm(re.sub(r"<[^>]+>", "", re.sub(r"&mdash;", "-", h2)).replace("{{A}}", ""))
         title = re.sub(r"^Appendix\s*-?\s*", "", title)
         title = norm(__import__("html").unescape(title)).lstrip("- ").strip()
-        hit = next((i for i in range(cursor, n) if title in norm(flat[i].replace("—", "-"))), None)
+        # the heading must START a line: the title also appears inside ordinary sentences ("see the Bibliography")
+        hit = next((i for i in range(cursor, n) if any(norm(l).startswith(title[:25]) or re.match(r"Appendix [A-Z] \S " + re.escape(title[:20]), norm(l)) for l in flat[i].splitlines())), None)
         if hit is None:
             R.err(f"{f.name}: could not find '{title}' in the PDF")
             continue
@@ -143,7 +144,7 @@ def main():
             R.err(f"page {p}: running head is {ls[0]!r}, expected it to name '{cur_title[:40]}'")
         # a heading stranded alone at the foot of a page
         body = [l for l in ls[1:] if not re.fullmatch(r"\d+", l)]
-        if body and re.match(r"^\d+\.\d+ \S", body[-1]) and len(body[-1]) < 90 and p + 1 <= n and p not in starts:
+        if body and re.match(r"^\d+\.\d+ [A-Z]", body[-1]) and len(body[-1]) < 90 and p + 1 <= n and p not in starts:
             R.err(f"page {p}: section heading '{body[-1][:50]}' is stranded at the foot of the page")
 
     # ---------------------------------------------- near-empty pages inside a part

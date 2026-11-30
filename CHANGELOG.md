@@ -5,7 +5,26 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 
 ## [Unreleased]
 - Adopt the remaining 11 regenerated line-art figures after review (generators exist; see `source/images/PROVENANCE.md`).
-- Still to do: arrow-of-time chapter, an index, misconception boxes.
+- Still to do: an index.
+
+## [13.0.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MAJOR: six chapters inserted, so later chapter numbers change)
+**Six new chapters** (the book grows from 16 to 22 chapters, 133 to about 170 pages):
+- Chapter 9, **Keeping Time**: from the spinning Earth to the atomic second, TAI and UTC, leap seconds, the relativity built into the world's clock, and the October 2026 decision to end leap seconds (continuous UTC from 20 May 2027) while leaving the definition of the second for 2030.
+- Chapter 11, **Journeying to the Stars**: the distance to Proxima Centauri, why rockets cannot do it, laser sails and Breakthrough Starshot (a concept, not a spacecraft), and what relativity does and does not change.
+- Chapter 16, **Quantum Mechanics in Your Pocket**: band gaps and transistors, the laser, flash memory by tunnelling, MRI, and the honest state of quantum computing (2019 "supremacy" claim disputed; no real-world encryption broken).
+- Chapter 18, **How Stars Shine and Die**: fusion by tunnelling, the Sun's lifetime, white dwarfs, neutron stars and pulsars, SN 1987A's neutrinos, and where the heavy elements come from.
+- Chapter 20, **The First Minutes**: Big Bang nucleosynthesis and the quarter-helium result, the deuterium cross-check with the microwave background, the unresolved lithium problem, and inflation (strongly motivated, not established).
+- Chapter 21, **The Arrow of Time**: entropy, Boltzmann's counting, the unexplained low-entropy past, time-reversal violation in kaons and B mesons, and black-hole entropy.
+
+**Renumbered chapters** (all references, figures, sections and the answer key follow automatically): Orbits, Escape 9 -> 10; Talking Across Space 10 -> 12; An Expanding Universe 11 -> 13; The Quantum Revolution 12 -> 14; Entanglement 13 -> 15; What Everything Is Made Of 14 -> 17; Antimatter 15 -> 19; Stepping Off the Edge 16 -> 22.
+
+**Other new content:** five "Common Misconception" boxes (fast things get heavier; the twin paradox; black holes suck; the Sun as it is now; the Big Bang as an explosion); Appendix C, a cited **Timeline** of about 40 discoveries; 17 new glossary terms; answer-key entries for every new chapter; 12 new images (six hero illustrations, AI-generated with their prompts recorded, and six line-art figures computed from the formulas).
+
+**Sources:** the Bibliography grows from 53 to 99 entries, all fetched from Crossref, INSPIRE or the publisher's page (primary wherever one exists; two review articles are kept for states of knowledge, with a standing search for primary replacements). Muse adversarially reviewed every claim before it was written.
+
+**Corrections to earlier text:** the cover said "76 photographs" when the book had 77 (the cover count is now measured); the lithium-problem statement is now cited to its primary paper; relative references such as "the next chapter" and "the last chapter" were converted so they cannot go stale.
+
+**Checks and process:** `make check` now also forbids relative chapter references, verifies the READMEs' chapter/photo/diagram/version/page counts against the book, and requires a CHANGELOG entry for the current version; about 50 new worked examples are recomputed by the numbers audit; release notes now come from this CHANGELOG (earlier releases listed only their assets and were corrected).
 
 ## [12.1.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MINOR: content added, nothing renumbered)
 - New: numbered citations in the text and a generated **Bibliography** (53 sources). Every entry is fetched from
