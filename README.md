@@ -1,11 +1,35 @@
-# Bespoke Textbooks
+# bespoke-textbooks
 
-Textbooks written for one reader, start to finish. Each book is built around what its reader already knows, what they're curious about, and the questions they ask along the way, then revised in conversation until it reads like it was made for them. Because it was.
+Bespoke textbooks, each written for one reader, built from source into a PDF.
 
-## The books
+| Book | Version | |
+|---|---|---|
+| [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) | 12.0.0 | relativity, from GPS clocks to the edge of the observable universe: 16 chapters, 117 pages, 76 photographs, 16 line diagrams, 16 worked "Going Deeper" boxes |
 
-- [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) — relativity, from GPS clocks to the edge of the observable universe. Version 12.0.0, 16 chapters, 117 pages, 76 photographs, 16 "Going Deeper" worked-example boxes.
+Each book lives in its own folder with the finished PDF and everything it is built from.
 
-## How a book is built
+## Build a book yourself
 
-Each book lives in its own folder with the finished PDF and the source it was built from (HTML, figures, photos, build scripts), so any edition can be rebuilt or revised from the repo alone.
+```sh
+git clone https://github.com/lromero74/bespoke-textbooks && cd bespoke-textbooks
+make setup      # creates .venv and installs the pinned dependencies (needs pdftotext/poppler and pango)
+make check      # source checks: cross-references, images, alt text, Quick Checks, ...
+make pdf        # builds from-orbiting-clocks-to-the-edge-of-reality/From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf
+make figures    # (optional) regenerate the line-art figures that have a generator script
+```
+
+`make help` lists every target. System packages: macOS `brew install poppler pango`;
+Debian/Ubuntu `apt install poppler-utils libpango-1.0-0 libpangoft2-1.0-0`.
+Fonts are bundled, so the layout does not depend on what is installed on your machine.
+
+## Layout
+
+See [`from-orbiting-clocks-to-the-edge-of-reality/source/BUILD.md`](from-orbiting-clocks-to-the-edge-of-reality/source/BUILD.md)
+for how a book's source is organised (one file per chapter, numbering done by the build) and
+[`CHANGELOG.md`](CHANGELOG.md) for what changed in each version.
+
+## About this content
+
+The books are AI-generated: several models (Muse, Claude, Gemini) wrote them and reviewed and
+corrected each other, but errors may persist. Image provenance is recorded in each book's
+`source/images/PROVENANCE.md`.

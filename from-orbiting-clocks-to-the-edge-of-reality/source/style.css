@@ -1,6 +1,13 @@
+/* Bundled fonts: the book never depends on what the building machine has installed. */
+@font-face { font-family: "DejaVu Sans"; font-weight: normal; font-style: normal; src: url("fonts/DejaVuSans.ttf"); }
+@font-face { font-family: "DejaVu Sans"; font-weight: bold;   font-style: normal; src: url("fonts/DejaVuSans-Bold.ttf"); }
+@font-face { font-family: "DejaVu Sans"; font-weight: normal; font-style: italic; src: url("fonts/DejaVuSans-Oblique.ttf"); }
+@font-face { font-family: "DejaVu Sans"; font-weight: bold;   font-style: italic; src: url("fonts/DejaVuSans-BoldOblique.ttf"); }
+@font-face { font-family: "DejaVu Sans Mono"; src: url("fonts/DejaVuSansMono.ttf"); }
+code { font-family: "DejaVu Sans Mono", monospace; }
 
 @page { size: Letter; margin: 18mm 16mm 20mm 16mm;
-  @bottom-center { content: "From Orbiting Clocks to the Edge of Reality | Page " counter(page); font-size: 9pt; color: #64748b; font-family: sans-serif; } }
+  @bottom-center { content: "From Orbiting Clocks to the Edge of Reality | Page " counter(page); font-size: 9pt; color: #64748b; font-family: "DejaVu Sans", sans-serif; } }
 @page :first { @bottom-center { content: ""; } }
 body { font-family: "DejaVu Sans", sans-serif; font-size: 11pt; line-height: 1.55; color: #1e293b; margin: 0; }
 h1 { font-size: 30pt; line-height: 1.15; margin: 6pt 0 10pt 0; }

@@ -1,15 +1,20 @@
 #!/bin/sh
-# Verifies the book's version is identical in VERSION, the HTML source, the
-# built PDF, and (if present) the git tag. Run before tagging and in CI.
+# Usage: check_version.sh [--release]
+# Release check: the version in VERSION must be what the built PDF says, and the git tag
+# v<VERSION> (once created) must point at HEAD. The front matter takes the number from
+# VERSION at build time ({{VERSION}}), so it cannot drift from the file.
 cd "$(dirname "$0")" || exit 1
 V=$(cat VERSION)
 fail=0
-grep -q "<title>.*Version $V</title>" source/text/000-front.html || { echo "HTML title lacks Version $V"; fail=1; }
-grep -q "Version $V</div>" source/text/000-front.html || { echo "HTML cover lacks Version $V"; fail=1; }
-grep -q "<b>Version $V</b>" source/text/000-front.html || { echo "HTML About page lacks Version $V"; fail=1; }
-pdftotext -l 3 From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf - | grep -q "Version $V" || { echo "PDF lacks Version $V"; fail=1; }
+echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION '$V' is not MAJOR.MINOR.PATCH"; fail=1; }
+[ "$(grep -o '{{VERSION}}' source/text/000-front.html | wc -l | tr -d ' ')" -ge 3 ] || { echo "front matter no longer uses {{VERSION}} in title, cover and About page"; fail=1; }
+pdftotext -l 3 From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf - | grep -q "Version $V" || { echo "PDF lacks 'Version $V' (rebuild: make pdf)"; fail=1; }
 if git rev-parse -q --verify "refs/tags/v$V" >/dev/null; then
-  [ "$(git rev-parse "v$V^{commit}")" = "$(git rev-parse HEAD)" ] || { echo "tag v$V is not at HEAD"; fail=1; }
+  if [ "$(git rev-parse "v$V^{commit}")" != "$(git rev-parse HEAD)" ]; then
+    n=$(git rev-list --count "v$V..HEAD")
+    if [ "$1" = "--release" ]; then echo "tag v$V is not at HEAD"; fail=1
+    else echo "note: HEAD is $n commit(s) after v$V (unreleased changes): bump VERSION before the next release"; fi
+  fi
 else echo "note: tag v$V not created yet"; fi
 [ $fail = 0 ] && echo "version $V in sync"
 exit $fail

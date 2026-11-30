@@ -1,0 +1,7 @@
+# Python dependencies for building the books (pinned; see each book's BUILD.md).
+# Also needed: poppler's `pdftotext` (macOS: brew install poppler; Debian/Ubuntu: apt install poppler-utils)
+# and weasyprint's system libraries (pango): https://doc.courtbouillon.org/weasyprint/stable/first_steps.html
+weasyprint==70.0     # PDF rendering
+matplotlib==3.11.2   # regenerates the line-art figures (figures-src/*.py)
+numpy==2.4.6
+Pillow==13.0.0

@@ -1,0 +1,10 @@
+# generated
+book.html
+__pycache__/
+*.pyc
+.venv/
+venv/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
