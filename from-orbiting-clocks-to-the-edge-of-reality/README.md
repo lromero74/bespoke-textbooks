@@ -11,7 +11,17 @@ The finished book is attached to each [GitHub Release](https://github.com/lromer
 
 ## Versioning
 
-The version lives in `VERSION`; the build prints it on the cover, in the title and on the "About this book" page. The git tag is always `v` + that version (semver, e.g. `v12.0.0`). Release: bump `VERSION`, add a CHANGELOG entry, run `make check pdf`, commit, tag `v<VERSION>`, run `make version` (fails unless VERSION, the built PDF and the tag at HEAD agree), then push.
+The version lives in `VERSION`; the build prints it on the cover, in the title and on the "About this book" page. The git tag is always `v` + that version.
+
+**Bump policy** (MAJOR.MINOR.PATCH): not every change warrants a major bump.
+
+| Bump | When | Examples |
+|---|---|---|
+| **PATCH** | The book's content is unchanged or only corrected: typos, factual or arithmetic fixes, caption/wording fixes, formatting and layout, typeface, page numbering, metadata and accessibility, redrawn figures showing the same thing, build or tooling changes | fixing a wrong number; adding PDF links; switching fonts |
+| **MINOR** | Content is added without breaking anything that points at the existing book | a new section or box, a new figure, a bibliography, a copyright page, an index, a new appendix, a new chapter added at the END |
+| **MAJOR** | A restructure that changes what existing references mean, or a change of scope | inserting or removing chapters mid-book so chapter numbers shift, a different intended audience, splitting or merging the book |
+
+Release: bump `VERSION`, add a CHANGELOG entry, run `make check pdf`, commit, tag `v<VERSION>`, run `make release-check`, push (CI then attaches the PDF to the GitHub Release). `v11.0.0` is the baseline of this scheme. `v12.0.0` (new chapter 13 renumbered the later chapters, so it counted as major) is the one release made before this table was written down; it is left as published.
 
 ## Disclaimer
 
