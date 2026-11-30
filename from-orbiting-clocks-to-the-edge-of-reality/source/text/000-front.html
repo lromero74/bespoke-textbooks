@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="author" content="AI-generated (Muse, Claude, Gemini); project maintained by lromero74">
+<meta name="description" content="A ground-up illustrated conceptual guide to relativity, orbital mechanics, cosmic expansion and the quantum fields, for curious readers; no advanced math required.">
+<meta name="keywords" content="special relativity, general relativity, GPS, black holes, cosmology, quantum mechanics, entanglement, quantum field theory">
+<meta name="dcterms.rights" content="CC BY-NC-SA 4.0">
 <title>From Orbiting Clocks to the Edge of Reality — Version {{VERSION}}</title>
 <style>{{STYLE}}</style></head><body>
 
-<div class="coverpage">
+<div class="coverpage" id="cover">
 <img src="images/photos/cover.jpg" alt="Earth seen from orbit at night below, a black hole warping a grid of golden light above">
 <div class="cover-overlay">
 <div class="kicker">An Illustrated Conceptual Physics Guide — Version {{VERSION}}</div>
@@ -13,14 +17,32 @@
 </div>
 </div>
 
-<h3>About this book</h3>
-<p class="small"><b>Version {{VERSION}}</b> (git tag <code>v{{VERSION}}</code>). What changed since earlier versions is listed in the project&rsquo;s CHANGELOG.</p>
-<p>This book builds relativity from the ground up. It starts with the puzzle that forced Einstein's hand, then treats moving clocks and gravity separately, combines them in orbit, and follows the story out to the edge of the Solar System, across the expanding universe, and down into the quantum fields that build everything. Each chapter opens with a short introduction and a primer, builds one new idea on the last, and ends with two Quick Check questions. Photographs in this book are generated illustrations in the style of real astronomical images; the diagrams were recomputed from the formulas in the text.</p>
-<div class="warn"><b class="t">AI-generated content &mdash; please read</b><br>The text, worked examples, diagrams and photographs in this book were produced by AI. Several different models (Muse, Claude, and Gemini) were used to write it, and then to adversarially review and correct one another&rsquo;s work. That process catches many mistakes, but it does not catch all of them: <b>errors may persist</b>. Check anything important against a trusted source before relying on it.</div>
+<div class="frontmatter">
 
-<h3>Contents</h3>
+<div class="copyrightpage" id="copyright">
+<p class="booktitle">From Orbiting Clocks to the Edge of Reality</p>
+<p class="booksub">An Illustrated Conceptual Physics Guide</p>
+<p><b>Version {{VERSION}}</b> (git tag <code>v{{VERSION}}</code>). What changed since earlier versions is listed in the CHANGELOG in the project repository.</p>
+<p>&copy; 2026 lromero74. This book is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">creativecommons.org/licenses/by-nc-sa/4.0</a>. You may share and adapt it with credit, not for commercial purposes, under the same license. The build code is released separately under the MIT license.</p>
+<p><b>AI-generated content.</b> The text, worked examples and images were produced by AI models (Muse, Claude and Gemini) that wrote the book and reviewed and corrected one another; errors may persist. Photographs are AI-generated illustrations, not real photographs, and the line diagrams are drawn from the formulas in the text. Where a source could be found, claims are cited to it (primary sources wherever possible) in the Bibliography.</p>
+<p>Source, build instructions and the full record of where each image came from: <a href="https://github.com/lromero74/bespoke-textbooks">github.com/lromero74/bespoke-textbooks</a>. Released PDFs are attached to each release there.</p>
+<p>Typeset with WeasyPrint in DejaVu Serif and DejaVu Sans (free fonts under the Bitstream Vera license).</p>
+</div>
+
+<h2 class="fronthead" id="contents">Contents</h2>
 <table class="toc">
 {{TOC}}
 </table>
-<p class="small">How to read this book: each chapter opens with a short introduction and a primer, builds one new idea on the last, and ends with two Quick Check questions. Try them before peeking at Appendix B. Numbers marked with &asymp; are rounded for readability; the exact values are in the text. Yellow Going Deeper boxes are optional detours into the mathematics: one equation, two worked examples shown step by step, and one exercise each. Skip them and the story still holds together.</p>
+
+<h2 class="fronthead" id="lof">List of Figures</h2>
+<table class="toc lof">
+{{LOF}}
+</table>
+
+<h2 class="fronthead" id="about">About this book</h2>
+<p>This book builds relativity from the ground up. It starts with the puzzle that forced Einstein's hand, then treats moving clocks and gravity separately, combines them in orbit, and follows the story out to the edge of the Solar System, across the expanding universe, and down into the quantum fields that build everything. Each chapter opens with a short introduction and a primer, builds one new idea on the last, and ends with two Quick Check questions. Photographs in this book are generated illustrations in the style of real astronomical images; the diagrams were recomputed from the formulas in the text.</p>
+<div class="warn"><b class="t">AI-generated content &mdash; please read</b><br>The text, worked examples, diagrams and photographs in this book were produced by AI. Several different models (Muse, Claude, and Gemini) were used to write it, and then to adversarially review and correct one another&rsquo;s work. That process catches many mistakes, but it does not catch all of them: <b>errors may persist</b>. Check anything important against a trusted source before relying on it.</div>
+
+<p class="small">How to read this book: each chapter opens with a short introduction and a primer, builds one new idea on the last, and ends with two Quick Check questions. Try them before peeking at Appendix {{aref:answer-key}}. Numbers marked with &asymp; are rounded for readability; the exact values are in the text. Yellow Going Deeper boxes are optional detours into the mathematics: one equation, two worked examples shown step by step, and one exercise each. Skip them and the story still holds together.</p>
+</div>
 

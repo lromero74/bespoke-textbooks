@@ -1,34 +1,33 @@
 #!/usr/bin/env python3
 """Build the book PDF from its parts.
 
-    python3 build.py            # assemble text/*.html -> book.html -> PDF
-    python3 build.py --html     # only assemble book.html (no PDF)
+    python3 build.py            # assemble text/*.html -> book.html -> PDF (+ primary-source scan)
+    python3 build.py --html     # only assemble book.html
+    NO_NETWORK=1 python3 build.py   # skip the (best-effort) primary-source scan
 
 Parts (text/NNN-slug.html, assembled in filename order):
-    000          front matter (head, cover, Contents, About)
+    000          front matter (head, cover, copyright page, Contents, List of Figures, About)
     100-799      chapters, numbered 1, 2, 3 ... in file order
-    800-998      appendices, lettered A, B, ... in file order
+    800-899      appendices, lettered A, B, ... in file order
+    900-998      back matter (the bibliography)
     999          closing tags
-To insert a chapter, add a file whose prefix sorts it into place (prefixes are
-spaced by 10 so nothing needs renaming). Everything that carries a number is
-filled in here, so nothing is ever renumbered by hand:
+Prefixes are spaced by 10 so a new part needs no renaming. Everything that carries a number
+or a page is filled in here; nothing is renumbered by hand:
 
-    {{N}}         this chapter's number            (chapter kickers, Quick Check)
-    {{S}}         next section number "N.k"        (<h3>{{S}} Title</h3>)
-    {{F}}         next figure number "N.k"         (<b>Figure {{F}}:</b>)
-    {{ref:slug}}  chapter number of text/NNN-slug.html  (cross-references)
-    {{A}}         this appendix's letter
-    {{TOC}}       the Contents rows, built from the chapter/appendix titles
-    {{STYLE}}     style.css            {{VERSION}}   the VERSION file
-
-Contents page numbers: built once, the page each chapter/appendix starts on is
-measured in the PDF, then built again with the real numbers.
+    {{N}}            this chapter's number           {{S}}  next section number "N.k"
+    {{F}}            next figure number "N.k"        {{A}}  this appendix's letter
+    {{ref:slug}}     chapter number of text/NNN-slug.html, as a link
+    {{cite:key,...}} numbered citation(s) [n]; numbers follow first appearance in the book
+    {{BIBLIOGRAPHY}} the cited sources, formatted from bib/lock.json only
+    {{TOC}} {{LOF}}  Contents and List of Figures (page numbers are resolved by the PDF engine)
+    {{STYLE}} {{VERSION}}
 
 Needs: weasyprint and pdftotext (poppler); see ../requirements.txt.
-Output: ../From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf (book.html is a
-generated intermediate and is git-ignored).
+Output: ../From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf (book.html is generated, git-ignored).
 """
 import html
+import json
+import os
 import re
 import subprocess
 import sys
@@ -37,7 +36,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 PDF = SRC.parent / "From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf"
 BOOK = SRC / "book.html"
-FRONT_END_MARKER = "How to read this book"  # last thing in the front matter
+LOCK = SRC / "bib" / "lock.json"
 
 
 def die(msg):
@@ -50,7 +49,7 @@ def kind_of(path):
         return "front"
     if prefix == 999:
         return "end"
-    return "chapter" if prefix < 800 else "appendix"
+    return "chapter" if prefix < 800 else "appendix" if prefix < 900 else "back"
 
 
 def slug_of(path):
@@ -66,109 +65,213 @@ def load_parts():
     return files, numbers, letters
 
 
+def fig_id(label):
+    return "fig-" + label.replace(".", "-")
+
+
 def resolve_part(path, text, numbers, letters):
-    """Fill the per-part counters ({{N}} {{S}} {{F}} {{A}}) of one part."""
+    """Fill the per-part counters ({{N}} {{S}} {{F}} {{A}}) and add anchors (ids)."""
     kind, slug = kind_of(path), slug_of(path)
     if kind == "chapter":
         n = numbers[slug]
         text = text.replace("{{N}}", str(n))
-        for key in ("S", "F"):
-            counter = iter(range(1, text.count("{{%s}}" % key) + 1))
-            text = re.sub(r"\{\{%s\}\}" % key, lambda m: f"{n}.{next(counter)}", text)
+        text = text.replace('<div class="chapterhead">', f'<div class="chapterhead" id="ch-{slug}">', 1)
+        count = iter(range(1, text.count("{{F}}") + 1))
+        text = re.sub(r"<b>Figure \{\{F\}\}:</b>",
+                      lambda m: (lambda lab: f'<b id="{fig_id(lab)}">Figure {lab}:</b>')(f"{n}.{next(count)}"), text)
+        count = iter(range(1, text.count("{{S}}") + 1))
+        text = re.sub(r"\{\{S\}\}", lambda m: f"{n}.{next(count)}", text)
     elif kind == "appendix":
         text = text.replace("{{A}}", letters[slug])
+        text = re.sub(r"<h2>", f'<h2 id="app-{slug}">', text, count=1)
+    elif kind == "back":
+        text = re.sub(r"<h2>", f'<h2 id="back-{slug}">', text, count=1)
     return text
 
 
-def toc_rows(files, numbers, letters, parts, pages):
+def link(href, inner):
+    return f'<a href="#{href}">{inner}</a>'
+
+
+def toc_rows(files, numbers, letters, parts):
     rows = []
-    it = iter(pages)
     for f in files:
         kind, slug = kind_of(f), slug_of(f)
         if kind == "chapter":
             title = re.search(r'<h2 class="chapter">(.*?)</h2>', parts[f]).group(1)
-            label = f"<b>{numbers[slug]}</b> &nbsp; {title}"
+            label, target = f"<b>{numbers[slug]}</b> &nbsp; {title}", f"ch-{slug}"
         elif kind == "appendix":
-            m = re.search(r"<h2>Appendix (\S+) &mdash; (.*?)</h2>", parts[f])
-            label = f"Appendix {m.group(1)} &nbsp; {m.group(2)}"
+            m = re.search(r"<h2[^>]*>Appendix (\S+) &mdash; (.*?)</h2>", parts[f])
+            label, target = f"Appendix {m.group(1)} &nbsp; {m.group(2)}", f"app-{slug}"
+        elif kind == "back":
+            label, target = re.search(r"<h2[^>]*>(.*?)</h2>", parts[f]).group(1), f"back-{slug}"
         else:
             continue
-        rows.append(f'<tr><td>{label}</td><td class="pg">{next(it)}</td></tr>')
+        rows.append(f'<tr><td>{link(target, label)}</td><td class="pg"><a href="#{target}" class="pgref"></a></td></tr>')
     return "\n".join(rows)
 
 
-def assemble(pages=None):
+def lof_rows(parts):
+    rows = []
+    for part in parts.values():
+        for m in re.finditer(r'<b id="(fig-[\d-]+)">Figure ([\d.]+):</b> (.*?)</div>', part, flags=re.S):
+            plain = html.unescape(re.sub(r"<[^>]+>", "", m.group(3))).strip()
+            first = re.split(r"(?<=[.!?])\s", plain, maxsplit=1)[0]
+            if len(first) > 105:
+                first = first[:105].rsplit(" ", 1)[0] + " ..."
+            rows.append(f'<tr><td>{link(m.group(1), f"<b>Figure {m.group(2)}</b> &nbsp; {html.escape(first)}")}</td>'
+                        f'<td class="pg"><a href="#{m.group(1)}" class="pgref"></a></td></tr>')
+    return "\n".join(rows)
+
+
+# ---------------------------------------------------------------- citations and bibliography
+def initials(given):
+    return " ".join(p[0].upper() + "." for p in re.split(r"[\s-]+", given.replace(".", " ")) if p)
+
+
+def format_authors(authors):
+    if not authors:
+        return ""
+    first = authors[0]
+    if first.get("collective") or "Collaboration" in first["family"]:
+        return html.escape(first["family"])
+    names = [f'{initials(a["given"])} {a["family"]}'.strip() for a in authors]
+    if len(names) > 3:
+        return html.escape(names[0]) + " et al."
+    if len(names) == 1:
+        return html.escape(names[0])
+    return html.escape(", ".join(names[:-1]) + (", and " if len(names) > 2 else " and ") + names[-1])
+
+
+def format_ref(e):
+    esc = html.escape
+    if e["kind"] == "web":
+        return (f'{esc(e["publisher"])}, &ldquo;{esc(e["title"])}.&rdquo; '
+                f'<a href="{esc(e["url"])}">{esc(e["url"])}</a> (retrieved {e["fetched"]}).')
+    vol = e.get("volume") or ""
+    series = re.fullmatch(r"s(\d)-(\d+)", vol)
+    vol_html = (f' ({series.group(1)}rd ser.) <b>{series.group(2)}</b>' if series else f' <b>{esc(vol)}</b>' if vol else "")
+    pages = re.sub(r"(?<=\d)-(?=\d)", "&ndash;", esc(e.get("pages") or ""))
+    title = esc(re.sub(r'"([^"]*)"', "\u2018\\1\u2019", e["title"]))   # inner quotes inside the outer curly pair
+    title = title if title[-1] in "?!" else title + ","
+    parts = [format_authors(e["authors"]) + ",", f"&ldquo;{title}&rdquo;"]
+    venue = f'<i>{esc(e["container"])}</i>{vol_html}' + (f", {pages}" if pages else "") + f' ({e["year"]}).'
+    doi = f' <a href="https://doi.org/{e["doi"]}" class="doi">doi:{e["doi"].replace("/", "/<wbr>")}</a>' if e.get("doi") else ""
+    return " ".join(parts) + " " + venue + doi
+
+
+def process_citations(text, lock):
+    order = []
+
+    def number(key):
+        if key not in lock:
+            die(f"citation of unknown source {key!r} (add it to bib/sources.json and run `make bib`)")
+        if key not in order:
+            order.append(key)
+        return order.index(key) + 1
+
+    def cite(m):
+        keys = [k.strip() for k in m.group(1).split(",")]
+        inner = ", ".join(f'<a href="#ref-{k}">{number(k)}</a>' for k in keys)
+        return f'<span class="cite">[{inner}]</span>'
+
+    text = re.sub(r"\{\{cite:([a-z0-9,\s-]+)\}\}", cite, text)
+    if "{{BIBLIOGRAPHY}}" in text:
+        items = "\n".join(f'<p class="ref" id="ref-{k}"><span class="refnum">[{i + 1}]</span> {format_ref(lock[k])}</p>'
+                          for i, k in enumerate(order))
+        text = text.replace("{{BIBLIOGRAPHY}}", items)
+        notes = []
+        for i, k in enumerate(order):
+            e = lock[k]
+            if e.get("tier") == "review":
+                notes.append(f"[{i + 1}] is a review article. It is cited because no primary source for these results could be found; "
+                             "every build searches again for one.")
+            if e.get("override_reason"):
+                notes.append(f"[{i + 1}] The online record was corrected by hand: {html.escape(e['override_reason'])}.")
+        text = text.replace("{{BIBNOTES}}", "".join(f'<p class="small">{n}</p>\n' for n in notes))
+    return text, order
+
+
+def assemble(body_start=None):
     files, numbers, letters = load_parts()
-    parts = {}
-    for f in files:
-        parts[f] = resolve_part(f, f.read_text(encoding="utf8"), numbers, letters)
-    n_rows = sum(1 for f in files if kind_of(f) in ("chapter", "appendix"))
-    if pages is None:
-        pages = [0] * n_rows
-    if len(pages) != n_rows:
-        die(f"{n_rows} Contents rows but {len(pages)} page numbers")
+    parts = {f: resolve_part(f, f.read_text(encoding="utf8"), numbers, letters) for f in files}
     text = "".join(parts[f] for f in files)
-    text = text.replace("{{TOC}}", toc_rows(files, numbers, letters, parts, pages))
-    text = text.replace("{{STYLE}}", (SRC / "style.css").read_text(encoding="utf8"))
+    # wrap the numbered body (chapters, appendices, back matter) so it gets its own page numbering
+    first = next(f for f in files if kind_of(f) == "chapter")
+    end = next(f for f in files if kind_of(f) == "end")
+    text = text.replace(parts[first], '<div class="mainmatter">\n' + parts[first], 1)
+    text = text.replace(parts[end], "</div>\n" + parts[end], 1)
+    text = text.replace("{{TOC}}", toc_rows(files, numbers, letters, parts))
+    text = text.replace("{{LOF}}", lof_rows(parts))
+    css = (SRC / "style.css").read_text(encoding="utf8")
+    # the body's page numbers restart at 1 on its first physical page (found by a first pass)
+    css = css.replace("/*BODYSTART*/", f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else "")
+    text = text.replace("{{STYLE}}", css)
     text = text.replace("{{VERSION}}", (SRC.parent / "VERSION").read_text().strip())
+    text = re.sub(r"\{\{aref:([a-z0-9-]+)\}\}", lambda m: f'<a class="xref" href="#app-{m.group(1)}">{letters[m.group(1)]}</a>', text)
+    # answer-key labels stay plain; every other chapter reference becomes a link
+    text = re.sub(r"<b>Ch \{\{ref:([a-z0-9-]+)\}\}",
+                  lambda m: f"<b>Ch {numbers[m.group(1)]}" if m.group(1) in numbers else m.group(0), text)
 
     def ref(m):
         if m.group(1) not in numbers:
             die(f"unknown chapter reference {{{{ref:{m.group(1)}}}}}")
-        return str(numbers[m.group(1)])
+        return f'<a class="xref" href="#ch-{m.group(1)}">{numbers[m.group(1)]}</a>'
 
     text = re.sub(r"\{\{ref:([a-z0-9-]+)\}\}", ref, text)
+    lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
+    text, _order = process_citations(text, lock)
     left = re.findall(r"\{\{[^}]*\}\}", text)
     if left:
         die(f"unresolved placeholders: {sorted(set(left))}")
     return text
 
 
-def render(text):
-    BOOK.write_text(text, encoding="utf8")
-    subprocess.run([sys.executable, "-m", "weasyprint", str(BOOK), str(PDF)], check=True, cwd=SRC)
-
-
 def norm(s):
-    """Collapse whitespace and straighten quotes so TOC and heading text compare equal."""
-    s = s.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
+    s = s.replace("\u201c", '"').replace("\u201d", '"').replace("\u2018", "'").replace("\u2019", "'")
     return re.sub(r"\s+", " ", s).strip()
 
 
-def toc_titles(text):
-    out = []
-    for r in re.findall(r'<tr><td>(.*?)</td><td class="pg">', text):
-        plain = html.unescape(re.sub(r"<[^>]+>", "", r))
-        out.append(norm(plain.split("\xa0")[-1]))
-    return out
-
-
-def start_pages(titles):
+def first_body_page():
+    """Physical (1-based) page of the first chapter's opener in the PDF just built."""
+    files, _, _ = load_parts()
+    f = next(f for f in files if kind_of(f) == "chapter")
+    title = norm(html.unescape(re.sub(r"<[^>]+>", "", re.search(r'<h2 class="chapter">(.*?)</h2>', f.read_text(encoding="utf8")).group(1))))
     raw = subprocess.run(["pdftotext", str(PDF), "-"], check=True, capture_output=True, text=True).stdout
     pages = [norm(p) for p in raw.split("\f")]
-    start = next(i for i, p in enumerate(pages) if FRONT_END_MARKER in p) + 1
-    found = []
-    for title in titles:
-        hit = next((i for i in range(start, len(pages)) if title in pages[i]), None)
-        if hit is None:
-            die(f"could not find the start page of {title!r}")
-        found.append(hit + 1)  # 1-based page number
-        start = hit
-    return found
+    start = next(i for i, p in enumerate(pages) if "How to read this book" in p)
+    hit = next((i for i in range(start + 1, len(pages)) if title in pages[i]), None)
+    if hit is None:
+        die("could not find the first chapter's opening page")
+    return hit + 1
+
+
+def render(text):
+    BOOK.write_text(text, encoding="utf8")
+    subprocess.run([sys.executable, "-m", "weasyprint", str(BOOK), str(PDF), "--pdf-variant", "pdf/ua-1"],
+                   check=True, cwd=SRC)
+
+
+def seek_primary_sources():
+    """Best-effort: ask the bibliography scanner whether a primary source has turned up for any secondary one."""
+    if os.environ.get("NO_NETWORK"):
+        return
+    try:
+        subprocess.run([sys.executable, str(SRC / "bib" / "seek.py")], timeout=90, check=False)
+    except subprocess.TimeoutExpired:
+        print("seek: skipped (timed out)")
 
 
 def main():
     if "--html" in sys.argv:
         BOOK.write_text(assemble(), encoding="utf8")
         return
-    first = assemble()
-    render(first)
-    pages = start_pages(toc_titles(first))
-    render(assemble(pages))
-    again = start_pages(toc_titles(first))
-    if again != pages:
-        die(f"Contents pages moved after filling them in ({pages} -> {again}); rerun")
-    print("Contents pages:", pages)
+    render(assemble())                      # pass 1: find where the numbered body starts
+    start = first_body_page()
+    render(assemble(start))                 # pass 2: restart the page numbers there
+    if first_body_page() != start:
+        die("the body's first page moved after numbering was applied; rerun")
+    seek_primary_sources()
 
 
 if __name__ == "__main__":

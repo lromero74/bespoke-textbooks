@@ -35,10 +35,10 @@ Suggested credit line: "Chapter art: AI-generated illustration."
 
 ## Line-art figures (figures/, 16 images)
 
-**Reproducible (3):** `atomic-clock-loop.png`, `bell-setup.png`, `lensing-geometry.png`.
+**Reproducible (5):** `atomic-clock-loop.png`, `bell-setup.png`, `lensing-geometry.png`, `gamma.png`, `assist.png`.
 Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the root
 `requirements.txt`, bundled DejaVu Sans). `make figures` regenerates them; the regenerated
-files were verified pixel-identical to the committed ones.
+files were verified pixel-identical to the committed ones. `gamma.png` and `assist.png` were rebuilt from computed values in version 12.1.0, which corrected two numbers in the earlier art (Parker Solar Probe gamma 1.000000002 -> 1.0000002051; Pioneer 10 11.9 -> 11.8 km/s, matching the Chapter 9 table).
 
 **Committed images with no generator script in the repo (13):** these come from earlier
 editions whose scripts were not kept: `assist.png`, `clockshift.png`, `fields.png`,

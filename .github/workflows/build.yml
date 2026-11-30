@@ -20,19 +20,22 @@ jobs:
           cache: pip
 
       - name: System packages (pdftotext, pango for weasyprint)
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0 tesseract-ocr
 
       - name: Install pinned Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Source checks (cross-references, images, alt text, Quick Checks, ...)
+      - name: Source checks and numbers audit
         run: make check
 
       - name: Regenerate the line-art figures and compare them with the committed ones
         run: make figures-check
 
-      - name: Build the PDF
-        run: make pdf
+      - name: Build the PDF and check the rendered book (folios, links, tagging, layout, fonts)
+        run: make check-pdf
+
+      - name: Prove the checks catch real defects
+        run: make test-checks
 
       - name: Version, PDF and tag agree (tags only)
         if: startsWith(github.ref, 'refs/tags/v')

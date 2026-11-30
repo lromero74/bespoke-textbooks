@@ -4,16 +4,26 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book. Not every change is a major one: see the bump policy in each book's README.
 
 ## [Unreleased]
-No content changes so far, only build, typeface and structure: a PATCH release (12.0.1) unless content is added first (then MINOR).
-- The built PDF is no longer tracked in git; CI builds it and attaches it to the GitHub Release for each version tag (earlier PDFs remain in git history).
-- Build and repository structure: chapters, sections, figures and cross-references are numbered
-  by the build (no hand renumbering); the Contents is generated; images live in one
-  `images/{photos,figures}` tree named by topic; fonts are bundled; dependencies are pinned;
-  `make setup / check / pdf / figures`; `check_book.py` source checks; provenance record.
-- License: CC BY-NC-SA 4.0 for the books, MIT for the build code.
-- Still to do: generator scripts for the 13 line-art figures that have none (see
-  `source/images/PROVENANCE.md`); arrow-of-time chapter, appendices generated from
-  the text, misconception boxes.
+- Adopt the remaining 11 regenerated line-art figures after review (generators exist; see `source/images/PROVENANCE.md`).
+- Still to do: arrow-of-time chapter, an index, misconception boxes.
+
+## [12.1.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MINOR: content added, nothing renumbered)
+- New: numbered citations in the text and a generated **Bibliography** (53 sources). Every entry is fetched from
+  Crossref, INSPIRE-HEP or the publisher's page, never typed from memory; primary sources are preferred and every
+  build searches for a primary source to replace any secondary one (one review article, for the GPS numbers).
+- New front matter: copyright page (license, AI disclosure, provenance), List of Figures; Contents now clickable.
+- Book conventions: roman front-matter numbering and arabic body numbering from 1, running heads, chapters open on
+  right-hand pages, mirrored margins, serif body type at a readable line length, bundled fonts, tagged (accessible)
+  PDF with full metadata, clickable cross-references.
+- Fixes found by the new checks: speed-of-light example carried too few digits; solar-mass Hawking temperature
+  6.17 -> 6.16 K x 10^-8 (from its own inputs); Moon escape speed 2.38 -> 2.37 km/s; muon rest-energy input given
+  to enough digits; 20 straight quotation marks made curly; Chapter 3 title quotes.
+- Fixes found by regenerating figures: Parker Solar Probe gamma in the gamma figure was ~100x too small;
+  Pioneer 10 speed in the gravity-assist figure (11.9 -> 11.8 km/s, per the table).
+- Build: Contents/figure lists use native page references; numbering, references and citations are generated;
+  `make check` (source + a recomputation of every worked example), `make check-pdf` (the rendered book),
+  `make test-checks` (injects real defects and requires the checks to catch them); CI runs them all and
+  attaches the PDF to the GitHub Release on a version tag.
 
 ## [12.0.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality)
 - New: "What Is an Atomic Clock?" box (Ch 4) and "Why atoms are clocks" (Ch 12).

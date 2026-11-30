@@ -1,0 +1,489 @@
+{
+ "_comment": "Every source the book cites. 'doi' entries are fetched from Crossref by bib/fetch.py (authors/title/journal/year/pages come from there, never typed by hand). 'url' entries are fetched and must contain every string in 'must_contain'. 'anchors' are names that must appear in the book text near each citation of the source (check_book.py enforces it). 'tier': primary = the original paper/record; official = an authoritative body's own statement (BIPM, Nobel Committee); review = a peer-reviewed review used only where no primary source gives the number. 'override' fixes a defect in the fetched record and must carry a 'reason'; overrides are reported by the checker. Entries that are not tier 'primary' should carry 'seek_primary': {queries: [...], rejected: [{doi|url, reason}], note}. bib/seek.py (run on every build, best-effort) searches Crossref and INSPIRE with those queries and reports candidates not yet rejected, so a primary source discovered later replaces the secondary one.",
+ "michelson-morley-1887": {
+  "doi": "10.2475/ajs.s3-34.203.333",
+  "anchors": [
+   "Michelson",
+   "Morley"
+  ],
+  "tier": "primary"
+ },
+ "maxwell-1865": {
+  "doi": "10.1098/rstl.1865.0008",
+  "anchors": [
+   "Maxwell"
+  ],
+  "tier": "primary"
+ },
+ "einstein-1905-relativity": {
+  "doi": "10.1002/andp.19053221004",
+  "anchors": [
+   "Einstein"
+  ],
+  "tier": "primary"
+ },
+ "einstein-1905-quanta": {
+  "doi": "10.1002/andp.19053220607",
+  "anchors": [
+   "Einstein"
+  ],
+  "tier": "primary"
+ },
+ "hafele-keating-1972a": {
+  "doi": "10.1126/science.177.4044.166",
+  "anchors": [
+   "Hafele"
+  ],
+  "tier": "primary"
+ },
+ "hafele-keating-1972b": {
+  "doi": "10.1126/science.177.4044.168",
+  "anchors": [
+   "Hafele"
+  ],
+  "tier": "primary"
+ },
+ "heavner-2014": {
+  "doi": "10.1088/0026-1394/51/3/174",
+  "anchors": [
+   "NIST-F2"
+  ],
+  "tier": "primary"
+ },
+ "nicholson-2015": {
+  "doi": "10.1038/ncomms7896",
+  "anchors": [
+   "strontium"
+  ],
+  "tier": "primary"
+ },
+ "chou-2010": {
+  "doi": "10.1126/science.1192720",
+  "anchors": [
+   "NIST"
+  ],
+  "tier": "primary"
+ },
+ "bothwell-2022": {
+  "doi": "10.1038/s41586-021-04349-7",
+  "anchors": [
+   "strontium"
+  ],
+  "tier": "primary"
+ },
+ "bipm-si-second": {
+  "url": "https://www.bipm.org/en/si-base-units/second",
+  "must_contain": [
+   "9 192 631 770",
+   "caesium"
+  ],
+  "anchors": [
+   "second"
+  ],
+  "tier": "official",
+  "publisher": "Bureau International des Poids et Mesures (BIPM)",
+  "display_title": "SI base unit: second (s)"
+ },
+ "pound-rebka-1960": {
+  "doi": "10.1103/PhysRevLett.4.337",
+  "anchors": [
+   "Pound",
+   "Rebka"
+  ],
+  "tier": "primary"
+ },
+ "dyson-eddington-davidson-1920": {
+  "doi": "10.1098/rsta.1920.0009",
+  "anchors": [
+   "Eddington",
+   "1919"
+  ],
+  "tier": "primary"
+ },
+ "walsh-1979": {
+  "doi": "10.1038/279381a0",
+  "anchors": [
+   "Twin Quasar"
+  ],
+  "tier": "primary"
+ },
+ "bertotti-2003": {
+  "doi": "10.1038/nature01997",
+  "anchors": [
+   "Cassini"
+  ],
+  "tier": "primary"
+ },
+ "ashby-2003": {
+  "doi": "10.12942/lrr-2003-1",
+  "anchors": [
+   "GPS"
+  ],
+  "tier": "review",
+  "seek_primary": {
+   "queries": [
+    "relativistic effects on satellite clocks Global Positioning System frequency offset",
+    "relativity global positioning system satellite clock rate gravitational potential velocity"
+   ],
+   "hints": [
+    "The official GPS interface specification (IS-GPS-200) states the satellite clock offset; it could not be retrieved automatically, so check gps.gov by hand."
+   ],
+   "rejected": [
+    {
+     "doi": "10.2514/5.9781600866388.0623.0697",
+     "reason": "textbook chapter by the same author (Ashby & Spilker 1996); not more primary than the 2003 peer-reviewed review"
+    },
+    {
+     "doi": "10.1109/fcs.2018.8597502",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.21236/ada137376",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1109/freq.1984.200793",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.21236/ada158720",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1002/9781119863069.ch1",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.21236/adb056664",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1002/navi.294",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1103/physreva.56.4405",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1017/9781009415651.023",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1201/b18480-10",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.31390/gradschool_dissertations.1137",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.3403/30398686",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.1515/9783110200089.211",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    },
+    {
+     "doi": "10.3403/30398686u",
+     "reason": "title-level review 2026-11-30: studies of other systems (BeiDou), clock-hardware design, a 1985 technical report and a special-relativity test; none is the official GPS specification or a more primary account of the 28/45/7 microsecond-per-day effect sizes used in the text"
+    }
+   ],
+   "note": "Title-level scan only: no candidate found that is a more primary account of the effect sizes (28/45/7 microseconds per day) used in the text."
+  }
+ },
+ "abbott-2016": {
+  "doi": "10.1103/PhysRevLett.116.061102",
+  "anchors": [
+   "LIGO"
+  ],
+  "tier": "primary"
+ },
+ "abbott-2017": {
+  "doi": "10.1103/PhysRevLett.119.161101",
+  "anchors": [
+   "neutron"
+  ],
+  "tier": "primary"
+ },
+ "eht-2019": {
+  "doi": "10.3847/2041-8213/ab0ec7",
+  "anchors": [
+   "Event Horizon Telescope"
+  ],
+  "tier": "primary"
+ },
+ "eht-2022": {
+  "doi": "10.3847/2041-8213/ac6674",
+  "anchors": [
+   "Event Horizon Telescope",
+   "Sagittarius"
+  ],
+  "tier": "primary"
+ },
+ "hawking-1974": {
+  "doi": "10.1038/248030a0",
+  "anchors": [
+   "Hawking"
+  ],
+  "tier": "primary"
+ },
+ "hubble-1929": {
+  "doi": "10.1073/pnas.15.3.168",
+  "anchors": [
+   "Hubble"
+  ],
+  "tier": "primary"
+ },
+ "penzias-wilson-1965": {
+  "doi": "10.1086/148307",
+  "anchors": [
+   "Penzias",
+   "Wilson"
+  ],
+  "tier": "primary"
+ },
+ "riess-1998": {
+  "doi": "10.1086/300499",
+  "anchors": [
+   "supernova",
+   "exploding stars"
+  ],
+  "tier": "primary"
+ },
+ "perlmutter-1999": {
+  "doi": "10.1086/307221",
+  "anchors": [
+   "supernova",
+   "exploding stars"
+  ],
+  "tier": "primary"
+ },
+ "planck-2018": {
+  "doi": "10.1051/0004-6361/201833910",
+  "anchors": [
+   "microwave background"
+  ],
+  "tier": "primary"
+ },
+ "riess-2022": {
+  "doi": "10.3847/2041-8213/ac5c5b",
+  "anchors": [
+   "ladder"
+  ],
+  "tier": "primary"
+ },
+ "freedman-2019": {
+  "doi": "10.3847/1538-4357/ab2f73",
+  "anchors": [
+   "red-giant"
+  ],
+  "tier": "primary"
+ },
+ "bessel-1838": {
+  "doi": "10.1093/mnras/4.17.152",
+  "anchors": [
+   "Bessel"
+  ],
+  "tier": "primary",
+  "override": {
+   "authors": [
+    {
+     "family": "Bessel",
+     "given": "F. W."
+    }
+   ],
+   "reason": "Crossref lists no author for this MNRAS item; its title reads 'A letter from Professor Bessel to Sir J. Herschel'",
+   "requires_title_contains": "Bessel"
+  }
+ },
+ "rubin-ford-1970": {
+  "doi": "10.1086/150317",
+  "anchors": [
+   "Rubin"
+  ],
+  "tier": "primary"
+ },
+ "clowe-2006": {
+  "doi": "10.1086/508162",
+  "anchors": [
+   "Bullet Cluster"
+  ],
+  "tier": "primary"
+ },
+ "davisson-germer-1927": {
+  "doi": "10.1103/PhysRev.30.705",
+  "anchors": [
+   "Davisson"
+  ],
+  "tier": "primary"
+ },
+ "tonomura-1989": {
+  "doi": "10.1119/1.16104",
+  "anchors": [
+   "Tonomura"
+  ],
+  "tier": "primary"
+ },
+ "heisenberg-1927": {
+  "doi": "10.1007/BF01397280",
+  "anchors": [
+   "Heisenberg"
+  ],
+  "tier": "primary",
+  "override": {
+   "title": "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik",
+   "container": "Zeitschrift für Physik",
+   "reason": "Crossref's record has a corrupted character (U+FFFD) where 'Ü' and 'ü' belong",
+   "requires_title_contains": "anschaulichen Inhalt"
+  }
+ },
+ "epr-1935": {
+  "doi": "10.1103/PhysRev.47.777",
+  "anchors": [
+   "Einstein, Podolsky"
+  ],
+  "tier": "primary"
+ },
+ "bell-1964": {
+  "doi": "10.1103/PhysicsPhysiqueFizika.1.195",
+  "anchors": [
+   "Bell"
+  ],
+  "tier": "primary"
+ },
+ "aspect-1982": {
+  "doi": "10.1103/PhysRevLett.49.1804",
+  "anchors": [
+   "Aspect"
+  ],
+  "tier": "primary"
+ },
+ "hensen-2015": {
+  "doi": "10.1038/nature15759",
+  "anchors": [
+   "Delft"
+  ],
+  "tier": "primary"
+ },
+ "giustina-2015": {
+  "doi": "10.1103/PhysRevLett.115.250401",
+  "anchors": [
+   "Vienna"
+  ],
+  "tier": "primary"
+ },
+ "shalm-2015": {
+  "doi": "10.1103/PhysRevLett.115.250402",
+  "anchors": [
+   "NIST"
+  ],
+  "tier": "primary"
+ },
+ "nobel-2022-physics": {
+  "url": "https://www.nobelprize.org/prizes/physics/2022/press-release/",
+  "must_contain": [
+   "Aspect",
+   "Clauser",
+   "Zeilinger"
+  ],
+  "anchors": [
+   "Nobel"
+  ],
+  "tier": "official",
+  "publisher": "The Nobel Committee for Physics, The Royal Swedish Academy of Sciences",
+  "display_title": "Press release: The Nobel Prize in Physics 2022"
+ },
+ "everett-1957": {
+  "doi": "10.1103/RevModPhys.29.454",
+  "anchors": [
+   "Everett"
+  ],
+  "tier": "primary"
+ },
+ "bohm-1952": {
+  "doi": "10.1103/PhysRev.85.166",
+  "anchors": [
+   "Bohm"
+  ],
+  "tier": "primary"
+ },
+ "grw-1986": {
+  "doi": "10.1103/PhysRevD.34.470",
+  "anchors": [
+   "GRW"
+  ],
+  "tier": "primary"
+ },
+ "dirac-1928": {
+  "doi": "10.1098/rspa.1928.0023",
+  "anchors": [
+   "Dirac"
+  ],
+  "tier": "primary"
+ },
+ "anderson-1932": {
+  "doi": "10.1126/science.76.1967.238",
+  "anchors": [
+   "Anderson"
+  ],
+  "tier": "primary"
+ },
+ "lamb-retherford-1947": {
+  "doi": "10.1103/PhysRev.72.241",
+  "anchors": [
+   "Lamb"
+  ],
+  "tier": "primary"
+ },
+ "sakharov-1967": {
+  "inspire": "a Sakharov and t \"violation of CP invariance\"",
+  "title_match": "baryon asymmetry",
+  "journal": "JETP Lett.",
+  "anchors": [
+   "Sakharov"
+  ],
+  "tier": "primary"
+ },
+ "fan-2023": {
+  "doi": "10.1103/PhysRevLett.130.071801",
+  "anchors": [
+   "decimal places"
+  ],
+  "tier": "primary"
+ },
+ "abbott-2017-multimessenger": {
+  "doi": "10.3847/2041-8213/aa91c9",
+  "anchors": [
+   "neutron"
+  ],
+  "tier": "primary"
+ },
+ "shapiro-1964": {
+  "doi": "10.1103/PhysRevLett.13.789",
+  "anchors": [
+   "Shapiro"
+  ],
+  "tier": "primary"
+ },
+ "huchra-1985": {
+  "doi": "10.1086/113777",
+  "anchors": [
+   "Einstein Cross"
+  ],
+  "tier": "primary"
+ },
+ "christenson-1964": {
+  "doi": "10.1103/PhysRevLett.13.138",
+  "anchors": [
+   "CP violation"
+  ],
+  "tier": "primary",
+  "override": {
+   "title": "Evidence for the 2π Decay of the K₂⁰ Meson",
+   "reason": "Crossref's title contains MathML that flattens to 'K 2 0'; restored as K₂⁰ (K-two-zero meson)",
+   "requires_title_contains": "Decay of the K"
+  }
+ }
+}

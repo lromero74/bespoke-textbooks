@@ -1,79 +1,274 @@
 #!/usr/bin/env python3
-"""Source checks for the book (no PDF needed).  python3 check_book.py   (or: make check)
+"""Source checks for the book (no PDF needed).   python3 check_book.py   (or: make check)
 
-Catches the mistakes we actually made while editing: dangling cross-references after a
-renumbering, missing or orphaned images, missing alt text, chapters without exactly two
-Quick Check questions or without an answer-key entry, a figure with no generator and no
-provenance note, and a missing AI-generation disclaimer. Exit code 1 if any check fails.
+Policy: whatever a program can catch, a program catches. Only judgment calls (does a sentence
+overstate its source? is a claim well chosen?) are left to review. Every check below exists
+because the problem it finds actually happened while writing this book:
+
+  structure   hand-typed chapter/figure/section numbers (must be {{N}} {{S}} {{F}} {{ref:...}}),
+              chapters without exactly Q1+Q2, chapters missing from the answer key, unbalanced markup
+  images      missing / orphaned / alt-less / tiny images, figure art cut off at the canvas edge,
+              chapter or figure numbers drawn into a figure (OCR, if tesseract is installed),
+              figures with neither a generator script nor a provenance note
+  citations   unknown keys, sources never cited, a citation whose author/subject is not named near it,
+              lock file out of step with sources.json, non-primary sources without a primary-source search
+  text        straight double quotes, doubled words, unbalanced brackets or curly quotes, placeholder
+              words (TODO...), bare ampersands, prose pointing at figures that do not exist
+  front       licenses, AI disclaimer, copyright page, bibliography present
+Exit code 1 if any check fails.
 """
+import json
 import re
+import shutil
+import subprocess
 import sys
-from pathlib import Path
+from html.parser import HTMLParser
 
-HERE = Path(__file__).resolve().parent
-SRC = HERE / "source"
-sys.path.insert(0, str(SRC))
-import build  # noqa: E402  (the assembler: also validates every {{placeholder}} / {{ref:slug}})
+import checklib
+from checklib import Report, build, plain
 
-errors, warnings = [], []
-
-
-def err(msg):
-    errors.append(msg)
+R = Report("book source")
+HERE, SRC = checklib.HERE, checklib.SRC
+VOID = {"img", "br", "hr", "meta", "link", "input", "wbr"}
 
 
-files, numbers, letters = build.load_parts()
-text = build.assemble()  # dies with a message on an unknown chapter reference
+# ------------------------------------------------------------------------------- structure
+class Balance(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stack, self.problems = [], []
 
-# --- images: every <img> exists, has alt text; no orphan files under images/
-srcs = re.findall(r'<img src="([^"]+)"(?: alt="([^"]*)")?', text)
-for src, alt in srcs:
-    if not (SRC / src).is_file():
-        err(f"missing image: {src}")
-    if not alt.strip():
-        err(f"image has no alt text: {src}")
-used = {s for s, _ in srcs}
-on_disk = {str(p.relative_to(SRC)) for p in (SRC / "images").rglob("*") if p.suffix in (".jpg", ".png")}
-for orphan in sorted(on_disk - used):
-    err(f"orphan image (not used by any part): {orphan}")
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID:
+            self.stack.append(tag)
 
-# --- figures: generator script, or an honest note in PROVENANCE.md
-prov = (SRC / "images" / "PROVENANCE.md").read_text(encoding="utf8") if (SRC / "images" / "PROVENANCE.md").exists() else ""
-for p in sorted((SRC / "images" / "figures").glob("*.png")):
-    if not (SRC / "figures-src" / f"{p.stem}.py").exists():
-        if p.name not in prov:
-            err(f"figure {p.name} has no figures-src/{p.stem}.py and is not listed in images/PROVENANCE.md")
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.problems.append(f"</{tag}> closes {self.stack[-1] if self.stack else 'nothing'}")
+            if tag in self.stack:
+                while self.stack and self.stack.pop() != tag:
+                    pass
         else:
-            warnings.append(f"figure {p.name}: no generator script (documented in PROVENANCE.md)")
+            self.stack.pop()
 
-# --- per-chapter structure
-for f in files:
-    if build.kind_of(f) != "chapter":
-        continue
-    n, part = numbers[build.slug_of(f)], build.resolve_part(f, f.read_text(encoding="utf8"), numbers, letters)
-    quick = re.search(r'class="quick">(.*?)</div>', part, flags=re.S)
-    qs = re.findall(r"<b>Q(\d+):</b>", quick.group(1)) if quick else []
-    if qs != ["1", "2"]:
-        err(f"chapter {n} ({f.name}): Quick Check must have exactly Q1 and Q2, found {qs}")
-    if not re.search(r"<b>Ch %d:</b>" % n, text):
-        err(f"chapter {n} ({f.name}): no '<b>Ch {n}:</b>' entry in the answer key")
 
-# --- licenses present
-for lic in ("LICENSE", "LICENSE-CONTENT.txt"):
-    if not (HERE.parent / lic).is_file():
-        err(f"missing {lic} at the repository root")
+def check_structure(files, numbers, letters, raw):
+    for f, text in raw.items():
+        name = f.name
+        kind = build.kind_of(f)
+        if kind in ("front", "end"):
+            continue
+        for m in re.finditer(r"Chapters? (\d+)", text):
+            R.err(f"{name}: hand-typed chapter number '{m.group(0)}' (use Chapter {{{{ref:slug}}}})")
+        for m in re.finditer(r"<b>Figure \d+\.\d+:", text):
+            R.err(f"{name}: hand-typed figure number '{m.group(0)}' (use <b>Figure {{{{F}}}}:</b>)")
+        for m in re.finditer(r"<h3[^>]*>\d+\.\d+ ", text):
+            R.err(f"{name}: hand-typed section number in '{m.group(0)}' (use {{{{S}}}})")
+        for m in re.finditer(r"<b>Ch \d+", text):
+            R.err(f"{name}: hand-typed answer-key label '{m.group(0)}' (use Ch {{{{ref:slug}}}})")
+        for m in re.finditer(r"Appendix [A-Z]\b(?! &mdash;)", text):
+            if "<h2" not in text[max(0, m.start() - 20):m.start()]:
+                R.err(f"{name}: hand-typed appendix letter '{m.group(0)}' (use {{{{aref:slug}}}})")
+        bal = Balance()
+        bal.feed(re.sub(r"<!DOCTYPE[^>]*>", "", text))
+        for p in bal.problems[:3]:
+            R.err(f"{name}: unbalanced markup: {p}")
+        if bal.stack and kind != "front":
+            R.err(f"{name}: unclosed tag(s): {bal.stack[:4]}")
+    full = build.assemble()
+    for f in files:
+        if build.kind_of(f) != "chapter":
+            continue
+        n, slug = numbers[build.slug_of(f)], build.slug_of(f)
+        part = build.resolve_part(f, raw[f], numbers, letters)
+        quick = re.search(r'class="quick">(.*?)</div>', part, flags=re.S)
+        qs = re.findall(r"<b>Q(\d+):</b>", quick.group(1)) if quick else []
+        if qs != ["1", "2"]:
+            R.err(f"chapter {n} ({f.name}): Quick Check must have exactly Q1 and Q2, found {qs}")
+        if not re.search(r"<b>Ch %d:</b>" % n, full):
+            R.err(f"chapter {n} ({f.name}): no '<b>Ch {n}:</b>' entry in the answer key")
+        secs = re.findall(r"<h3>(\d+\.\d+) ", part)
+        if not secs:
+            R.err(f"chapter {n} ({f.name}): no numbered sections")
+    if len(re.findall(r'<tr><td><a href="#(?:ch|app|back)-', full)) != len(numbers) + len(letters) + sum(
+            1 for f in files if build.kind_of(f) == "back"):
+        R.err("Contents row count != chapters + appendices + back matter")
+    return full
 
-# --- required front-matter content
-if "AI-generated content" not in text:
-    err("the AI-generation disclaimer is missing from the front matter")
-if len(re.findall(r'<tr><td>.*?</td><td class="pg">', text)) != len(numbers) + len(letters):
-    err("Contents row count != chapters + appendices")
 
-for w in warnings:
-    print("warning:", w)
-if errors:
-    print(f"\n{len(errors)} problem(s):")
-    for e in errors:
-        print(" -", e)
-    sys.exit(1)
-print(f"book source OK: {len(numbers)} chapters, {len(letters)} appendices, {len(srcs)} images, {len(warnings)} warning(s)")
+# --------------------------------------------------------------------------------- images
+def check_images(full):
+    import numpy as np
+    from PIL import Image
+    srcs = re.findall(r'<img src="([^"]+)"(?: alt="([^"]*)")?', full)
+    for src, alt in srcs:
+        if not (SRC / src).is_file():
+            R.err(f"missing image: {src}")
+        if len(alt.strip()) < 15:
+            R.err(f"image {src}: alt text missing or too short ({alt!r})")
+    used = {s for s, _ in srcs}
+    on_disk = {str(p.relative_to(SRC)) for p in (SRC / "images").rglob("*") if p.suffix in (".jpg", ".png")}
+    for orphan in sorted(on_disk - used):
+        R.err(f"orphan image (not used by any part): {orphan}")
+    prov = (SRC / "images" / "PROVENANCE.md").read_text(encoding="utf8") if (SRC / "images" / "PROVENANCE.md").exists() else ""
+    for p in sorted((SRC / "images" / "figures").glob("*.png")):
+        if not (SRC / "figures-src" / f"{p.stem}.py").exists():
+            if p.name not in prov:
+                R.err(f"figure {p.name} has no figures-src/{p.stem}.py and is not listed in images/PROVENANCE.md")
+            else:
+                R.warn(f"figure {p.name}: no generator script (documented in PROVENANCE.md)")
+        im = Image.open(p).convert("RGB")
+        a = np.asarray(im, dtype=int)
+        if im.width < 800:
+            R.err(f"figure {p.name} is only {im.width}px wide (needs >= 800 to print sharply)")
+        edge = np.concatenate([a[:3].reshape(-1, 3), a[-3:].reshape(-1, 3), a[:, :3].reshape(-1, 3), a[:, -3:].reshape(-1, 3)])
+        bg = np.median(edge, axis=0)
+        off = (np.abs(edge - bg).max(axis=1) > 24).mean()
+        if off > 0.002:
+            R.err(f"figure {p.name}: art touches the image edge ({off:.1%} of the border differs from the background): cut off?")
+        if a.std() < 5:
+            R.err(f"figure {p.name} looks blank")
+    for p in sorted((SRC / "images" / "photos").glob("*.jpg")):
+        im = Image.open(p)
+        if im.width < 600:
+            R.err(f"photo {p.name} is only {im.width}px wide")
+    if shutil.which("tesseract"):
+        for p in sorted((SRC / "images" / "figures").glob("*.png")):
+            out = subprocess.run(["tesseract", str(p), "-", "--psm", "11"], capture_output=True, text=True).stdout
+            for m in re.finditer(r"\b(?:Chapter|Ch\.?|Figure|Fig\.?)\s*\d+", out):
+                R.err(f"figure {p.name} has a chapter/figure number drawn into it: '{m.group(0)}' (numbers must not be baked into art)")
+    else:
+        R.warn("tesseract not installed: skipped the check for chapter numbers drawn into figures")
+
+
+# ------------------------------------------------------------------------------ citations
+def check_citations(files, numbers, letters, raw):
+    sources = {k: v for k, v in json.loads((SRC / "bib" / "sources.json").read_text(encoding="utf8")).items() if not k.startswith("_")}
+    lock = json.loads((SRC / "bib" / "lock.json").read_text(encoding="utf8"))
+    for k in sorted(set(sources) ^ set(lock)):
+        R.err(f"bib: {k} is in {'sources.json' if k in sources else 'lock.json'} only (run `make bib`)")
+    dois = {}
+    for k, e in lock.items():
+        spec = sources.get(k, {})
+        if not e.get("fetched"):
+            R.err(f"bib: {k} was never fetched")
+        if e["kind"] == "article":
+            if e.get("doi") in dois:
+                R.err(f"bib: {k} and {dois[e['doi']]} are the same DOI")
+            dois[e.get("doi")] = k
+            for field in ("title", "container", "year"):
+                if not e.get(field):
+                    R.err(f"bib: {k} has no {field}")
+            if not e["authors"]:
+                R.err(f"bib: {k} has no authors")
+            for field in ("title", "container"):
+                if re.search(r"[�]|&amp;|<[a-z]", e.get(field) or ""):
+                    R.err(f"bib: {k} {field} is corrupted: {e[field]!r}")
+        else:
+            if not e.get("verified_strings"):
+                R.err(f"bib: web source {k} has no verified strings")
+        if spec.get("tier", "primary") not in ("primary", "official", "review"):
+            R.err(f"bib: {k} has unknown tier {spec.get('tier')!r}")
+        if spec.get("tier") == "review":
+            seek = spec.get("seek_primary") or {}
+            if not seek.get("queries") or not seek.get("note"):
+                R.err(f"bib: {k} is a review source but has no seek_primary queries and note (policy: primary sources preferred, "
+                      "and every build searches for one)")
+            for rj in seek.get("rejected", []):
+                if not rj.get("reason"):
+                    R.err(f"bib: {k} rejected candidate {rj} without a reason")
+        if e.get("override_reason"):
+            R.warn(f"bib: {k} record corrected by hand: {e['override_reason']}")
+    # markers: known keys, anchors near them, every source cited
+    cited = set()
+    for f, text in raw.items():
+        if build.kind_of(f) not in ("chapter", "appendix"):
+            continue
+        resolved = build.resolve_part(f, text, numbers, letters)
+        for m in re.finditer(r"\{\{cite:([a-z0-9,\s-]+)\}\}", resolved):
+            before = plain(re.sub(r"\{\{cite:[^}]*\}\}", "", resolved[max(0, m.start() - 1500):m.start()]))[-400:].lower()
+            for key in (k.strip() for k in m.group(1).split(",")):
+                cited.add(key)
+                if key not in lock:
+                    R.err(f"{f.name}: citation of unknown source {key!r}")
+                    continue
+                if not any(a.lower() in before for a in lock[key]["anchors"]):
+                    R.err(f"{f.name}: citation {key!r} is not near any of {lock[key]['anchors']} (misplaced citation?): ...{before[-90:]!r}")
+    for k in sorted(set(lock) - cited):
+        R.err(f"bib: source {k} is in the bibliography data but never cited")
+
+
+# ------------------------------------------------------------------------------------ text
+def prose_nodes(full):
+    body = checklib.body_of(full)
+    body = re.sub(r'<p class="ref".*?</p>', "", body, flags=re.S)  # bibliography formatting is generated
+    return re.findall(r">([^<>]+)<", body)
+
+
+def check_text(full, raw):
+    import html as _html
+    for node in prose_nodes(full):
+        t = _html.unescape(node)
+        if '"' in t:
+            R.err(f"straight double quote in prose (use curly quotes): ...{t.strip()[:80]!r}")
+        if re.search(r"\b(?:TODO|FIXME|XXX|TBD|lorem ipsum)\b|\?\?\?", t, flags=re.I):
+            R.err(f"placeholder text left in the book: {t.strip()[:80]!r}")
+    for f, text in raw.items():
+        if re.search(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);)", re.sub(r"\{\{[^}]*\}\}", "", text)):
+            bad = re.search(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);).{0,25}", text).group(0)
+            R.err(f"{f.name}: bare '&' (write &amp;): {bad!r}")
+    body = checklib.body_of(full)
+    blocks = list(re.finditer(r"<(p|li|td|h3)\b[^>]*>(.*?)</\1>", body, flags=re.S))
+    blocks += list(re.finditer(r'<div class="(?:cap|intro|equation)">(.*?)</div>', body, flags=re.S))
+    for m in blocks:
+        t = plain(m.group(m.lastindex)).strip()
+        if not t or "doi:" in t:
+            continue
+        if t.count("(") != t.count(")"):
+            R.err(f"unbalanced parentheses: ...{t[:90]!r}")
+        if t.count("“") != t.count("”"):
+            R.err(f"unbalanced curly double quotes: ...{t[:90]!r}")
+    flat = re.sub(r"\s+", " ", plain(body))
+    for m in re.finditer(r"\b([A-Za-z]{2,})\s+\1\b", flat, flags=re.I):
+        if m.group(1).lower() not in ("that", "had"):
+            R.err(f"doubled word '{m.group(0)}': ...{flat[max(0, m.start() - 40):m.end() + 40]!r}")
+    # prose pointing at figures
+    labels = set(re.findall(r'<b id="fig-[\d-]+">Figure ([\d.]+):', full))
+    prose = re.sub(r'<b id="fig-[\d-]+">Figure [\d.]+:</b>', "", re.sub(r'<table class="toc.*?</table>', "", body, flags=re.S))
+    for m in re.finditer(r"Figure (\d+\.\d+)", plain(prose)):
+        if m.group(1) not in labels:
+            R.err(f"prose refers to Figure {m.group(1)}, which does not exist")
+
+
+# ------------------------------------------------------------------------------------ front
+def check_front(full):
+    for lic in ("LICENSE", "LICENSE-CONTENT.txt"):
+        if not (HERE.parent / lic).is_file():
+            R.err(f"missing {lic} at the repository root")
+    for needle, what in (("AI-generated content", "the AI-generation disclaimer"),
+                         ('class="copyrightpage"', "the copyright page"),
+                         ("CC BY-NC-SA 4.0", "the license statement on the copyright page"),
+                         ('id="ref-', "a bibliography (no citations found)"),
+                         ('class="toc lof"', "the List of Figures")):
+        if needle not in full:
+            R.err(f"{what} is missing from the book")
+    if (HERE / "VERSION").read_text().strip() not in full:
+        R.err("the version from VERSION is not printed in the book")
+
+
+def main():
+    files, numbers, letters = build.load_parts()
+    raw = {f: f.read_text(encoding="utf8") for f in files}
+    full = check_structure(files, numbers, letters, raw)
+    check_images(full)
+    check_citations(files, numbers, letters, raw)
+    check_text(full, raw)
+    check_front(full)
+    R.finish(f"{len(numbers)} chapters, {len(letters)} appendices, {len(re.findall('<img ', full))} images, "
+             f"{len(re.findall('class=\"cite\"', full))} citation markers")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,3 +5,4 @@ weasyprint==70.0     # PDF rendering
 matplotlib==3.11.2   # regenerates the line-art figures (figures-src/*.py)
 numpy==2.4.6
 Pillow==13.0.0
+pypdf==7.2.0     # reads the built PDF for check_pdf.py

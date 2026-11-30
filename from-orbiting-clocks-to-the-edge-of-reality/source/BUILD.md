@@ -1,5 +1,10 @@
 # Building the book
 
+**What is checked automatically.** `make check` (source + a recomputation of every worked example),
+`make check-pdf` (the built PDF: page numbers, Contents, links, accessibility, layout, fonts) and
+`make test-checks` (injects real defects and requires the checks to catch them). Only judgment calls
+(does a sentence overstate its source?) are left to review.
+
 From the repository root: `make setup` once, then `make check` and `make pdf` (see the root README).
 Without make: `cd source && python3 build.py` (needs the packages in `requirements.txt` and `pdftotext`).
 
@@ -27,3 +32,15 @@ with the real numbers; the build checks they did not move.
 
 `make check`, `make pdf`, then `make version` (VERSION, PDF and git tag agree). Release steps
 are in the book README.
+
+## Citations and the bibliography
+
+Cite with `{{cite:key}}` (several: `{{cite:a,b}}`) right after the claim. Numbers follow first appearance
+and the Bibliography is generated; nothing is typed by hand. Every source lives in `bib/sources.json`
+(a DOI, an INSPIRE query or a URL plus strings the page must contain, and the names that must appear near
+each citation). `make bib` fetches the real records into `bib/lock.json` (authors, title, journal, year,
+pages come from Crossref/INSPIRE, never from memory); the build and checks read only the lock, so builds
+are offline. **Primary sources only** (the original paper or an official record). A review article is
+allowed only where no primary exists; it must carry a `seek_primary` block, and every build runs
+`bib/seek.py` to look for a primary source that has turned up. To dismiss a candidate after reading it:
+`python3 source/bib/seek.py --dismiss KEY "reason"`.

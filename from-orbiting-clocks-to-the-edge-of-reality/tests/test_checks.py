@@ -1,0 +1,207 @@
+"""Do the checks actually catch what they are meant to catch?   python3 -m unittest discover -s tests -v   (make test-checks)
+
+Each test copies the book, injects ONE defect of a kind that really occurred while writing it, runs the
+relevant checker and requires that it FAILS with the expected message. A baseline test requires the
+unmodified copy to PASS, so a check cannot "work" by failing on everything. Source-level tests are fast;
+the rendered-PDF tests rebuild the PDF (about 40 s each) and run unless SKIP_SLOW=1.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+BOOK = Path(__file__).resolve().parent.parent
+ROOT = BOOK.parent
+SLOW = not os.environ.get("SKIP_SLOW")
+
+
+class Sandbox:
+    """A throw-away copy of the book that tests may damage."""
+
+    def __init__(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="bookcheck-"))
+        for f in ("LICENSE", "LICENSE-CONTENT.txt"):
+            shutil.copy(ROOT / f, self.tmp / f)
+        self.book = self.tmp / BOOK.name
+        shutil.copytree(BOOK, self.book, ignore=shutil.ignore_patterns("*.pdf", "book.html", "__pycache__", "tests", ".figs-orig"))
+        self.text = self.book / "source" / "text"
+
+    def edit(self, relpath, old, new, count=1):
+        p = self.book / relpath
+        t = p.read_text(encoding="utf-8")
+        assert t.count(old) >= 1, f"test setup: {old[:50]!r} not found in {relpath}"
+        p.write_text(t.replace(old, new, count), encoding="utf-8")
+
+    def run(self, script, *args):
+        r = subprocess.run([sys.executable, script, *args], cwd=self.book, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    def cleanup(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+class CheckTests(unittest.TestCase):
+    def setUp(self):
+        self.sb = Sandbox()
+        self.addCleanup(self.sb.cleanup)
+
+    def fails(self, script, expect, *args):
+        code, out = self.sb.run(script, *args)
+        self.assertNotEqual(code, 0, f"{script} should have FAILED; output:\n{out[-600:]}")
+        self.assertIn(expect, out, f"{script} failed, but not with the expected message:\n{out[-900:]}")
+
+    def passes(self, script):
+        code, out = self.sb.run(script)
+        self.assertEqual(code, 0, f"{script} should pass on the unmodified book:\n{out[-900:]}")
+
+    def t(self, name):
+        return f"source/text/{name}"
+
+
+class SourceChecks(CheckTests):
+    def test_baseline_passes(self):
+        self.passes("check_book.py")
+        self.passes("check_numbers.py")
+
+    # ---- structure: the numbering that used to be typed by hand
+    def test_hand_typed_chapter_number(self):
+        self.sb.edit(self.t("150-general-relativity.html"), "Chapter {{ref:black-holes}}", "Chapter 7")
+        self.fails("check_book.py", "hand-typed chapter number")
+
+    def test_hand_typed_figure_number(self):
+        self.sb.edit(self.t("150-general-relativity.html"), "<b>Figure {{F}}:</b>", "<b>Figure 6.9:</b>")
+        self.fails("check_book.py", "hand-typed figure number")
+
+    def test_third_quick_check_question(self):
+        self.sb.edit(self.t("110-light.html"), "<b>Q2:</b>", "<b>Q3:</b> Extra?<br><b>Q2:</b>")
+        self.fails("check_book.py", "Quick Check must have exactly")
+
+    def test_unbalanced_markup(self):
+        self.sb.edit(self.t("110-light.html"), "</h3>", "", 1)
+        self.fails("check_book.py", "unclosed tag")
+
+    def test_prose_cites_missing_figure(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>As Figure 99.9 shows, ", 1)
+        self.fails("check_book.py", "Figure 99.9, which does not exist")
+
+    # ---- text hygiene
+    def test_straight_quotes(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", '<p>He said "hello" to them. ', 1)
+        self.fails("check_book.py", "straight double quote")
+
+    def test_doubled_word(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>This is is wrong. ", 1)
+        self.fails("check_book.py", "doubled word")
+
+    def test_unbalanced_parenthesis(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>An opening (parenthesis never closed. ", 1)
+        self.fails("check_book.py", "unbalanced parentheses")
+
+    # ---- images
+    def test_image_without_alt_text(self):
+        p = self.sb.text / "110-light.html"
+        txt = re.sub(r'(<img src="images/photos/sunbeam.jpg" alt=")[^"]*"', r'\1"', p.read_text(encoding="utf-8"), count=1)
+        p.write_text(txt, encoding="utf-8")
+        self.fails("check_book.py", "alt text missing or too short")
+
+    def test_orphan_image(self):
+        shutil.copy(self.sb.book / "source/images/photos/sunbeam.jpg", self.sb.book / "source/images/photos/zzz-unused.jpg")
+        self.fails("check_book.py", "orphan image")
+
+    def test_figure_cut_off_at_the_canvas_edge(self):
+        from PIL import Image, ImageDraw
+        p = self.sb.book / "source/images/figures/atomic-clock-loop.png"
+        im = Image.open(p).convert("RGB")
+        ImageDraw.Draw(im).rectangle([0, 200, 40, 500], fill=(30, 90, 140))     # art running off the left edge
+        im.save(p)
+        self.fails("check_book.py", "touches the image edge")
+
+    # ---- citations
+    def test_citation_of_unknown_source(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>Claim.{{cite:nobody-1999}} ", 1)
+        self.fails("check_book.py", "unknown source")
+
+    def test_citation_attached_to_the_wrong_claim(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", "<p>Light is a wave.{{cite:bell-1964}} ", 1)
+        self.fails("check_book.py", "is not near any of")
+
+    def test_source_never_cited(self):
+        self.sb.edit(self.t("250-edge-of-reality.html"), "{{cite:fan-2023}}", "")
+        self.fails("check_book.py", "never cited")
+
+    def test_secondary_source_without_a_primary_search(self):
+        import json
+        p = self.sb.book / "source/bib/sources.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        del d["ashby-2003"]["seek_primary"]
+        p.write_text(json.dumps(d), encoding="utf-8")
+        self.fails("check_book.py", "seek_primary")
+
+    def test_missing_license(self):
+        (self.sb.tmp / "LICENSE-CONTENT.txt").unlink()
+        self.fails("check_book.py", "missing LICENSE-CONTENT.txt")
+
+    # ---- numbers
+    def test_wrong_rounding_of_a_worked_example(self):
+        self.sb.edit(self.t("180-escape.html"), "<b>2.37 km/s</b>", "<b>2.38 km/s</b>")      # the actual slip found in v10
+        self.fails("check_numbers.py", "Moon escape speed (km/s)")
+
+    def test_wrong_arithmetic_in_a_worked_example(self):
+        self.sb.edit(self.t("150-general-relativity.html"), "2.07 &times; 10<sup>&minus;43</sup>", "2.70 &times; 10<sup>&minus;43</sup>")
+        self.fails("check_numbers.py", "8piG/c^4")
+
+    def test_unit_conversion_mismatch(self):
+        self.sb.edit(self.t("180-escape.html"), "37,800 mph", "33,800 mph")
+        self.fails("check_numbers.py", "mph")
+
+    def test_a_checked_number_removed_from_the_text(self):
+        self.sb.edit(self.t("100-puzzle-of-light.html"), "(the measured value is 299,792 km/s)", "")
+        self.fails("check_numbers.py", "printed result not found")
+
+
+@unittest.skipUnless(SLOW, "SKIP_SLOW set")
+class RenderedPdfChecks(CheckTests):
+    def build(self):
+        r = subprocess.run([sys.executable, "build.py"], cwd=self.sb.book / "source", capture_output=True, text=True,
+                           env={**os.environ, "NO_NETWORK": "1"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_baseline_pdf_passes(self):
+        self.build()
+        self.passes("check_pdf.py")
+
+    def test_page_numbers_that_do_not_restart(self):
+        self.sb.edit("source/style.css", "/*BODYSTART*/", "")
+        # keep the body-start machinery from re-adding the rule
+        self.sb.edit("source/build.py", 'f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else ""', '""')
+        self.build()
+        self.fails("check_pdf.py", "folio")
+
+    def test_chapters_not_on_right_hand_pages(self):
+        self.sb.edit("source/style.css", ".pagebreak { break-before: recto; }", ".pagebreak { break-before: page; }")
+        self.build()
+        self.fails("check_pdf.py", "right-hand page")
+
+    def test_untagged_pdf_and_missing_language(self):
+        self.sb.edit("source/build.py", '"--pdf-variant", "pdf/ua-1"', '"--uncompressed-pdf"')
+        self.build()
+        self.fails("check_pdf.py", "not tagged")
+
+    def test_missing_metadata(self):
+        self.sb.edit("source/text/000-front.html", '<meta name="author"', '<meta name="x-author"')
+        self.build()
+        self.fails("check_pdf.py", "Author is empty")
+
+    def test_lines_too_long_to_read(self):
+        self.sb.edit("source/style.css", "margin: 22mm 26mm 20mm 32mm", "margin: 22mm 6mm 20mm 8mm")
+        self.sb.edit("source/style.css", "@page :left { margin: 22mm 32mm 20mm 26mm; }", "@page :left { margin: 22mm 8mm 20mm 6mm; }")
+        self.build()
+        self.fails("check_pdf.py", "prose lines run up to")
+
+
+if __name__ == "__main__":
+    unittest.main()
