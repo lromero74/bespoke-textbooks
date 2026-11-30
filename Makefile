@@ -3,7 +3,8 @@ BOOK   := from-orbiting-clocks-to-the-edge-of-reality
 VENV   := .venv
 # use the virtualenv made by `make setup` if it exists, else whatever python3 is on PATH
 PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(abspath $(VENV)/bin/python),python3)
-FIGS   := $(wildcard $(BOOK)/source/figures-src/*.py)
+# figstyle.py is the shared type-size helper imported by the generators, not a generator itself.
+FIGS   := $(filter-out %/figstyle.py,$(wildcard $(BOOK)/source/figures-src/*.py))
 
 .PHONY: help setup pdf html figures figures-check check check-pdf test-checks bib seek version release-check clean
 help:

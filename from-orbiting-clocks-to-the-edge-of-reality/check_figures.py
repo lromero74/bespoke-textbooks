@@ -21,6 +21,8 @@ NEW = HERE / "source" / "images" / "figures"
 def main(orig_dir):
     bad = 0
     for gen in sorted((HERE / "source" / "figures-src").glob("*.py")):
+        if gen.stem == "figstyle":      # the shared type-size helper, not a generator
+            continue
         name = gen.stem + ".png"
         a = np.asarray(Image.open(Path(orig_dir) / name).convert("RGB"), dtype=int)
         b = np.asarray(Image.open(NEW / name).convert("RGB"), dtype=int)

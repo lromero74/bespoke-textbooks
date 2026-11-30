@@ -47,17 +47,20 @@ All six were made with the session's image-generation tool (the "Nano Banana" im
 
 ## Line-art figures (figures/, 22 images)
 
-**Reproducible (11):** `atomic-clock-loop.png`, `bell-setup.png`, `lensing-geometry.png`, `gamma.png`, `assist.png`, `leap-seconds.png`, `trip-time.png`, `band-gap.png`, `mass-defect.png`, `neutron-proton.png`, `coin-microstates.png`.
-Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the root
-`requirements.txt`, bundled DejaVu Sans). `make figures` regenerates them; the regenerated
-files were verified pixel-identical to the committed ones. `gamma.png` and `assist.png` were rebuilt from computed values in version 12.1.0, which corrected two numbers in the earlier art (Parker Solar Probe gamma 1.000000002 -> 1.0000002051; Pioneer 10 11.9 -> 11.8 km/s, matching the Chapter 9 table).
+**All 22 figures are reproducible.** Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the
+root `requirements.txt`, bundled DejaVu Sans), and the shared type sizes live in one helper,
+`../figures-src/figstyle.py`. `make figures` regenerates them and `make figures-check` verifies the committed
+PNGs against a fresh run (pixel tolerance, since antialiasing differs by platform). Numbers in the quantitative
+figures are computed in the script from the same formulas the text uses (`check_numbers.py` audits the text side).
 
-**Committed images with no generator script in the repo (13):** these come from earlier
-editions whose scripts were not kept: `assist.png`, `clockshift.png`, `fields.png`,
-`gamma.png`, `hubble.png`, `light-clock.png`, `light-expansion.png`, `pair.png`,
-`spacetime.png`, `speedwindow.png`, `timeline.png`, `vanallen.png`, `well.png`.
-The quantitative ones were computed from the formulas in the text. Recreating their scripts
-is tracked in the CHANGELOG ("Unreleased").
+- Rebuilt from computed values in 12.1.0: `gamma.png`, `assist.png` (this corrected two numbers in the earlier art).
+- Regenerated in 13.1.0 from scripts the repo had lacked: `clockshift.png`, `fields.png`, `hubble.png`, `light-clock.png`,
+  `light-expansion.png`, `pair.png`, `spacetime.png`, `speedwindow.png`, `timeline.png`, `vanallen.png`, `well.png`.
+  Their content is unchanged except `light-expansion.png`, which now shows the "then" and "later" grids side by side so the
+  growing gap between two marked galaxies is visible, and whose bar axis is labelled "log10 of minutes".
+- **Illustrative, not data:** the scatter in `hubble.png` (52 points around H0 = 70 km/s/Mpc, a fixed seed) is a teaching
+  illustration, not Hubble's or any survey's measurements; `well.png`, `vanallen.png` and `fields.png` are schematic shapes.
+  Their captions say so (the Hubble caption was corrected in 13.1.0: it had called the simulated scatter "real").
 
 ## Fonts
 

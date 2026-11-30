@@ -225,6 +225,29 @@ def main():
     check("entropy of the even split (J/K)", 1.38e-23 * log(comb(100, 50)), r"= (9\.2 × 10\^\(-22\)) J/K")
     check("black-hole entropy over k (try-it answer)", 4 * pi * G * 1.99e30 ** 2 / (hbar * c), r"= (1\.05 × 10\^\(77\))\.")
 
+    # ---- Going Deeper boxes added to Light, Spacetime, Talking Across Space
+    check("green light frequency", c / 500e-9, r"= (6\.00 × 10\^\(14\)) Hz")
+    check("100 MHz wavelength", c / 1e8, r"= (3\.0) m")
+    check("700 nm frequency (try-it answer)", c / 700e-9, r"About (4\.29 × 10\^\(14\)) Hz")
+    check("now-line crossing of the worldline", 2.0 - 0.6 * 1.2, r"= (1\.28) s")
+    check("traveller's clock difference between B and A", 1.25 * 0.6 * 1.2, r"= (0\.90) s")
+    check("now-line crossing at 0.8c (try-it answer)", 2.0 - 0.8 * 1.2, r"= 2\.0 - 0\.8 × 1\.2 = (1\.04) s")
+    check("clock difference at 0.8c (try-it answer)", (1 / sqrt(1 - 0.64)) * 0.8 * 1.2, r"= (1\.60) s in the traveller")
+    check("Mars light time (s)", 4.0e11 / c, r"= (1,333) s", unit=1)
+    check("Mars light time (min)", 4.0e11 / c / 60, r"= (22\.2) minutes")
+    check("Voyager 1 light time (s), from the displayed d = 2.6e13 m", 2.6e13 / c, r"= ([\d,]+) s\s*\n\s*= 24", unit=1)
+    check("Voyager 1 light time (hours)", 2.6e13 / c / 3600, r"= (24\.1) hours")
+    check("Mars round trip (try-it answer)", 2 * 4.0e11 / c / 60, r"= (44\.4) minutes")
+
+    # ---- Entanglement box (CHSH)
+    from math import cos, radians
+    check("E(a,b)", -cos(radians(45)), r"E\(a,b\) = -cos 45° = (-0\.7071)")
+    check("E(a,b') (printed with a plus sign)", -cos(radians(135)), r"E\(a,b′\) = -cos 135° = \+(0\.7071)")
+    S4 = -cos(radians(45)) - (-cos(radians(135))) + (-cos(radians(45))) + (-cos(radians(45)))
+    check("CHSH value for the entangled pair", S4, r"= (-2\.828)\s")
+    check("|S|", abs(S4), r"\|S\| = (2\.83)")
+    check("standard errors above the classical limit (try-it answer)", (2.42 - 2) / 0.20, r"= (2\.1) standard errors")
+
     # ---- generic: every "X km/s (≈Y mph)" pair in the book
     for m in re.finditer(r"(\d+(?:\.\d+)?) km/s \(≈?([\d,]+) mph\)", text):
         kms, mph = float(m.group(1)), float(m.group(2).replace(",", ""))

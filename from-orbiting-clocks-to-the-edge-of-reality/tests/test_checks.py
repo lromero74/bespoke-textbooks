@@ -89,6 +89,17 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("110-light.html"), "<p>", "<p>As Figure 99.9 shows, ", 1)
         self.fails("check_book.py", "Figure 99.9, which does not exist")
 
+    def test_chapter_missing_its_going_deeper_box(self):
+        import re as _re
+        p = self.sb.text / "130-moving-clocks.html"
+        txt = p.read_text(encoding="utf-8")
+        p.write_text(_re.sub(r'<div class="deeper">.*?</div></div>\s*', "", txt, count=1, flags=_re.S).replace('class="deeper"', 'class="x"'), encoding="utf-8")
+        self.fails("check_book.py", "no 'Going Deeper' box")
+
+    def test_stale_going_deeper_exemption(self):
+        self.sb.edit("source/no-going-deeper.json", '"_comment"', '"light": "a stale exemption", "_comment"')
+        self.fails("check_book.py", "now has a Going Deeper box")
+
     # ---- text hygiene
     def test_straight_quotes(self):
         self.sb.edit(self.t("110-light.html"), "<p>", '<p>He said "hello" to them. ', 1)
@@ -120,6 +131,31 @@ class SourceChecks(CheckTests):
         ImageDraw.Draw(im).rectangle([0, 200, 40, 500], fill=(30, 90, 140))     # art running off the left edge
         im.save(p)
         self.fails("check_book.py", "touches the image edge")
+
+    def test_figure_without_a_generator_script(self):
+        (self.sb.book / "source/figures-src/gamma.py").unlink()
+        self.fails("check_book.py", "has no generator script")
+
+    def test_figure_art_lost_in_whitespace(self):
+        from PIL import Image, ImageDraw
+        p = self.sb.book / "source/images/figures/gamma.png"
+        im = Image.new("RGB", Image.open(p).size, "white")
+        ImageDraw.Draw(im).rectangle([400, 300, 700, 500], fill=(30, 90, 140))   # a small blob on a big canvas
+        im.save(p)
+        self.fails("check_book.py", "fills only")
+
+    def test_figure_lettering_too_small(self):
+        from PIL import Image
+        p = self.sb.book / "source/images/figures/gamma.png"
+        im = Image.open(p).convert("RGB")
+        w, h = im.size
+        small = im.resize((int(w * 0.7), int(h * 0.7)))     # shrink the whole figure (lettering with it), still OCR-readable ...
+        canvas = Image.new("RGB", (w, h), "white")
+        canvas.paste(small, (int(w * 0.15), int(h * 0.15))) # ... and float it in the middle
+        from PIL import ImageDraw
+        ImageDraw.Draw(canvas).rectangle([20, 20, w - 21, h - 21], outline=(120, 120, 120), width=2)   # keeps coverage high, edge clear
+        canvas.save(p)
+        self.fails("check_book.py", "lettering is too small")
 
     # ---- citations
     def test_citation_of_unknown_source(self):

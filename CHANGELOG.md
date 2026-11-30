@@ -4,8 +4,21 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book. Not every change is a major one: see the bump policy in each book's README.
 
 ## [Unreleased]
-- Adopt the remaining 11 regenerated line-art figures after review (generators exist; see `source/images/PROVENANCE.md`).
 - Still to do: an index.
+
+## [13.1.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MINOR: added content and tooling, nothing renumbered)
+**Going Deeper for every chapter.** Four chapters had no "Going Deeper" box; each now has one, with worked examples, a Try-it question and an answer-key entry, and every number is recomputed by `check_numbers.py`:
+- Light: colour, wavelength and frequency (green light 6.00 x 10^14 Hz; an FM radio wave 3.0 m).
+- Spacetime: how tilted someone else's "now" is (the traveller's "now" meets your worldline at 1.28 s; B is 0.90 s in the traveller's future).
+- Talking Across Space: how late the news is (Mars 22.2 minutes; Voyager 1 24.1 hours).
+- Entanglement: why pre-set instructions cannot reach 2.83 (the CHSH bound of 2, the quantum value 2.83 from -cos theta, the 2015 Delft test S = 2.42 +/- 0.20 in 245 trials). The Cirel'son 1980 paper is added to the Bibliography (100 cited sources).
+
+**All 22 line-art figures are now reproducible.** The 11 legacy figures (clockshift, fields, hubble, light-clock, light-expansion, pair, spacetime, speedwindow, timeline, vanallen, well) have generator scripts in `source/figures-src/`, a shared type-size helper `figstyle.py`, and are regenerated pixel-identically by `make figures-check`. Lettering is larger and overlaps are removed. `light-expansion` now shows the "then" and "later" grids side by side with two marked galaxies, so the growing gap is visible, and its axis is labelled "log10 of minutes".
+
+**Corrected captions.** The Hubble figure's caption called its scatter "real" although the dots are an illustration (simulated scatter about the law); it now says so. The gravity-well and fields captions now say "schematic".
+
+**New checks (each with an injection test):** every chapter has a Going Deeper box unless listed with a reason in `source/no-going-deeper.json`; every figure has a generator script (was only a warning); art must fill at least 40% of its canvas; OCR'd lettering must be at least 0.75% of the image width (all 22 figures measure 0.85-1.27%); the READMEs' "cited sources" count is checked against the Bibliography.
+
 
 ## [13.0.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MAJOR: six chapters inserted, so later chapter numbers change)
 **Six new chapters** (the book grows from 16 to 22 chapters, 133 to 168 pages):

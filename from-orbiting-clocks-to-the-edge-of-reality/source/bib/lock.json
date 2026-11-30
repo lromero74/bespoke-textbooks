@@ -33152,6 +33152,29 @@
   "volume": "13",
   "year": 1964
  },
+ "cirelson-1980": {
+  "anchors": [
+   "Cirel"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Cirel'son",
+    "given": "B. S."
+   }
+  ],
+  "container": "Letters in Mathematical Physics",
+  "doi": "10.1007/bf00417500",
+  "fetched": "2026-11-30",
+  "issue": "2",
+  "kind": "article",
+  "pages": "93-100",
+  "tier": "primary",
+  "title": "Quantum generalizations of Bell's inequality",
+  "url": "https://doi.org/10.1007/bf00417500",
+  "volume": "4",
+  "year": 1980
+ },
  "clausius-1865": {
   "anchors": [
    "Clausius"

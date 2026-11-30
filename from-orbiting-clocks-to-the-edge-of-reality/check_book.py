@@ -9,7 +9,8 @@ because the problem it finds actually happened while writing this book:
               chapters without exactly Q1+Q2, chapters missing from the answer key, unbalanced markup
   images      missing / orphaned / alt-less / tiny images, figure art cut off at the canvas edge,
               chapter or figure numbers drawn into a figure (OCR, if tesseract is installed),
-              figures with neither a generator script nor a provenance note
+              figures without a generator script, art that fills too little of its canvas,
+              lettering too small to print legibly (OCR height)
   citations   unknown keys, sources never cited, a citation whose author/subject is not named near it,
               lock file out of step with sources.json, non-primary sources without a primary-source search
   text        straight double quotes, doubled words, unbalanced brackets or curly quotes, placeholder
@@ -17,9 +18,12 @@ because the problem it finds actually happened while writing this book:
   front       licenses, AI disclaimer, copyright page, bibliography present
 Exit code 1 if any check fails.
 """
+import csv
+import io
 import json
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 from html.parser import HTMLParser
@@ -29,6 +33,10 @@ from checklib import Report, build, plain
 
 R = Report("book source")
 HERE, SRC = checklib.HERE, checklib.SRC
+# Figure legibility floors, measured on the 22 accepted figures: art covers >= 41% of the canvas, and OCR'd words are
+# 0.85-1.27% of the image width tall (width, because figures print at a fixed page width whatever their height).
+MIN_ART_COVERAGE = 0.40
+MIN_TEXT_WIDTH_PCT = 0.75
 VOID = {"img", "br", "hr", "meta", "link", "input", "wbr"}
 
 
@@ -95,6 +103,13 @@ def check_structure(files, numbers, letters, raw):
             R.err(f"chapter {n} ({f.name}): Quick Check must have exactly Q1 and Q2, found {qs}")
         if not re.search(r"<b>Ch %d:</b>" % n, full):
             R.err(f"chapter {n} ({f.name}): no '<b>Ch {n}:</b>' entry in the answer key")
+        exempt = json.loads((SRC / "no-going-deeper.json").read_text(encoding="utf8"))
+        boxes = part.count('class="deeper"')
+        slug_ = build.slug_of(f)
+        if boxes == 0 and slug_ not in exempt:
+            R.err(f"chapter {n} ({f.name}): no 'Going Deeper' box, and it is not listed with a reason in source/no-going-deeper.json")
+        if boxes > 0 and slug_ in exempt:
+            R.err(f"chapter {n} ({f.name}) now has a Going Deeper box: remove it from source/no-going-deeper.json")
         secs = re.findall(r"<h3>(\d+\.\d+) ", part)
         if not secs:
             R.err(f"chapter {n} ({f.name}): no numbered sections")
@@ -121,10 +136,7 @@ def check_images(full):
     prov = (SRC / "images" / "PROVENANCE.md").read_text(encoding="utf8") if (SRC / "images" / "PROVENANCE.md").exists() else ""
     for p in sorted((SRC / "images" / "figures").glob("*.png")):
         if not (SRC / "figures-src" / f"{p.stem}.py").exists():
-            if p.name not in prov:
-                R.err(f"figure {p.name} has no figures-src/{p.stem}.py and is not listed in images/PROVENANCE.md")
-            else:
-                R.warn(f"figure {p.name}: no generator script (documented in PROVENANCE.md)")
+            R.err(f"figure {p.name} has no generator script figures-src/{p.stem}.py (every line-art figure must be reproducible; see images/PROVENANCE.md)")
         im = Image.open(p).convert("RGB")
         a = np.asarray(im, dtype=int)
         if im.width < 800:
@@ -136,15 +148,27 @@ def check_images(full):
             R.err(f"figure {p.name}: art touches the image edge ({off:.1%} of the border differs from the background): cut off?")
         if a.std() < 5:
             R.err(f"figure {p.name} looks blank")
+        ys, xs = np.where(np.abs(a - bg).max(axis=2) > 24)
+        if len(ys):
+            cover = ((ys.max() - ys.min()) * (xs.max() - xs.min())) / (a.shape[0] * a.shape[1])
+            if cover < MIN_ART_COVERAGE:
+                R.err(f"figure {p.name}: the art fills only {cover:.0%} of its canvas (needs >= {MIN_ART_COVERAGE:.0%}); crop the canvas or enlarge the art")
     for p in sorted((SRC / "images" / "photos").glob("*.jpg")):
         im = Image.open(p)
         if im.width < 600:
             R.err(f"photo {p.name} is only {im.width}px wide")
     if shutil.which("tesseract"):
         for p in sorted((SRC / "images" / "figures").glob("*.png")):
-            out = subprocess.run(["tesseract", str(p), "-", "--psm", "11"], capture_output=True, text=True).stdout
+            tsv = subprocess.run(["tesseract", str(p), "-", "--psm", "11", "tsv"], capture_output=True, text=True).stdout
+            rows = list(csv.DictReader(io.StringIO(tsv), delimiter="\t", quoting=csv.QUOTE_NONE))
+            out = " ".join(r["text"] for r in rows if (r.get("text") or "").strip())
             for m in re.finditer(r"\b(?:Chapter|Ch\.?|Figure|Fig\.?)\s*\d+", out):
                 R.err(f"figure {p.name} has a chapter/figure number drawn into it: '{m.group(0)}' (numbers must not be baked into art)")
+            width = Image.open(p).width
+            hs = [int(r["height"]) / width * 100 for r in rows
+                  if (r.get("text") or "").strip() and float(r["conf"]) > 60 and len(r["text"].strip()) >= 3]
+            if len(hs) >= 5 and statistics.median(hs) < MIN_TEXT_WIDTH_PCT:
+                R.err(f"figure {p.name}: lettering is too small to print legibly (median text height {statistics.median(hs):.2f}% of the image width, needs >= {MIN_TEXT_WIDTH_PCT}%)")
     else:
         R.warn("tesseract not installed: skipped the check for chapter numbers drawn into figures")
 
@@ -254,10 +278,12 @@ def check_counts(full, numbers):
     """The READMEs state counts about the book; they must match what the book really contains."""
     photos = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/photos/" in s})
     figs = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/figures/" in s})
+    sources = len(set(re.findall(r'id="ref-([^"]+)"', full)))
     for readme in (HERE / "README.md", HERE.parent / "README.md"):
         t = readme.read_text(encoding="utf8")
         for pat, actual, what in ((r"(\d+) chapters", len(numbers), "chapters"), (r"(\d+) photographs", photos, "photographs"),
-                                  (r"(\d+) line diagrams", figs, "line diagrams")):
+                                  (r"(\d+) line diagrams", figs, "line diagrams"),
+                                  (r"(\d+) cited sources", sources, "cited sources")):
             for m in re.finditer(pat, t):
                 if int(m.group(1)) != actual:
                     R.err(f"{readme.relative_to(HERE.parent)} says {m.group(0)!r} but the book has {actual} {what}")
