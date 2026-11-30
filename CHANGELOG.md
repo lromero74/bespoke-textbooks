@@ -8,7 +8,7 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 - Still to do: an index.
 
 ## [13.0.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MAJOR: six chapters inserted, so later chapter numbers change)
-**Six new chapters** (the book grows from 16 to 22 chapters, 133 to about 170 pages):
+**Six new chapters** (the book grows from 16 to 22 chapters, 133 to 168 pages):
 - Chapter 9, **Keeping Time**: from the spinning Earth to the atomic second, TAI and UTC, leap seconds, the relativity built into the world's clock, and the October 2026 decision to end leap seconds (continuous UTC from 20 May 2027) while leaving the definition of the second for 2030.
 - Chapter 11, **Journeying to the Stars**: the distance to Proxima Centauri, why rockets cannot do it, laser sails and Breakthrough Starshot (a concept, not a spacecraft), and what relativity does and does not change.
 - Chapter 16, **Quantum Mechanics in Your Pocket**: band gaps and transistors, the laser, flash memory by tunnelling, MRI, and the honest state of quantum computing (2019 "supremacy" claim disputed; no real-world encryption broken).
