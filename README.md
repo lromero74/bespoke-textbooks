@@ -4,7 +4,7 @@ Bespoke textbooks, each written for one reader, built from source into a PDF.
 
 | Book | Version | |
 |---|---|---|
-| [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) | 13.0.0 | relativity, from GPS clocks to the edge of the observable universe: 22 chapters, 133 pages, 83 photographs, 22 line diagrams, 53 cited sources, 16 worked "Going Deeper" boxes |
+| [From Orbiting Clocks to the Edge of Reality](from-orbiting-clocks-to-the-edge-of-reality/) | 13.0.0 | relativity, from GPS clocks to the edge of the observable universe: 22 chapters, 168 pages, 83 photographs, 22 line diagrams, 99 cited sources, 16 worked "Going Deeper" boxes |
 
 Each book lives in its own folder with everything it is built from. **The finished PDFs are attached to each [GitHub Release](https://github.com/lromero74/bespoke-textbooks/releases)** (built by CI when a version tag is pushed); they are not stored in the repository.
 

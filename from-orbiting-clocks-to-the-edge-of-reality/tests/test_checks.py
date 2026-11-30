@@ -131,7 +131,7 @@ class SourceChecks(CheckTests):
         self.fails("check_book.py", "is not near any of")
 
     def test_source_never_cited(self):
-        self.sb.edit(self.t("250-edge-of-reality.html"), "{{cite:fan-2023}}", "")
+        self.sb.edit(self.t("175-keeping-time.html"), "{{cite:cgpm-2026-res4}}", "")      # a source cited exactly once
         self.fails("check_book.py", "never cited")
 
     def test_secondary_source_without_a_primary_search(self):

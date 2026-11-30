@@ -22,6 +22,8 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 
 **Sources:** the Bibliography grows from 53 to 99 entries, all fetched from Crossref, INSPIRE or the publisher's page (primary wherever one exists; two review articles are kept for states of knowledge, with a standing search for primary replacements). Muse adversarially reviewed every claim before it was written.
 
+**Known limit:** two historical claims in Chapter 13 (Leavitt 1912, Zwicky 1933) remain uncited because no verifiable bibliographic record could be retrieved for either; they are left uncited rather than cited from memory.
+
 **Corrections to earlier text:** the cover said "76 photographs" when the book had 77 (the cover count is now measured); the lithium-problem statement is now cited to its primary paper; relative references such as "the next chapter" and "the last chapter" were converted so they cannot go stale.
 
 **Checks and process:** `make check` now also forbids relative chapter references, verifies the READMEs' chapter/photo/diagram/version/page counts against the book, and requires a CHANGELOG entry for the current version; about 50 new worked examples are recomputed by the numbers audit; release notes now come from this CHANGELOG (earlier releases listed only their assets and were corrected).

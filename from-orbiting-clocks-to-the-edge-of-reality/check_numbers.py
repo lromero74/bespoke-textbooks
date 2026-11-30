@@ -183,6 +183,8 @@ def main():
     g5 = 1 / sqrt(1 - 0.25)
     check("gamma at 0.5c", g5, r"&gamma; = ([\d.]+)\.".replace("&gamma;", "γ") if False else r"γ = (1\.1547)\.")
     check("trip at 0.5c by Earth's clock (try-it answer)", 4.24 / 0.5, r"takes 4\.24 / 0\.5 = (8\.48) years")
+    check("Voyager trip, seconds (try-it answer)", 4.24 * 9.46e12 / 16.9, r"= (2\.37 × 10\^\(12\)) s, and")
+    check("Voyager trip, years (try-it answer)", 4.24 * 9.46e12 / 16.9 / 3.156e7, r"3\.156 × 10\^\(7\) = ([\d,]+) years", unit=1000)
     check("trip at 0.5c by the probe's clock (try-it answer)", 4.24 / 0.5 / g5, r"= (7\.34) years by the probe")
     # ---- Quantum Mechanics in Your Pocket
     E650 = 6.63e-34 * 3e8 / 650e-9
