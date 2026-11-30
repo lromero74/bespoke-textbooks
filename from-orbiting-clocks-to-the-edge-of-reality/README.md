@@ -11,7 +11,7 @@ The finished book is [From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf](From_Orbi
 
 ## Versioning
 
-The book's version lives in `VERSION` and is printed on the cover, in the PDF title block and on the "About this book" page. The git tag is always `v` + that version (semver, e.g. `v11.0.0`). Run `./check_version.sh` before tagging: it fails unless `VERSION`, the HTML source, the built PDF and the tag all agree. Release steps: bump `VERSION` and the three `Version X.Y.Z` spots in `source/v10small.html`, rebuild the PDF, refresh the Contents page numbers, run the check, commit, tag, push.
+The book's version lives in `VERSION` and is printed on the cover, in the PDF title block and on the "About this book" page. The git tag is always `v` + that version (semver, e.g. `v11.0.0`). Run `./check_version.sh` before tagging: it fails unless `VERSION`, the HTML source, the built PDF and the tag all agree. Release steps: bump `VERSION` and the three `Version X.Y.Z` spots in `source/text/000-front.html`, run `python3 source/build.py` (it fills in the Contents page numbers), run the check, commit, tag, push.
 
 ## Disclaimer
 

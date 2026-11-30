@@ -4,9 +4,9 @@
 cd "$(dirname "$0")" || exit 1
 V=$(cat VERSION)
 fail=0
-grep -q "<title>.*Version $V</title>" source/v10small.html || { echo "HTML title lacks Version $V"; fail=1; }
-grep -q "Version $V</div>" source/v10small.html || { echo "HTML cover lacks Version $V"; fail=1; }
-grep -q "<b>Version $V</b>" source/v10small.html || { echo "HTML About page lacks Version $V"; fail=1; }
+grep -q "<title>.*Version $V</title>" source/text/000-front.html || { echo "HTML title lacks Version $V"; fail=1; }
+grep -q "Version $V</div>" source/text/000-front.html || { echo "HTML cover lacks Version $V"; fail=1; }
+grep -q "<b>Version $V</b>" source/text/000-front.html || { echo "HTML About page lacks Version $V"; fail=1; }
 pdftotext -l 3 From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf - | grep -q "Version $V" || { echo "PDF lacks Version $V"; fail=1; }
 if git rev-parse -q --verify "refs/tags/v$V" >/dev/null; then
   [ "$(git rev-parse "v$V^{commit}")" = "$(git rev-parse HEAD)" ] || { echo "tag v$V is not at HEAD"; fail=1; }

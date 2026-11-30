@@ -1,0 +1,54 @@
+
+@page { size: Letter; margin: 18mm 16mm 20mm 16mm;
+  @bottom-center { content: "From Orbiting Clocks to the Edge of Reality | Page " counter(page); font-size: 9pt; color: #64748b; font-family: sans-serif; } }
+@page :first { @bottom-center { content: ""; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 11pt; line-height: 1.55; color: #1e293b; margin: 0; }
+h1 { font-size: 30pt; line-height: 1.15; margin: 6pt 0 10pt 0; }
+h2.chapter { font-size: 19pt; margin: 0 0 4pt 0; }
+h3 { font-size: 13pt; margin: 14pt 0 5pt 0; color: #0f172a; }
+p { margin: 6pt 0; }
+ul { margin: 5pt 0 8pt 0; padding-left: 18pt; }
+li { margin: 4pt 0; }
+.coverpage { position: relative; height: 241mm; page-break-after: always; }
+.coverpage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-overlay { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(4, 8, 24, 0.82) 42%, rgba(4, 8, 24, 0.94)); color: white; padding: 70px 26px 24px 26px; }
+.cover-overlay .kicker { color: #93c5fd; letter-spacing: 2px; font-size: 9.5pt; font-weight: bold; text-transform: uppercase; }
+.cover-overlay h1 { color: white; }
+.cover-overlay p.sub { font-size: 12.5pt; color: #e0e7ff; }
+.cover-overlay p.meta { font-size: 10pt; color: #c7d2fe; border-top: 1px solid #ffffff44; padding-top: 10px; }
+.chapterhead { background: #eff6ff; border-left: 5px solid #2563eb; padding: 12px 14px; margin: 18px 0 10px 0; page-break-after: avoid; }
+.chapterhead .kicker { color: #2563eb; font-weight: bold; letter-spacing: 2px; font-size: 9.5pt; text-transform: uppercase; }
+.primer { background: #ecfdf5; border: 1px solid #6ee7b7; border-left: 4px solid #059669; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+.primer b.t { color: #065f46; }
+.analogy { background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #2563eb; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+.analogy b.t { color: #1d4ed8; }
+.warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+.warn b.t { color: #92400e; }
+.quick { background: #f5f3ff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 10px 12px; margin: 12px 0; page-break-inside: avoid; }
+.deeper { background: #fefce8; border: 1px solid #facc15; border-left: 4px solid #a16207; border-radius: 6px; padding: 10px 12px; margin: 10px 0; page-break-inside: avoid; }
+.deeper b.t { color: #854d0e; }
+.worked { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+.quick b.t { color: #6d28d9; }
+.figure { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 12px 0; page-break-inside: avoid; }
+.figure img { width: 100%; }
+.figure.photo img { max-height: 300px; object-fit: cover; width: 100%; }
+.figure .cap { font-size: 9.5pt; color: #475569; margin-top: 6px; }
+.equation { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; text-align: center; font-size: 12pt; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 10px 0; page-break-inside: avoid; }
+.toc td { padding: 2px 4px; }
+table.glossary { page-break-inside: auto; }
+table.glossary tr { page-break-inside: avoid; }
+th { background: #1e293b; color: white; text-align: left; padding: 7px 8px; }
+td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.small { font-size: 9.5pt; color: #475569; }
+.newtag { background: #059669; color: white; font-size: 8pt; border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+.fixtag { background: #d97706; color: white; font-size: 8pt; border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+.toc td { border-bottom: 1px dotted #cbd5e1; }
+.pagebreak { page-break-before: always; }
+
+.intro { font-style: italic; background: #f8fafc; border-left: 4px solid #0ea5e9; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+.intro p { margin: 0; }
+.figure.hero { border-color: #2563eb; }
+.figure.hero img { max-height: 340px; }
+.figure.photo.tall img { max-height: 420px; }
