@@ -139,7 +139,9 @@ class SourceChecks(CheckTests):
     def test_figure_art_lost_in_whitespace(self):
         from PIL import Image, ImageDraw
         p = self.sb.book / "source/images/figures/gamma.png"
-        im = Image.new("RGB", Image.open(p).size, "white")
+        with Image.open(p) as src:
+            size = src.size
+        im = Image.new("RGB", size, "white")
         ImageDraw.Draw(im).rectangle([400, 300, 700, 500], fill=(30, 90, 140))   # a small blob on a big canvas
         im.save(p)
         self.fails("check_book.py", "fills only")
@@ -156,6 +158,21 @@ class SourceChecks(CheckTests):
         ImageDraw.Draw(canvas).rectangle([20, 20, w - 21, h - 21], outline=(120, 120, 120), width=2)   # keeps coverage high, edge clear
         canvas.save(p)
         self.fails("check_book.py", "lettering is too small")
+
+    def test_two_sources_without_a_doi_are_not_duplicates(self):
+        import json as _json
+        p = self.sb.book / "source/bib/lock.json"
+        lock = _json.loads(p.read_text(encoding="utf-8"))
+        assert lock["sakharov-1967"].get("doi") is None and lock["zwicky-1933"].get("doi") is None
+        self.passes("check_book.py")                    # INSPIRE-backed records have no DOI and must not collide
+
+    def test_duplicate_doi_is_still_caught(self):
+        import json as _json
+        p = self.sb.book / "source/bib/lock.json"
+        lock = _json.loads(p.read_text(encoding="utf-8"))
+        lock["zwicky-1933"]["doi"] = lock["rubin-ford-1970"]["doi"]
+        p.write_text(_json.dumps(lock, indent=1, ensure_ascii=False), encoding="utf-8")
+        self.fails("check_book.py", "are the same DOI")
 
     # ---- citations
     def test_citation_of_unknown_source(self):

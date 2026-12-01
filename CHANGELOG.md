@@ -4,7 +4,13 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book. Not every change is a major one: see the bump policy in each book's README.
 
 ## [Unreleased]
+- Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 - Still to do: an index.
+
+## [13.1.1] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; PATCH: one added citation and checker fixes, no new content)
+- **Citation:** Chapter 13's statement that Zwicky found in 1933 that the Coma cluster's galaxies move too fast for the visible matter now cites his paper (Helv. Phys. Acta 6, 110-127; record fetched from INSPIRE, a primary source). The Bibliography grows to 101 sources.
+- **Known limit, unchanged:** the 1912 Leavitt period-luminosity claim in the same chapter stays uncited. The only record Crossref holds is a 1979 sourcebook reprint with no author or date, so citing it would mean supplying those details by hand; the bibliography's standing search keeps looking for a verifiable record.
+- **Tooling:** the duplicate-DOI check no longer treats two sources that have no DOI (INSPIRE-backed records) as duplicates of each other (two new tests); image files are closed properly in the checks and tests, so the suite runs with zero warnings.
 
 ## [13.1.0] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; MINOR: added content and tooling, nothing renumbered)
 **Going Deeper for every chapter.** Four chapters had no "Going Deeper" box; each now has one, with worked examples, a Try-it question and an answer-key entry, and every number is recomputed by `check_numbers.py`:

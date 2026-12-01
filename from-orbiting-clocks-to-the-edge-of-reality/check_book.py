@@ -154,9 +154,9 @@ def check_images(full):
             if cover < MIN_ART_COVERAGE:
                 R.err(f"figure {p.name}: the art fills only {cover:.0%} of its canvas (needs >= {MIN_ART_COVERAGE:.0%}); crop the canvas or enlarge the art")
     for p in sorted((SRC / "images" / "photos").glob("*.jpg")):
-        im = Image.open(p)
-        if im.width < 600:
-            R.err(f"photo {p.name} is only {im.width}px wide")
+        with Image.open(p) as im:
+            if im.width < 600:
+                R.err(f"photo {p.name} is only {im.width}px wide")
     if shutil.which("tesseract"):
         for p in sorted((SRC / "images" / "figures").glob("*.png")):
             tsv = subprocess.run(["tesseract", str(p), "-", "--psm", "11", "tsv"], capture_output=True, text=True).stdout
@@ -164,7 +164,8 @@ def check_images(full):
             out = " ".join(r["text"] for r in rows if (r.get("text") or "").strip())
             for m in re.finditer(r"\b(?:Chapter|Ch\.?|Figure|Fig\.?)\s*\d+", out):
                 R.err(f"figure {p.name} has a chapter/figure number drawn into it: '{m.group(0)}' (numbers must not be baked into art)")
-            width = Image.open(p).width
+            with Image.open(p) as _im:
+                width = _im.width
             hs = [int(r["height"]) / width * 100 for r in rows
                   if (r.get("text") or "").strip() and float(r["conf"]) > 60 and len(r["text"].strip()) >= 3]
             if len(hs) >= 5 and statistics.median(hs) < MIN_TEXT_WIDTH_PCT:
@@ -185,9 +186,10 @@ def check_citations(files, numbers, letters, raw):
         if not e.get("fetched"):
             R.err(f"bib: {k} was never fetched")
         if e["kind"] == "article":
-            if e.get("doi") in dois:
-                R.err(f"bib: {k} and {dois[e['doi']]} are the same DOI")
-            dois[e.get("doi")] = k
+            if e.get("doi"):          # records from INSPIRE or a web page have no DOI: not duplicates of each other
+                if e["doi"] in dois:
+                    R.err(f"bib: {k} and {dois[e['doi']]} are the same DOI")
+                dois[e["doi"]] = k
             for field in ("title", "container", "year"):
                 if not e.get(field):
                     R.err(f"bib: {k} has no {field}")

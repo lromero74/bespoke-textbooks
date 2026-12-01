@@ -42355,5 +42355,28 @@
   "url": "https://doi.org/10.1038/279381a0",
   "volume": "279",
   "year": 1979
+ },
+ "zwicky-1933": {
+  "anchors": [
+   "Zwicky"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Zwicky",
+    "given": "F."
+   }
+  ],
+  "container": "Helv.Phys.Acta",
+  "doi": null,
+  "fetched": "2026-11-30",
+  "issue": null,
+  "kind": "article",
+  "pages": "110-127",
+  "tier": "primary",
+  "title": "Die Rotverschiebung von extragalaktischen Nebeln",
+  "url": "https://inspirehep.net/api/literature?q=a%20Zwicky%20and%20t%20%22Rotverschiebung%20von%20extragalaktischen%20Nebeln%22",
+  "volume": "6",
+  "year": 1933
  }
 }

@@ -919,5 +919,14 @@
    "Cirel"
   ],
   "tier": "primary"
+ },
+ "zwicky-1933": {
+  "inspire": "a Zwicky and t \"Rotverschiebung von extragalaktischen Nebeln\"",
+  "title_match": "Rotverschiebung",
+  "journal": "Helv.Phys.Acta",
+  "anchors": [
+   "Zwicky"
+  ],
+  "tier": "primary"
  }
 }
