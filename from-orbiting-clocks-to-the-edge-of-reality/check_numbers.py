@@ -80,8 +80,8 @@ def main():
     check("8piG/c^4", 8 * pi * G / c ** 4, r"= (2\.07 × 10\^\(-43\))")
     GM_e = 6.67e-11 * 5.97e24
     check("GM/(R c^2) for Earth", GM_e / (6.37e6 * c ** 2), r"= (6\.95 × 10\^\(-10\))")
-    check("Pound-Rebka 22.5 m", 9.8 * 22.5 / c ** 2, r"= (2\.45 × 10\^\(-15\))")
-    check("100 m tower", 9.8 * 100 / c ** 2, r"= (1\.09 × 10\^\(-14\))")
+    check("Pound-Rebka 22.5 m", 9.81 * 22.5 / c ** 2, r"= (2\.45 × 10\^\(-15\))")
+    check("100 m tower", 9.81 * 100 / c ** 2, r"= (1\.09 × 10\^\(-14\))")
     # ---- Chapter 7: black holes
     Msun = 1.99e30
     T = hbar * c ** 3 / (8 * pi * G * Msun * kB)
@@ -103,7 +103,7 @@ def main():
     # ---- Chapter 9: escape speeds
     check("Earth escape speed (km/s)", sqrt(2 * G * 5.97e24 / 6.37e6) / 1000, r"= (11\.2) km/s")
     check("Moon escape speed (km/s)", sqrt(2 * G * 7.34e22 / 1.74e6) / 1000, r"= (2\.37) km/s")
-    check("Moon escape speed (m/s)", sqrt(2 * G * 7.34e22 / 1.74e6), r"= (2,37\d) m/s", unit=1)
+    check("Moon escape speed (m/s)", sqrt(2 * G * 7.34e22 / 1.74e6), r"= (2\.37 × 10\^\(3\)) m/s", unit=10)
     check("Jupiter escape speed", sqrt(2 * G * 1.90e27 / 7.15e7) / 1000, r"about (59\.5) km/s")
     check("equal-time speed at 1.5 Earth radii", sqrt(2 * 3.986e14 * (1 / 6.371e6 - 1 / 9.5565e6)) / 1000, r"≈(6\.46) km/s", any_match=True)
     check("solar+orbit+Earth escape", sqrt(42.1 ** 2 + 30 ** 2 + 11.2 ** 2), r"≈ (\d+) km/s\.", unit=1, any_match=True)
@@ -140,21 +140,21 @@ def main():
     gam = 6.8e12 / 0.938e9
     check("LHC proton gamma", gam, r"about (7,250) times", unit=10)  # stated as "about"
     check("speed shortfall (m/s)", c / (2 * 7250 ** 2), r"= (2\.85) m/s")
-    check("LHC beam energy in joules", 6.8e12 * eV, r"= (1\.09 × 10\^\(-6\)) J")
+    check("LHC beam energy in joules", 6.8e12 * eV, r"= (1\.1 × 10\^\(-6\)) J")
     check("1 TeV proton gamma (try-it)", 1000 / 0.938, r"γ ≈ ([\d,]+)\.", unit=1)
     # ---- Chapter 15: antimatter
     c2 = 2.998e8
     check("electron rest energy (J)", 9.11e-31 * c2 ** 2, r"= (8\.19 × 10\^\(-14\)) J")
     check("electron rest energy (keV)", 9.11e-31 * c2 ** 2 / 1.602e-19 / 1e3, r"= (511) keV", unit=1)
     check("muon rest energy (J)", 1.8835e-28 * c2 ** 2, r"= (1\.69 × 10\^\(-11\)) J")
-    check("muon rest energy (MeV)", 1.8835e-28 * c2 ** 2 / 1.602e-13, r"= (105\.7) MeV")
+    check("muon rest energy (MeV)", 1.8835e-28 * c2 ** 2 / 1.602e-13, r"= (106) MeV")
     check("proton rest energy (MeV), from the printed 1.50e-10 J", 1.50e-10 / 1.60e-13, r"you get (938) MeV", unit=1)
     # ---- Chapter 16: precision
     check("one part in 1e12 of the Earth-Moon distance (mm)", 1e-12 * 384400e6, r"= (0\.38) mm")
     check("one part in 1e12 of Earth's diameter (um)", 1e-12 * 12742e9, r"= (12\.7) µm")
     check("one part in 1e12 of 1.5e11 m (cm)", 1.5e11 * 1e-12 * 100, r"is (15) centimetres", unit=1)
     # ---- Keeping Time (height corrections)
-    g, day_s = 9.8, 86400.0
+    g, day_s = 9.81, 86400.0
     check("1 km height correction", g * 1000 / c ** 2, r"= (1\.09 × 10\^\(-13\))", any_match=True)
     check("1 km height correction per day (s)", g * 1000 / c ** 2 * day_s, r"= (9\.4 × 10\^\(-9\)) s")
     check("1 km height correction per day (ns)", g * 1000 / c ** 2 * day_s * 1e9, r"= (9\.4) nanoseconds")
@@ -233,11 +233,11 @@ def main():
     check("traveller's clock difference between B and A", 1.25 * 0.6 * 1.2, r"= (0\.90) s")
     check("now-line crossing at 0.8c (try-it answer)", 2.0 - 0.8 * 1.2, r"= 2\.0 - 0\.8 × 1\.2 = (1\.04) s")
     check("clock difference at 0.8c (try-it answer)", (1 / sqrt(1 - 0.64)) * 0.8 * 1.2, r"= (1\.60) s in the traveller")
-    check("Mars light time (s)", 4.0e11 / c, r"= (1,333) s", unit=1)
-    check("Mars light time (min)", 4.0e11 / c / 60, r"= (22\.2) minutes")
-    check("Voyager 1 light time (s), from the displayed d = 2.6e13 m", 2.6e13 / c, r"= ([\d,]+) s\s*\n\s*= 24", unit=1)
-    check("Voyager 1 light time (hours)", 2.6e13 / c / 3600, r"= (24\.1) hours")
-    check("Mars round trip (try-it answer)", 2 * 4.0e11 / c / 60, r"= (44\.4) minutes")
+    check("Mars light time (s)", 4.0e11 / c, r"= (1\.3 × 10\^\(3\)) s", unit=100)
+    check("Mars light time (min)", 4.0e11 / c / 60, r"= (22) minutes")
+    check("Voyager 1 light time (s), from the displayed d = 2.6e13 m", 2.6e13 / c, r"= (8\.7 × 10\^\(4\)) s")
+    check("Voyager 1 light time (hours)", 2.6e13 / c / 3600, r"= (24) hours")
+    check("Mars round trip (try-it answer)", 2 * 4.0e11 / c / 60, r"= (44) minutes")
 
     # ---- Entanglement box (CHSH)
     from math import cos, radians

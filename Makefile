@@ -45,6 +45,8 @@ figures-check:
 check:
 	$(PYTHON) $(BOOK)/check_book.py
 	$(PYTHON) $(BOOK)/check_numbers.py
+	$(PYTHON) $(BOOK)/check_units.py
+	$(PYTHON) $(BOOK)/check_sigfigs.py
 
 check-pdf: pdf
 	$(PYTHON) $(BOOK)/check_pdf.py

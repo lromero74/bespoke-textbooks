@@ -4,8 +4,15 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book. Not every change is a major one: see the bump policy in each book's README.
 
 ## [Unreleased]
+**Back-of-book Index** (new back-matter section after the Bibliography, about 3 pages): about 200 entries covering concepts, experiments, spacecraft, instruments and people, each with a page reference in every chapter that discusses it, plus see-references ("Ether, see Aether"). Every term in the Beginner's Glossary is indexed. The Index is generated from `source/index-terms.json` at build time, so page numbers follow the layout and can never be out of date.
+- **New checks (each with an injection test):** an entry that matches nothing in the book, duplicate terms, a see-reference to nowhere, duplicate anchor ids anywhere in the assembled book, and glossary terms missing from the Index fail `make check`; `make check-pdf` reads the printed Index and confirms that every listed page contains the term's first word (this caught a page-break off-by-one while the feature was built).
+- **Fixed in the PDF check:** the bibliography numbering check assumed the Bibliography is the last part; it now finds it by name, so a part after it cannot hide it.
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
-- Still to do: an index.
+
+## [13.1.2] - 2026-12-01  (From Orbiting Clocks to the Edge of Reality; PATCH: units and significant figures in Going Deeper boxes, two new checks)
+- **Units ride along:** every Going Deeper Work line now carries units through each step (constants state units in Setup; c = 1 / light-second boxes say so up front; dimensionless results say they are pure numbers). No number, final answer or physics changed.
+- **Significant figures:** constants restated to the digits the answers claim (c = 3.00e8 m/s, g = 9.81 m/s^2); answers trimmed where inputs cannot justify them (Moon 2.37e3 m/s, Mars 1.3e3 s / 22 min, Voyager 8.7e4 s / 24 h, LHC 1.1e-6 J, muon 106 MeV). H0 = 70 stays flagged ambiguous for the author.
+- **New checks:** `check_units.py` (bare-number lint over Work lines plus a pint dimensional check of every worked quantity) and `check_sigfigs.py` (every worked example carries no more figures than its inputs allow) run in `make check`.
 
 ## [13.1.1] - 2026-11-30  (From Orbiting Clocks to the Edge of Reality; PATCH: one added citation and checker fixes, no new content)
 - **Citation:** Chapter 13's statement that Zwicky found in 1933 that the Coma cluster's galaxies move too fast for the visible matter now cites his paper (Helv. Phys. Acta 6, 110-127; record fetched from INSPIRE, a primary source). The Bibliography grows to 101 sources.
