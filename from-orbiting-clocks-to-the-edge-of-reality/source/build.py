@@ -31,12 +31,14 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 PDF = SRC.parent / "From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf"
 BOOK = SRC / "book.html"
 LOCK = SRC / "bib" / "lock.json"
+INDEX_TERMS = SRC / "index-terms.json"
 
 
 def die(msg):
@@ -192,17 +194,157 @@ def process_citations(text, lock):
     return text, order
 
 
+# ---------------------------------------------------------------------------------------- index
+def load_index_terms():
+    """The curated index entries (source/index-terms.json), sorted as printed."""
+    terms = json.loads(INDEX_TERMS.read_text(encoding="utf8"))["terms"]
+    return sorted(terms, key=lambda e: index_sort_key(e["term"]))
+
+
+def index_sort_key(term):
+    t = unicodedata.normalize("NFKD", term).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"^(the|a|an) ", "", t)
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def index_pattern(entry):
+    """Compiled, whole-word pattern for an entry (the term itself unless it gives its own regex)."""
+    rx = entry.get("match") or re.escape(entry["term"]).replace("\\ ", " ") + "(?:e?s)?"     # plural allowed by default
+    rx = rx.replace(" ?", r"\s*").replace(" ", r"\s+")        # a space in a pattern matches any run of whitespace
+    return re.compile(r"(?<![A-Za-z0-9_])(?:" + rx + r")(?![A-Za-z0-9_])", 0 if entry.get("case") else re.I)
+
+
+def _fold(token):
+    """Visible text of one text token with HTML entities decoded, plus a map from folded offsets to raw offsets."""
+    folded, offsets, pos = [], [], 0
+    for piece in re.split(r"(&#?\w+;)", token):
+        if re.fullmatch(r"&#?\w+;", piece):
+            ch = html.unescape(piece)
+            folded.append(ch)
+            offsets.extend([pos] * len(ch))
+        else:
+            folded.append(piece)
+            offsets.extend(range(pos, pos + len(piece)))
+        pos += len(piece)
+    return "".join(folded), offsets
+
+
+def index_matches(text, pattern):
+    """Matches of pattern in the visible text of one part, as (token index, raw offset in that token)."""
+    out, skip = [], 0
+    for i, tok in enumerate(re.split(r"(<[^>]+>|\{\{[^}]*\}\})", text)):
+        if tok.startswith("<"):
+            if re.match(r"<(script|style)\b", tok, flags=re.I):
+                skip += 1
+            elif re.match(r"</(script|style)\b", tok, flags=re.I):
+                skip = max(0, skip - 1)
+            continue
+        if skip or tok.startswith("{{"):
+            continue
+        folded, offsets = _fold(tok)
+        out.extend((i, offsets[m.start()]) for m in pattern.finditer(folded))
+    return out
+
+
+def index_plan(chapter_text):
+    """For every entry, the chapters it is referenced in, as {term: [(chapter slug, matches in it), ...]} in book order.
+    chapter_text maps chapter slug -> that chapter's source text. A chapter is referenced when it has at least
+    `min` matches (default 2); at most `max` chapters (default 6, the ones with the most matches); an entry with
+    no such chapter falls back to the chapter where it occurs most. `in` forces the chapters."""
+    plan = {}
+    for e in load_index_terms():
+        if "see" in e:
+            continue
+        pat = index_pattern(e)
+        counts = [(slug, len(index_matches(t, pat))) for slug, t in chapter_text.items()]
+        counts = [(s, n) for s, n in counts if n]
+        if "in" in e:
+            chosen = [(s, n) for s, n in counts if s in e["in"]]
+        else:
+            chosen = [(s, n) for s, n in counts if n >= e.get("min", 2)]
+            if not chosen and counts:
+                chosen = [max(counts, key=lambda sn: sn[1])]
+            keep = sorted(chosen, key=lambda sn: -sn[1])[: e.get("max", 6)]
+            chosen = [sn for sn in chosen if sn in keep]
+        plan[e["term"]] = chosen
+    return plan
+
+
+def anchor_id(term, slug):
+    return "ix-" + re.sub(r"[^a-z0-9]+", "-", index_sort_key(term)) + "-" + slug
+
+
+def insert_index_anchors(slug, text, plan):
+    """Anchor every entry that is referenced in this chapter at the first word of its first match. The word itself is
+    wrapped (an empty span before it can end up on the previous page when the word wraps), so the anchor always
+    sits on the same page as the text."""
+    wanted = [(e, index_pattern(e)) for e in load_index_terms() if "see" not in e and any(s == slug for s, _ in plan.get(e["term"], []))]
+    tokens = re.split(r"(<[^>]+>|\{\{[^}]*\}\})", text)
+    words = {}                                          # (token index, word start, word end) -> [anchor ids]
+    for e, pat in wanted:
+        hits = index_matches(text, pat)
+        if hits:
+            i, off = hits[0]
+            tok = tokens[i]
+            start = max((m.end() for m in re.finditer(r"\s", tok[:off])), default=0)
+            m = re.search(r"\s", tok[off:])
+            end = off + m.start() if m else len(tok)
+            words.setdefault((i, start, end), []).append(anchor_id(e["term"], slug))
+    for (i, start, end), ids in sorted(words.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
+        tok = tokens[i]
+        tokens[i] = tok[:start] + "".join(f'<span id="{a}">' for a in ids) + tok[start:end] + "</span>" * len(ids) + tok[end:]
+    return "".join(tokens)
+
+
+def index_anchor_words(slug, text, plan):
+    """{term: the word its anchor wraps} for one chapter: the first word of the entry's first match."""
+    out = {}
+    tokens = re.split(r"(<[^>]+>|\{\{[^}]*\}\})", text)
+    for e in load_index_terms():
+        if "see" in e or not any(s == slug for s, _ in plan.get(e["term"], [])):
+            continue
+        hits = index_matches(text, index_pattern(e))
+        if hits:
+            i, off = hits[0]
+            word = html.unescape(re.split(r"\s", tokens[i][off:], maxsplit=1)[0])
+            out[e["term"]] = re.match(r"[^\W_]+", word).group(0) if re.match(r"[^\W_]+", word) else word
+    return out
+
+
+def index_html(plan):
+    rows, letter = [], None
+    by_term = {e["term"]: e for e in load_index_terms()}
+    for term in sorted(by_term, key=lambda t: index_sort_key(t)):
+        e = by_term[term]
+        first = index_sort_key(term)[:1].upper()
+        first = first if first.isalpha() else "0\u20139"
+        if first != letter:
+            rows.append(f'<p class="ixletter">{first}</p>')
+            letter = first
+        if "see" in e:
+            rows.append(f'<p class="ix"><span class="ixterm">{html.escape(term)}</span>, <i>see</i> {html.escape(e["see"])}</p>')
+            continue
+        refs = "".join(f'<a class="pgref" href="#{anchor_id(term, s)}"></a>' for s, _ in plan[term])
+        rows.append(f'<p class="ix"><span class="ixterm">{html.escape(term)}</span>, {refs}</p>')
+    return "\n".join(rows)
+
+
 def assemble(body_start=None):
     files, numbers, letters = load_parts()
     parts = {f: resolve_part(f, f.read_text(encoding="utf8"), numbers, letters) for f in files}
-    text = "".join(parts[f] for f in files)
+    chapter_text = {slug_of(f): parts[f] for f in files if kind_of(f) == "chapter"}
+    plan = index_plan(chapter_text)
+    # the Contents and List of Figures copy titles and captions from `parts`; only the book text gets index anchors
+    anchored = {f: insert_index_anchors(slug_of(f), parts[f], plan) if kind_of(f) == "chapter" else parts[f] for f in files}
+    text = "".join(anchored[f] for f in files)
     # wrap the numbered body (chapters, appendices, back matter) so it gets its own page numbering
     first = next(f for f in files if kind_of(f) == "chapter")
     end = next(f for f in files if kind_of(f) == "end")
-    text = text.replace(parts[first], '<div class="mainmatter">\n' + parts[first], 1)
-    text = text.replace(parts[end], "</div>\n" + parts[end], 1)
+    text = text.replace(anchored[first], '<div class="mainmatter">\n' + anchored[first], 1)
+    text = text.replace(anchored[end], "</div>\n" + anchored[end], 1)
     text = text.replace("{{TOC}}", toc_rows(files, numbers, letters, parts))
     text = text.replace("{{LOF}}", lof_rows(parts))
+    text = text.replace("{{INDEX}}", index_html(plan))
     css = (SRC / "style.css").read_text(encoding="utf8")
     # the body's page numbers restart at 1 on its first physical page (found by a first pass)
     css = css.replace("/*BODYSTART*/", f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else "")

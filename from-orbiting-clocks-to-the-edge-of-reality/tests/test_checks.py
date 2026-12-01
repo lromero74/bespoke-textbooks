@@ -174,6 +174,40 @@ class SourceChecks(CheckTests):
         p.write_text(_json.dumps(lock, indent=1, ensure_ascii=False), encoding="utf-8")
         self.fails("check_book.py", "are the same DOI")
 
+    # ---- index
+    def _index_edit(self, change):
+        import json as _json
+        p = self.sb.book / "source/index-terms.json"
+        data = _json.loads(p.read_text(encoding="utf-8"))
+        change(data["terms"])
+        p.write_text(_json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    def test_index_term_that_matches_nothing(self):
+        self._index_edit(lambda terms: terms.append({"term": "Zzzz Nothing Here"}))
+        self.fails("check_book.py", "matches nothing")
+
+    def test_index_term_listed_twice(self):
+        self._index_edit(lambda terms: terms.append({"term": "aether"}))
+        self.fails("check_book.py", "is listed twice")
+
+    def test_glossary_term_missing_from_the_index(self):
+        self._index_edit(lambda terms: terms.__delitem__(next(i for i, e in enumerate(terms) if e["term"] == "Band gap")))
+        self.fails("check_book.py", "glossary term 'Band Gap' is not in the index")
+
+    def test_glossary_term_never_used_by_name_in_the_chapters(self):
+        self.sb.edit(self.t("225-quantum-tech.html"), "forbidden gaps, called band gaps,", "forbidden gaps,")
+        for old in ("relative to the band gap", "small band gap"):
+            self.sb.edit(self.t("225-quantum-tech.html"), old, old.replace("band gap", "gap"))
+        self.fails("check_book.py", "is never used by name in the chapters")
+
+    def test_index_see_reference_to_nowhere(self):
+        self._index_edit(lambda terms: next(e for e in terms if e["term"] == "Ether").update(see="No Such Entry"))
+        self.fails("check_book.py", "which is not an index entry")
+
+    def test_duplicate_anchor_ids(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", '<p><span id="dupe"></span><span id="dupe"></span>', 1)
+        self.fails("check_book.py", "defines the id 'dupe' 2 times")
+
     # ---- citations
     def test_citation_of_unknown_source(self):
         self.sb.edit(self.t("110-light.html"), "<p>", "<p>Claim.{{cite:nobody-1999}} ", 1)
@@ -252,6 +286,11 @@ class RenderedPdfChecks(CheckTests):
         self.sb.edit("source/build.py", 'f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else ""', '""')
         self.build()
         self.fails("check_pdf.py", "folio")
+
+    def test_index_prints_wrong_page_numbers(self):
+        self.sb.edit("source/style.css", "/* index */", '/* index */\n.ix .pgref::after { content: "7"; }')
+        self.build()
+        self.fails("check_pdf.py", "index:")
 
     def test_chapters_not_on_right_hand_pages(self):
         self.sb.edit("source/style.css", ".pagebreak { break-before: recto; }", ".pagebreak { break-before: page; }")

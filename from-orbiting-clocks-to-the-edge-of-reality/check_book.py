@@ -11,6 +11,7 @@ because the problem it finds actually happened while writing this book:
               chapter or figure numbers drawn into a figure (OCR, if tesseract is installed),
               figures without a generator script, art that fills too little of its canvas,
               lettering too small to print legibly (OCR height)
+  index       entries that match nothing, duplicate terms/anchors, glossary terms missing from the index
   citations   unknown keys, sources never cited, a citation whose author/subject is not named near it,
               lock file out of step with sources.json, non-primary sources without a primary-source search
   text        straight double quotes, doubled words, unbalanced brackets or curly quotes, placeholder
@@ -174,6 +175,77 @@ def check_images(full):
         R.warn("tesseract not installed: skipped the check for chapter numbers drawn into figures")
 
 
+# ----------------------------------------------------------------------------------------- index
+def check_index(files, numbers, letters, raw, full):
+    """The back-of-book index is generated from source/index-terms.json; every entry must lead somewhere and the
+    glossary's terms must all be indexed. (check_pdf.py verifies the printed page numbers.)"""
+    import collections
+    import html as _html
+    ids = collections.Counter(re.findall(r'\bid="([^"]+)"', full))
+    for i, n in sorted(ids.items()):
+        if n > 1:
+            R.err(f"the assembled book defines the id {i!r} {n} times (duplicate anchors break links)")
+    if not build.INDEX_TERMS.is_file():
+        R.err("source/index-terms.json is missing (the back-of-book index)")
+        return
+    try:
+        terms = build.load_index_terms()
+    except (ValueError, KeyError) as e:
+        R.err(f"source/index-terms.json is not valid: {e}")
+        return
+    seen = {}
+    for e in terms:
+        key = build.index_sort_key(e["term"])
+        if key in seen:
+            R.err(f"index: the term {e['term']!r} is listed twice (also as {seen[key]!r})")
+        seen[key] = e["term"]
+    names = {e["term"].lower() for e in terms}
+    chapters = {build.slug_of(f): build.resolve_part(f, raw[f], numbers, letters) for f in files if build.kind_of(f) == "chapter"}
+    for e in terms:
+        try:
+            build.index_pattern(e)
+        except re.error as err:
+            R.err(f"index: the pattern for {e['term']!r} is not a valid regex: {err}")
+            return
+        for slug in e.get("in", []):
+            if slug not in chapters:
+                R.err(f"index: {e['term']!r} forces the unknown chapter {slug!r}")
+        if "see" in e:
+            if e["see"].lower() not in names:
+                R.err(f"index: {e['term']!r} says see {e['see']!r}, which is not an index entry")
+            elif any("see" in x for x in terms if x["term"].lower() == e["see"].lower()):
+                R.err(f"index: {e['term']!r} sends the reader to {e['see']!r}, which is itself only a see-reference")
+    plan = build.index_plan(chapters)
+    for term, where in plan.items():
+        if not where:
+            R.err(f"index: {term!r} matches nothing in any chapter (remove it, or fix its pattern in source/index-terms.json)")
+    anchors = len(re.findall(r'<span id="ix-', full))
+    if anchors != sum(len(w) for w in plan.values()):
+        R.err(f"index: {anchors} anchors in the book but {sum(len(w) for w in plan.values())} page references planned")
+    if len(terms) < 100:
+        R.err(f"index: only {len(terms)} entries (a book this size needs at least 100)")
+
+    def norm(s):
+        return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip().rstrip("s")
+
+    have = {norm(e["term"]) for e in terms}
+    prose = " \n ".join(re.sub(r"\{\{[^}]*\}\}", "", _html.unescape(re.sub(r"<[^>]+>", " ", t))) for t in chapters.values())
+    gloss = next((f for f in files if f.stem.endswith("glossary")), None)
+    if gloss is not None:
+        for g in re.findall(r"<tr><td>(.*?)</td><td>", raw[gloss]):
+            g = _html.unescape(re.sub(r"<[^>]+>", "", g))
+            alts = [norm(re.sub(r"\(.*?\)", "", a)) for a in g.split("/")]
+            if not any(a in have for a in alts):
+                R.err(f"index: the glossary term {g!r} is not in the index")
+            # a concept known by a standard name must be called that in the text where it is explained
+            names = [re.sub(r"\(.*?\)", "", a).strip() for a in g.split("/")]
+            used = any(re.search(r"(?<![A-Za-z0-9])" + re.escape(a).replace(r"\ ", r"[\s-]").replace(r"\-", r"[\s-]") + r"(?:e?s)?(?![A-Za-z0-9])",
+                                 prose, re.I) for a in names)
+            if not used:
+                R.err(f"the glossary term {g!r} is never used by name in the chapters: where the concept is explained, "
+                      "the text must call it by its standard name")
+
+
 # ------------------------------------------------------------------------------ citations
 def check_citations(files, numbers, letters, raw):
     sources = {k: v for k, v in json.loads((SRC / "bib" / "sources.json").read_text(encoding="utf8")).items() if not k.startswith("_")}
@@ -324,6 +396,7 @@ def main():
     check_images(full)
     check_citations(files, numbers, letters, raw)
     check_text(full, raw)
+    check_index(files, numbers, letters, raw, full)
     check_counts(full, numbers)
     check_changelog()
     check_front(full)

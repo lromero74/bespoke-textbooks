@@ -1,0 +1,804 @@
+{
+ "_comment": "Back-of-book index. Each entry: term (as printed), match (regex over the visible text; default = the term, whole words, case-insensitive; \"case\": true makes it case-sensitive), see (a see-reference to another term), min (a chapter gets a reference only if it has at least this many matches; default 2), max (at most this many chapters; default 6), in (force the chapters, by slug). The build anchors the first match in each chosen chapter and prints page numbers itself; check_book.py verifies the entries and check_pdf.py verifies the printed pages.",
+ "terms": [
+  {
+   "term": "Aether",
+   "match": "aether|ether"
+  },
+  {
+   "term": "Anderson, Carl",
+   "match": "Anderson"
+  },
+  {
+   "term": "Annihilation",
+   "match": "annihilat\\w+"
+  },
+  {
+   "term": "Antimatter",
+   "match": "antimatter"
+  },
+  {
+   "term": "Antiparticle",
+   "match": "antiparticles?"
+  },
+  {
+   "term": "Arrow of time",
+   "match": "arrow of time"
+  },
+  {
+   "term": "Atomic clock",
+   "match": "atomic clocks?"
+  },
+  {
+   "term": "Band gap",
+   "match": "band gaps?|forbidden gaps?|filled band|allowed band"
+  },
+  {
+   "term": "Bell test",
+   "match": "Bell tests?"
+  },
+  {
+   "term": "Bell's theorem",
+   "match": "Bell.s (theorem|inequality|result)"
+  },
+  {
+   "term": "Bell, John",
+   "match": "John Bell|Bell.s"
+  },
+  {
+   "term": "Bessel, Friedrich",
+   "match": "Bessel"
+  },
+  {
+   "term": "Big Bang",
+   "match": "Big Bang"
+  },
+  {
+   "term": "Big Bang nucleosynthesis",
+   "match": "Cooking the lightest elements|lightest (chemical )?elements|nucleosynthesis|first atomic nuclei"
+  },
+  {
+   "term": "Black hole",
+   "match": "black holes?"
+  },
+  {
+   "term": "Black-hole entropy",
+   "match": "black.hole entropy|Bekenstein"
+  },
+  {
+   "term": "Bohm, David",
+   "match": "Bohm"
+  },
+  {
+   "term": "Boltzmann, Ludwig",
+   "match": "Boltzmann"
+  },
+  {
+   "term": "Boson",
+   "match": "bosons?"
+  },
+  {
+   "term": "Breakthrough Starshot",
+   "match": "Starshot"
+  },
+  {
+   "term": "Bullet Cluster",
+   "match": "Bullet Cluster"
+  },
+  {
+   "term": "Caesium",
+   "match": "caesium|cesium"
+  },
+  {
+   "term": "Casimir effect",
+   "match": "Casimir"
+  },
+  {
+   "term": "Causality",
+   "match": "causal\\w*"
+  },
+  {
+   "term": "Cepheid variable",
+   "match": "Cepheids?"
+  },
+  {
+   "term": "Chandrasekhar limit",
+   "match": "Chandrasekhar|1\\.4 solar masses"
+  },
+  {
+   "term": "CHSH inequality",
+   "match": "CHSH",
+   "case": true
+  },
+  {
+   "term": "Clausius, Rudolf",
+   "match": "Clausius"
+  },
+  {
+   "term": "Coma cluster",
+   "match": "Coma"
+  },
+  {
+   "term": "Compton, Arthur",
+   "match": "Compton"
+  },
+  {
+   "term": "Coordinated Universal Time",
+   "match": "UTC",
+   "case": true
+  },
+  {
+   "term": "Copenhagen interpretation",
+   "match": "Copenhagen"
+  },
+  {
+   "term": "Cosmic microwave background",
+   "match": "cosmic microwave background|microwave background"
+  },
+  {
+   "term": "Cosmological time dilation",
+   "match": "cosmological time dilation|stretched light curves"
+  },
+  {
+   "term": "CP violation",
+   "match": "CP violation|\\bCP\\b",
+   "case": true
+  },
+  {
+   "term": "Curved spacetime",
+   "match": "curved spacetime|curvature"
+  },
+  {
+   "term": "Dark energy",
+   "match": "dark energy"
+  },
+  {
+   "term": "Dark matter",
+   "match": "dark matter"
+  },
+  {
+   "term": "de Broglie wavelength",
+   "match": "de Broglie"
+  },
+  {
+   "term": "Delft experiment",
+   "match": "Delft"
+  },
+  {
+   "term": "Deuterium",
+   "match": "deuterium"
+  },
+  {
+   "term": "Dirac, Paul",
+   "match": "Dirac"
+  },
+  {
+   "term": "Distance ladder",
+   "match": "distance ladder|cosmic distance"
+  },
+  {
+   "term": "Doppler shift",
+   "match": "Doppler"
+  },
+  {
+   "term": "Doppler, Christian",
+   "match": "Doppler"
+  },
+  {
+   "term": "Double-slit experiment",
+   "match": "double.slit|two slits"
+  },
+  {
+   "term": "Earth, rotation of",
+   "match": "rotation of the Earth|spinning Earth|Earth.s rotation"
+  },
+  {
+   "term": "Eddington, Arthur",
+   "match": "Eddington"
+  },
+  {
+   "term": "Einstein, Albert",
+   "match": "Einstein"
+  },
+  {
+   "term": "Electromagnetic spectrum",
+   "match": "electromagnetic spectrum|spectrum"
+  },
+  {
+   "term": "Electron",
+   "match": "electrons?"
+  },
+  {
+   "term": "Entanglement",
+   "match": "entangle\\w+"
+  },
+  {
+   "term": "Entropy",
+   "match": "entropy"
+  },
+  {
+   "term": "Equivalence principle",
+   "match": "equivalence principle"
+  },
+  {
+   "term": "Escape velocity",
+   "match": "escape (velocity|speed)"
+  },
+  {
+   "term": "Ether",
+   "see": "Aether"
+  },
+  {
+   "term": "Event horizon",
+   "match": "event horizon"
+  },
+  {
+   "term": "Event Horizon Telescope",
+   "match": "Event Horizon Telescope"
+  },
+  {
+   "term": "Everett, Hugh",
+   "match": "Everett"
+  },
+  {
+   "term": "Expanding universe",
+   "match": "expanding universe|expansion of (the )?universe|cosmic expansion"
+  },
+  {
+   "term": "Flash memory",
+   "match": "flash memory"
+  },
+  {
+   "term": "Frame of reference",
+   "match": "frames? of reference|reference frames?"
+  },
+  {
+   "term": "Frequency",
+   "match": "frequenc\\w+"
+  },
+  {
+   "term": "Galileo Galilei",
+   "match": "Galileo"
+  },
+  {
+   "term": "Gamow, George",
+   "match": "Gamow"
+  },
+  {
+   "term": "General relativity",
+   "see": "Relativity, general"
+  },
+  {
+   "term": "Global Positioning System",
+   "see": "GPS"
+  },
+  {
+   "term": "GPS",
+   "match": "GPS",
+   "case": true
+  },
+  {
+   "term": "Gravitational lensing",
+   "match": "gravitational lens\\w+|lensing"
+  },
+  {
+   "term": "Gravitational redshift",
+   "match": "gravitational redshift"
+  },
+  {
+   "term": "Gravitational time dilation",
+   "match": "gravitational (time dilation|slowdown)|gravitational redshift"
+  },
+  {
+   "term": "Gravitational waves",
+   "match": "gravitational waves?"
+  },
+  {
+   "term": "Gravity assist",
+   "match": "gravity assist|gravitational assist|slingshot"
+  },
+  {
+   "term": "Gravity well",
+   "match": "gravity wells?"
+  },
+  {
+   "term": "Hafele–Keating experiment",
+   "match": "Hafele|Keating"
+  },
+  {
+   "term": "Hawking radiation",
+   "match": "Hawking"
+  },
+  {
+   "term": "Hawking, Stephen",
+   "match": "Hawking"
+  },
+  {
+   "term": "Heisenberg, Werner",
+   "match": "Heisenberg"
+  },
+  {
+   "term": "Helium",
+   "match": "helium"
+  },
+  {
+   "term": "Higgs boson",
+   "match": "Higgs"
+  },
+  {
+   "term": "Higgs field",
+   "match": "Higgs field"
+  },
+  {
+   "term": "Higgs, Peter",
+   "match": "Higgs"
+  },
+  {
+   "term": "Hubble constant",
+   "match": "Hubble constant"
+  },
+  {
+   "term": "Hubble's law",
+   "match": "Hubble.s law|Hubble law"
+  },
+  {
+   "term": "Hubble, Edwin",
+   "match": "Hubble"
+  },
+  {
+   "term": "Hydrogen",
+   "match": "hydrogen"
+  },
+  {
+   "term": "Inflation",
+   "match": "inflation"
+  },
+  {
+   "term": "International Atomic Time",
+   "match": "TAI",
+   "case": true
+  },
+  {
+   "term": "International Space Station",
+   "match": "International Space Station|\\bISS\\b",
+   "case": true
+  },
+  {
+   "term": "Jupiter",
+   "match": "Jupiter"
+  },
+  {
+   "term": "Kaon",
+   "match": "kaons?"
+  },
+  {
+   "term": "Lamb shift",
+   "match": "Lamb shift"
+  },
+  {
+   "term": "Large Hadron Collider",
+   "match": "Large Hadron Collider|\\bLHC\\b",
+   "case": true
+  },
+  {
+   "term": "Laser",
+   "match": "lasers?"
+  },
+  {
+   "term": "Leap second",
+   "match": "leap seconds?"
+  },
+  {
+   "term": "Leavitt, Henrietta",
+   "match": "Leavitt"
+  },
+  {
+   "term": "Length contraction",
+   "match": "length contraction|contract\\w+ lengths?"
+  },
+  {
+   "term": "Lepton",
+   "match": "leptons?"
+  },
+  {
+   "term": "Light cone",
+   "match": "light cone"
+  },
+  {
+   "term": "Light sail",
+   "match": "light sails?|laser sails?"
+  },
+  {
+   "term": "Light-year",
+   "match": "light-years?"
+  },
+  {
+   "term": "LIGO",
+   "match": "LIGO",
+   "case": true
+  },
+  {
+   "term": "Lithium problem",
+   "match": "lithium"
+  },
+  {
+   "term": "Lorentz factor",
+   "match": "Lorentz factor"
+  },
+  {
+   "term": "Lorentz, Hendrik",
+   "match": "Lorentz"
+  },
+  {
+   "term": "M87",
+   "match": "M87",
+   "case": true
+  },
+  {
+   "term": "Many-worlds interpretation",
+   "match": "many worlds|many-worlds"
+  },
+  {
+   "term": "Mars",
+   "match": "\\bMars\\b"
+  },
+  {
+   "term": "Mass–energy equivalence",
+   "match": "E\\s*=\\s*mc|mass.{0,3}energy"
+  },
+  {
+   "term": "Maxwell, James Clerk",
+   "match": "Maxwell"
+  },
+  {
+   "term": "Measurement problem",
+   "match": "measurement problem"
+  },
+  {
+   "term": "Michelson, Albert",
+   "match": "Michelson"
+  },
+  {
+   "term": "Michelson–Morley experiment",
+   "match": "Michelson"
+  },
+  {
+   "term": "Microstate",
+   "match": "microstates?"
+  },
+  {
+   "term": "Milky Way",
+   "match": "Milky Way"
+  },
+  {
+   "term": "Momentum",
+   "match": "momentum"
+  },
+  {
+   "term": "Moon",
+   "match": "\\bMoon\\b"
+  },
+  {
+   "term": "MRI",
+   "match": "MRI|magnetic resonance imaging|magnetic resonance",
+   "case": true
+  },
+  {
+   "term": "Muon",
+   "match": "muons?"
+  },
+  {
+   "term": "Neutrino",
+   "match": "neutrinos?"
+  },
+  {
+   "term": "Neutron",
+   "match": "neutrons?"
+  },
+  {
+   "term": "Neutron star",
+   "match": "neutron stars?"
+  },
+  {
+   "term": "New Horizons",
+   "match": "New Horizons"
+  },
+  {
+   "term": "Newton, Isaac",
+   "match": "Newton"
+  },
+  {
+   "term": "Nobel Prize",
+   "match": "Nobel"
+  },
+  {
+   "term": "Nuclear fusion",
+   "match": "fusion"
+  },
+  {
+   "term": "Objective collapse",
+   "match": "objective collapse"
+  },
+  {
+   "term": "Observable universe",
+   "match": "observable universe"
+  },
+  {
+   "term": "Orbital speed",
+   "match": "orbital speed|orbital velocity"
+  },
+  {
+   "term": "Pair production",
+   "match": "pair production"
+  },
+  {
+   "term": "Parsec",
+   "match": "parsecs?"
+  },
+  {
+   "term": "Particle accelerator",
+   "match": "accelerators?|colliders?"
+  },
+  {
+   "term": "Past Hypothesis",
+   "match": "Past Hypothesis"
+  },
+  {
+   "term": "Pauli exclusion principle",
+   "match": "Pauli|exclusion principle"
+  },
+  {
+   "term": "Perihelion of Mercury",
+   "match": "perihelion|Mercury.s orbit"
+  },
+  {
+   "term": "PET scan",
+   "match": "\\bPET\\b",
+   "case": true
+  },
+  {
+   "term": "Photoelectric effect",
+   "match": "photoelectric"
+  },
+  {
+   "term": "Photon",
+   "match": "photons?"
+  },
+  {
+   "term": "Pilot-wave theory",
+   "match": "pilot.wave"
+  },
+  {
+   "term": "Pioneer 10",
+   "match": "Pioneer 10"
+  },
+  {
+   "term": "Pioneer 11",
+   "match": "Pioneer 11"
+  },
+  {
+   "term": "Planck constant",
+   "match": "Planck.s constant|Planck constant"
+  },
+  {
+   "term": "Planck length",
+   "match": "Planck length"
+  },
+  {
+   "term": "Planck, Max",
+   "match": "Planck"
+  },
+  {
+   "term": "Positron",
+   "match": "positrons?"
+  },
+  {
+   "term": "Pound–Rebka experiment",
+   "match": "Pound|Rebka"
+  },
+  {
+   "term": "Proton",
+   "match": "protons?"
+  },
+  {
+   "term": "Proxima Centauri",
+   "match": "Proxima Centauri"
+  },
+  {
+   "term": "Pulsar",
+   "match": "pulsars?"
+  },
+  {
+   "term": "Quantum computing",
+   "match": "quantum comput\\w+"
+  },
+  {
+   "term": "Quantum field",
+   "match": "quantum fields?"
+  },
+  {
+   "term": "Quantum mechanics",
+   "match": "quantum mechanics"
+  },
+  {
+   "term": "Quark",
+   "match": "quarks?"
+  },
+  {
+   "term": "Qubit",
+   "match": "qubits?"
+  },
+  {
+   "term": "Redshift",
+   "match": "redshift\\w*"
+  },
+  {
+   "term": "Relativity, general",
+   "match": "general relativity"
+  },
+  {
+   "term": "Relativity, special",
+   "match": "special relativity"
+  },
+  {
+   "term": "Rubin, Vera",
+   "match": "Rubin"
+  },
+  {
+   "term": "Sagittarius A*",
+   "match": "Sagittarius"
+  },
+  {
+   "term": "Sakharov, Andrei",
+   "match": "Sakharov"
+  },
+  {
+   "term": "Satellite",
+   "match": "satellites?"
+  },
+  {
+   "term": "Schrödinger, Erwin",
+   "match": "Schr.dinger"
+  },
+  {
+   "term": "Schwarzschild radius",
+   "match": "Schwarzschild"
+  },
+  {
+   "term": "Second law of thermodynamics",
+   "match": "second law"
+  },
+  {
+   "term": "Second, definition of",
+   "match": "9,192,631,770"
+  },
+  {
+   "term": "Semiconductor",
+   "match": "semiconductors?"
+  },
+  {
+   "term": "Shor's algorithm",
+   "match": "Shor"
+  },
+  {
+   "term": "Shor, Peter",
+   "match": "Shor"
+  },
+  {
+   "term": "Simultaneity",
+   "match": "simultaneity"
+  },
+  {
+   "term": "Singularity",
+   "match": "singularity|singularities"
+  },
+  {
+   "term": "SN 1987A",
+   "match": "1987A"
+  },
+  {
+   "term": "Solar eclipse of 1919",
+   "match": "Eddington|1919"
+  },
+  {
+   "term": "Spacetime",
+   "match": "spacetime"
+  },
+  {
+   "term": "Spacetime diagram",
+   "match": "spacetime diagrams?"
+  },
+  {
+   "term": "Spacetime interval",
+   "match": "spacetime interval|interval"
+  },
+  {
+   "term": "Special relativity",
+   "see": "Relativity, special"
+  },
+  {
+   "term": "Speed of light",
+   "match": "speed of light"
+  },
+  {
+   "term": "Standard candle",
+   "match": "standard candles?"
+  },
+  {
+   "term": "Standard Model",
+   "match": "Standard Model"
+  },
+  {
+   "term": "Supernova",
+   "match": "supernovae?|supernovas?"
+  },
+  {
+   "term": "Superposition",
+   "match": "superpositions?"
+  },
+  {
+   "term": "Time dilation",
+   "match": "time dilation|dilat\\w+"
+  },
+  {
+   "term": "Transistor",
+   "match": "transistors?"
+  },
+  {
+   "term": "Tunnelling",
+   "match": "tunnel\\w+"
+  },
+  {
+   "term": "Twin paradox",
+   "match": "twin paradox|twins?\\b"
+  },
+  {
+   "term": "Type Ia supernova",
+   "match": "Type Ia"
+  },
+  {
+   "term": "Uncertainty principle",
+   "match": "uncertainty principle"
+  },
+  {
+   "term": "Van Allen belts",
+   "match": "Van Allen"
+  },
+  {
+   "term": "Velocity addition",
+   "match": "adding speeds|velocity addition|addition of velocities"
+  },
+  {
+   "term": "Voyager 1",
+   "match": "Voyager 1"
+  },
+  {
+   "term": "Voyager 2",
+   "match": "Voyager 2"
+  },
+  {
+   "term": "Voyager spacecraft",
+   "match": "Voyagers?"
+  },
+  {
+   "term": "Wavelength",
+   "match": "wavelengths?"
+  },
+  {
+   "term": "Wave–particle duality",
+   "match": "duality|also a particle|also a wave|act like (particles|waves)|wave.?like|particle.?like"
+  },
+  {
+   "term": "White dwarf",
+   "match": "white dwarfs?"
+  },
+  {
+   "term": "Worldline",
+   "match": "world-?lines?"
+  },
+  {
+   "term": "Zwicky, Fritz",
+   "match": "Zwicky"
+  }
+ ]
+}

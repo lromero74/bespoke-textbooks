@@ -21,6 +21,7 @@ Without make: `cd source && python3 build.py` (needs the packages in `requiremen
 - `style.css` stylesheet; `fonts/` bundled DejaVu fonts (loaded by `@font-face`).
 - `images/photos/` and `images/figures/` named by subject; `images/PROVENANCE.md` says where each came from.
 - `figures-src/*.py` generators for line-art figures (`make figures` rewrites the PNGs).
+- `index-terms.json` the entries of the back-of-book Index (see below); `no-going-deeper.json` chapters allowed to lack a Going Deeper box.
 - `book.html` is generated and git-ignored.
 
 ## Contents page numbers
@@ -44,3 +45,16 @@ are offline. **Primary sources only** (the original paper or an official record)
 allowed only where no primary exists; it must carry a `seek_primary` block, and every build runs
 `bib/seek.py` to look for a primary source that has turned up. To dismiss a candidate after reading it:
 `python3 source/bib/seek.py --dismiss KEY "reason"`.
+
+## The Index
+
+The Index (`text/910-index.html`) is generated, like the Contents: nothing is typed by hand and no page number can go stale.
+Each entry in `index-terms.json` has a `term` (as printed) and, unless the term itself is what appears in the text, a `match`
+regex over the visible text (spaces match any whitespace; plurals are allowed by default; `"case": true` makes it
+case-sensitive). The build puts an anchor on the first match in each chapter that has at least `min` (default 2) matches,
+at most `max` (default 6) chapters, or just the chapter with the most matches; `in` forces the chapters. WeasyPrint prints the
+page numbers itself (`target-counter`), so they follow the layout. A `see` entry sends the reader to another entry.
+
+To add an entry, append it to `index-terms.json` and run `make check`: it fails for a term that matches nothing, a duplicate
+term, a `see` that leads nowhere, a duplicate anchor id, or a glossary term missing from the Index. `make check-pdf` then reads the
+printed Index and confirms that every listed page really holds the term. Index only what the book discusses, not what it should.

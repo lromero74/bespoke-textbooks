@@ -231,7 +231,7 @@ def main():
         label, printed = m.group(1), int(m.group(2))
         if label in figs and figs[label] != printed:
             R.err(f"List of Figures prints page {printed} for Figure {label} but it is on page {figs[label]}")
-    n_lof = len(re.findall(r'class="pgref"', book)) - len(parts)
+    n_lof = len(re.findall(r'<td class="pg"><a href="#[^"]+" class="pgref"', book)) - len(parts)   # Contents + List of Figures rows only
     if len(figs) < n_lof - 2:
         R.err(f"only {len(figs)} of {n_lof} figure captions were found in the PDF text")
 
@@ -246,9 +246,39 @@ def main():
     want_imgs = len(re.findall(r"<img ", book))
     if len(imgs) < want_imgs:
         R.err(f"only {len(imgs)} images in the PDF but the book has {want_imgs}")
-    bib = [x for x in re.findall(r"^\s*\[(\d+)\]\s(?!is a review|The online record)", "\n".join(layout[heads[parts[-1]][1] - 1:]), flags=re.M)]
+    bib_part = next(f for f in parts if f.stem.endswith("bibliography"))
+    after_bib = [p for k, (_, p) in heads.items() if p > heads[bib_part][1]]
+    bib_end = min(after_bib) - 1 if after_bib else n          # the Index (or whatever follows) is not part of the bibliography
+    bib = [x for x in re.findall(r"^\s*\[(\d+)\]\s(?!is a review|The online record)", "\n".join(layout[heads[bib_part][1] - 1:bib_end]), flags=re.M)]
     if bib and [int(x) for x in bib] != list(range(1, len(bib) + 1)):
         R.err("bibliography numbering is not 1..N in order")
+
+
+    # ------------------------------------------------------------------------------ index
+    idx_part = next((f for f in parts if f.stem.endswith("index")), None)
+    if idx_part is not None:
+        resolved = {build.slug_of(f): build.resolve_part(f, f.read_text(encoding="utf8"), numbers, letters)
+                    for f in files if build.kind_of(f) == "chapter"}
+        plan = build.index_plan(resolved)
+        words = {slug: build.index_anchor_words(slug, t, plan) for slug, t in resolved.items()}
+        start = heads[idx_part][1]
+        index_pages = flat[start - 1:]                  # an entry never runs over a page (break-inside: avoid)
+        for term, where in plan.items():
+            m = next((m for m in (re.search(r"(?m)^" + re.escape(term) + r", (\d+(?:,\s*\d+)*)", pg) for pg in index_pages) if m), None)
+            if not m:
+                R.err(f"index: '{term}' is not printed in the Index")
+                continue
+            folios = [int(x) for x in re.findall(r"\d+", m.group(1))]
+            if len(folios) != len(where):
+                R.err(f"index: '{term}' lists {len(folios)} pages but is referenced in {len(where)} chapters")
+            for (slug, _), fol in zip(where, folios):
+                phys = first + fol - 1
+                if not 1 <= phys <= n:
+                    R.err(f"index: '{term}' lists page {fol}, which does not exist")
+                    continue
+                word = words[slug][term]              # the word the anchor wraps; table cells can scramble longer phrases
+                if not re.search(r"(?<![A-Za-z0-9])" + re.escape(word) + r"(?![A-Za-z0-9])", re.sub(r"-\n", "-", flat[phys - 1])):
+                    R.err(f"index: '{term}' is listed on page {fol}, but its word '{word}' does not occur there")
 
     for readme in (HERE / "README.md", HERE.parent / "README.md"):
         for m in re.finditer(r"(\d+) pages", readme.read_text(encoding="utf8")):

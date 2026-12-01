@@ -4,10 +4,13 @@ Versions follow MAJOR.MINOR.PATCH; the git tag is `v` + the version and matches 
 printed in the book. Not every change is a major one: see the bump policy in each book's README.
 
 ## [Unreleased]
+- Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
+
+## [13.2.0] - 2026-12-01  (From Orbiting Clocks to the Edge of Reality; MINOR: back-of-book Index, generated at build time)
 **Back-of-book Index** (new back-matter section after the Bibliography, about 3 pages): about 200 entries covering concepts, experiments, spacecraft, instruments and people, each with a page reference in every chapter that discusses it, plus see-references ("Ether, see Aether"). Every term in the Beginner's Glossary is indexed. The Index is generated from `source/index-terms.json` at build time, so page numbers follow the layout and can never be out of date.
 - **New checks (each with an injection test):** an entry that matches nothing in the book, duplicate terms, a see-reference to nowhere, duplicate anchor ids anywhere in the assembled book, and glossary terms missing from the Index fail `make check`; `make check-pdf` reads the printed Index and confirms that every listed page contains the term's first word (this caught a page-break off-by-one while the feature was built).
 - **Fixed in the PDF check:** the bibliography numbering check assumed the Bibliography is the last part; it now finds it by name, so a part after it cannot hide it.
-- Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
+- **Naming fixes:** five glossary concepts are now called by their standard names where the chapters explain them (band gap, Big Bang nucleosynthesis, Chandrasekhar limit, electromagnetic spectrum, wave-particle duality).
 
 ## [13.1.2] - 2026-12-01  (From Orbiting Clocks to the Edge of Reality; PATCH: units and significant figures in Going Deeper boxes, two new checks)
 - **Units ride along:** every Going Deeper Work line now carries units through each step (constants state units in Setup; c = 1 / light-second boxes say so up front; dimensionless results say they are pure numbers). No number, final answer or physics changed.
