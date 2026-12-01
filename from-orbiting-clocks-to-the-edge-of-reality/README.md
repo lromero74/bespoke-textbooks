@@ -2,9 +2,9 @@
 
 A bespoke relativity textbook, written for one reader.
 
-- Version 13.2.0 (git tag `v13.2.0`); 22 chapters, 175 pages, bibliography of 101 cited sources (primary wherever one exists)
+- Version 13.2.1 (git tag `v13.2.1`); 22 chapters, 175 pages, bibliography of 101 cited sources (primary wherever one exists)
 - 83 photographs, 22 line diagrams (including a drawn spacetime diagram)
-- 16 "Going Deeper" boxes, each with two worked examples in textbook format: story, setup, step-by-step work
+- 26 "Going Deeper" boxes, each with two worked examples in textbook format: story, setup, step-by-step work
 - Glossary and Try-it answer key in the appendices
 
 The finished book is attached to each [GitHub Release](https://github.com/lromero74/bespoke-textbooks/releases) (build it yourself with `make pdf`). The `source/` folder holds everything it was built from; see `source/BUILD.md` to rebuild it.

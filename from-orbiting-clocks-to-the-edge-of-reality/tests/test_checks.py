@@ -208,6 +208,16 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("110-light.html"), "<p>", '<p><span id="dupe"></span><span id="dupe"></span>', 1)
         self.fails("check_book.py", "defines the id 'dupe' 2 times")
 
+    # ---- READMEs: the counts and versions stated there must match the book
+    def test_readme_box_count_wrong(self):
+        self.sb.edit("README.md", '26 "Going Deeper" boxes', '27 "Going Deeper" boxes')
+        self.fails("check_book.py", "but the book has 26")
+
+    def test_readme_version_wrong(self):
+        v = (BOOK / "VERSION").read_text(encoding="utf-8").strip()
+        self.sb.edit("../README.md", f"| {v} |", "| 9.9.9 |")
+        self.fails("check_book.py", "says Version 9.9.9")
+
     # ---- citations
     def test_citation_of_unknown_source(self):
         self.sb.edit(self.t("110-light.html"), "<p>", "<p>Claim.{{cite:nobody-1999}} ", 1)

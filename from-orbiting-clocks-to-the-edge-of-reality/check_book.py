@@ -353,17 +353,29 @@ def check_counts(full, numbers):
     photos = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/photos/" in s})
     figs = len({s for s in re.findall(r'<img src="([^"]+)"', full) if "/figures/" in s})
     sources = len(set(re.findall(r'id="ref-([^"]+)"', full)))
+    boxes = len(re.findall(r'<div class="deeper">', full))
+    version = (HERE / "VERSION").read_text().strip()
     for readme in (HERE / "README.md", HERE.parent / "README.md"):
         t = readme.read_text(encoding="utf8")
         for pat, actual, what in ((r"(\d+) chapters", len(numbers), "chapters"), (r"(\d+) photographs", photos, "photographs"),
                                   (r"(\d+) line diagrams", figs, "line diagrams"),
-                                  (r"(\d+) cited sources", sources, "cited sources")):
+                                  (r"(\d+) cited sources", sources, "cited sources"),
+                                  (r"(\d+) worked \"Going Deeper\" boxes", boxes, "worked \"Going Deeper\" boxes"),
+                                  (r"(\d+) \"Going Deeper\" boxes", boxes, "\"Going Deeper\" boxes")):
             for m in re.finditer(pat, t):
                 if int(m.group(1)) != actual:
                     R.err(f"{readme.relative_to(HERE.parent)} says {m.group(0)!r} but the book has {actual} {what}")
         for m in re.finditer(r"Version (\d+\.\d+\.\d+)", t):
-            if m.group(1) != (HERE / "VERSION").read_text().strip():
-                R.err(f"{readme.relative_to(HERE.parent)} says Version {m.group(1)} but VERSION is {(HERE / 'VERSION').read_text().strip()}")
+            if m.group(1) != version:
+                R.err(f"{readme.relative_to(HERE.parent)} says Version {m.group(1)} but VERSION is {version}")
+        if readme == HERE.parent / "README.md":
+            for m in re.finditer(r"\| (\d+\.\d+\.\d+) \|", t):
+                if m.group(1) != version:
+                    R.err(f"{readme.relative_to(HERE.parent)} says Version {m.group(1)} but VERSION is {version}")
+        else:
+            for m in re.finditer(r"git tag `v(\d+\.\d+\.\d+)`", t):
+                if m.group(1) != version:
+                    R.err(f"{readme.relative_to(HERE.parent)} says tag v{m.group(1)} but VERSION is {version}")
 
 
 def check_changelog():
