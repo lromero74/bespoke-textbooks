@@ -86,7 +86,8 @@ UNIT_RES = [re.compile(p) for p in (
     r"arcseconds?", r"arcminutes?",
     r"(?<![\wµ/])s(?![\w/])", r"(?<![\w/])m(?![\w/×])", r"(?<![\w/])cm(?![\w/])",
     r"(?<![\w])pc(?![\w])", r"MeV", r"keV", r"TeV",
-    r"(?<![\w])u(?![\w/])", r"%", r"pure number", r"dimensionless", r"1/s", r"/s", r"s/m",
+    r"(?<![\w])u(?![\w/])", r"farads?", r"coulombs?", r"volts?", r"newtons?", r"amperes?", r"watts?",
+    r"%", r"pure number", r"dimensionless", r"1/s", r"/s", r"s/m",
     r"\bnm\b", r"µ[ms]",
     r"(?<=\d)c(?![\w])", r"c\^\(", r"c[²³]", r"\bc\b",
 )]
@@ -191,6 +192,7 @@ _T3_KNOWN = {
     "j", "kj", "ev", "kev", "mev", "gev", "tev", "kwh", "cal", "kcal",
     "electronvolt", "kg", "gram", "tonne", "mol", "n", "w",
     "a", "j", "percent", "%",
+    "farad", "coulomb", "volt", "newton", "ampere", "watt",
 }
 _T3_ALIAS = {
     "metre": "m", "meter": "m", "metres": "m", "meters": "m",

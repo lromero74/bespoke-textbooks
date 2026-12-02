@@ -6,6 +6,11 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.0.2] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: dimensional-analysis walkthroughs)
+- Every Going Deeper box now names each unit it spends (farad, coulomb, volt, newton, ampere, joule, hertz, watt, electronvolt), expands it into components, and shows every cancellation step: F/m times N/A2 worked out to s2/m2, kg times (m/s)2 worked out to J, J/(J s) worked out to 1/s, and kin, for each problem and each step. No numbers or results changed.
+- The units checklist learned four real unit names it was missing (arcsecond, arcminute, parsec, centimetre); Tier 3 accounting covers the new names too.
+- Book now 30 chapters, 229 pages, 38 boxes, 33 line diagrams, 81 photographs, 118 cited sources.
+
 ## [14.0.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: repair the 14.0.0 release)
 - The 14.0.0 tag's CI build failed in `test-checks`: three meta-test fixtures pinned strings the 14.0.0 content moved (box count 30 to 38, chapter count 22 to 30, the Tier 3 accounting parenthetical in the c-from-constants line). Fixtures updated to the current text. No book content changed.
 
