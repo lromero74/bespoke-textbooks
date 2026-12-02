@@ -745,7 +745,7 @@
    "match": "transistors?"
   },
   {
-   "term": "Tunnelling",
+   "term": "Tunneling",
    "match": "tunnel\\w+"
   },
   {

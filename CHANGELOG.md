@@ -6,6 +6,9 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.3.4] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: fill the knowledge gaps)
+- Defined where first used: momentum, the atomic mass unit, exponential decay (with tau tied to the 880 seconds), nuclear binding energy, degeneracy pressure, the flatness and horizon problems, neutrinos, detector polarization, baryons, quasars, the alpha particle, the tesla, rubidium, plasma, ions, the arcsecond, SI prefixes, the light-second, red giants, the Type Ia mechanism, the Schwarzschild rule, rest energy, conservation of energy and momentum, quantum spin, the Sagnac effect, and the GPS/PET/LIGO/NIST acronyms plus CERN. American-spelling sweep completed (tunneling everywhere). the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
+
 ## [13.3.3] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: honest arc statement)
 - The Why-this-matters opening now describes the arc the book actually has (out through relativity and cosmology, in through quanta and fields, synthesis at the stars) instead of claiming a single thread.
  the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
