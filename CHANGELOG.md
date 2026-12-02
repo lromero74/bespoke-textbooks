@@ -6,6 +6,9 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.3.2] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: Going Deeper boxes keep their framing across page breaks)
+- Going Deeper boxes use `box-decoration-break: clone`, so a box that spans two pages redraws its full border and background on each fragment instead of slicing mid-border, with orphans/widows guards so a fragment never strands just the title.
+
 ## [13.3.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: American spellings, front-matter figure, copyright holder)
 - American spellings throughout the book (color, behavior, traveler, center, meter, cesium, vapor, neighbor, signaling, labeled, canceling, aluminum; tonne kept as the metric ton), including the index entry and citation anchors; audit patterns updated to match. No numbers changed.
 - New GPS-constellation figure opening "Why this matters".
