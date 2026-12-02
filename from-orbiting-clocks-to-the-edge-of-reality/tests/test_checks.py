@@ -210,8 +210,8 @@ class SourceChecks(CheckTests):
 
     # ---- READMEs: the counts and versions stated there must match the book
     def test_readme_box_count_wrong(self):
-        self.sb.edit("README.md", '26 "Going Deeper" boxes', '27 "Going Deeper" boxes')
-        self.fails("check_book.py", "but the book has 26")
+        self.sb.edit("README.md", '30 "Going Deeper" boxes', '31 "Going Deeper" boxes')
+        self.fails("check_book.py", "but the book has 30")
 
     def test_readme_version_wrong(self):
         v = (BOOK / "VERSION").read_text(encoding="utf-8").strip()

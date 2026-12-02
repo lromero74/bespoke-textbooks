@@ -6,6 +6,9 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.4.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: repair the 13.4.0 release)
+- The 13.4.0 tag's CI build failed in `test-checks`: the `test_readme_box_count_wrong` meta-test still injected the old 26-box count. Updated the fixture to the current 30 boxes. No book content changed.
+
 ## [13.4.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MINOR: second knowledge-gap batch)
 - Four new "Going Deeper" boxes (lunar tides, GPS trilateration with a new line-art figure, the vacuum catastrophe at 10^122, black-hole evaporation and heat death), each with two worked examples and a Try-it with an answer-key entry.
 - Seven new subsections: Fermi's question, Alcubierre warp drive, closed timelike curves, blue-sky scattering, the pulsar-timing-array background, axions, and string theory's standing relative to field theory (plus the black-hole information paradox in the closing unknowns).
