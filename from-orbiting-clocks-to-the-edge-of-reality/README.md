@@ -2,7 +2,7 @@
 
 A bespoke relativity textbook, written for one reader.
 
-- Version 13.3.0 (git tag `v13.3.0`); 22 chapters, 177 pages, bibliography of 101 cited sources (primary wherever one exists)
+- Version 13.3.1 (git tag `v13.3.1`); 22 chapters, 177 pages, bibliography of 101 cited sources (primary wherever one exists)
 - 83 photographs, 22 line diagrams (including a drawn spacetime diagram)
 - 26 "Going Deeper" boxes, each with two worked examples in textbook format: story, setup, step-by-step work
 - Glossary and Try-it answer key in the appendices
@@ -21,7 +21,7 @@ The version lives in `VERSION`; the build prints it on the cover, in the title a
 | **MINOR** | Content is added without breaking anything that points at the existing book | a new section or box, a new figure, a bibliography, a copyright page, an index, a new appendix, a new chapter added at the END |
 | **MAJOR** | A restructure that changes what existing references mean, or a change of scope | inserting or removing chapters mid-book so chapter numbers shift, a different intended audience, splitting or merging the book |
 
-Release: bump `VERSION`, add a CHANGELOG entry, run `make check pdf`, commit, tag `v<VERSION>`, run `make release-check`, push (CI then attaches the PDF to the GitHub Release). `v11.0.0` is the baseline of this scheme. `v12.0.0` (new chapter 13 renumbered the later chapters, so it counted as major) is the one release made before this table was written down; it is left as published.
+Release: bump `VERSION`, add a CHANGELOG entry, run `make check pdf`, commit, tag `v<VERSION>`, run `make release-check`, push the branch and the tag (CI then attaches the PDF to the GitHub Release). `v11.0.0` is the baseline of this scheme. `v12.0.0` (new chapter 13 renumbered the later chapters, so it counted as major) is the one release made before this table was written down; it is left as published.
 
 ## Disclaimer
 

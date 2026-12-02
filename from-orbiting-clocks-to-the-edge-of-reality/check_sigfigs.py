@@ -14,11 +14,11 @@ RULES
 - Exact numbers do not limit: counts, the 2 in "divide by 2", 86,400 s in
   a day, pi, 4pi, gamma computed from an exact speed, exact unit conversions.
 - Stipulated (nominal) inputs do not limit: values the text stipulates rather
-  than measures, e.g. a one-gram probe, a 100-metre tower, 0.7% efficiency,
+  than measures, e.g. a one-gram probe, a 100-meter tower, 0.7% efficiency,
   a 10% core. Marked 's' in the table.
 - Inputs marked with about / approx / ~ are illustrative; their extra digits
   do not fail the check, but are noted in the report. Marked 'a'.
-- Defined conversion constants (1 eV exact, seconds per day, metres per km)
+- Defined conversion constants (1 eV exact, seconds per day, meters per km)
   do not limit. Marked 'x'.
 - Ambiguous inputs (trailing zeros: "70", "500 nm", "3,870", "1,110 nm"):
   flagged with the two readings for the author and never failed. Marked by
@@ -373,7 +373,7 @@ def main():
     check("Earth um", [("m", "1.2742e-5", "m"), ("um", "1e6", "x")], ("12.7", "sf"), "mult",
           r"= (12\.7) µm", 1.2742e-5 * 1e6)
     check("Sun 1e-12 try-it", [("m", "1.5", "m"), ("scale", "1e-12", "e")], ("15", "sf"), "mult",
-          r"is (15) centimetres", 1.5e11 * 1e-12 * 100)
+          r"is (15) centimeters", 1.5e11 * 1e-12 * 100)
 
     # ---- 185/140/110 try-it answers in the key (stipulated scenarios)
     check("trip 0.5c Earth", [("d,v", "4.24,0.5", "s")], ("8.48", "sf"), "mult",
@@ -387,7 +387,7 @@ def main():
     check("now-line 0.8c", [("v,x", "0.8,1.2", "s")], ("1.04", "sf"), "mult",
           r"= 2\.0 - 0\.8 × 1\.2 = (1\.04) s", 2.0 - 0.8 * 1.2)
     check("clock 0.8c", [("gamma,v,dx", "1.667,0.8,1.2", "s")], ("1.60", "sf"), "mult",
-          r"= (1\.60) s in the traveller", 1.667 * 0.8 * 1.2)
+          r"= (1\.60) s in the traveler", 1.667 * 0.8 * 1.2)
 
     R.finish("every worked example carries no more figures than its inputs allow")
 

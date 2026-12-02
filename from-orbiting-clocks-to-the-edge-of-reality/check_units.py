@@ -73,7 +73,7 @@ UNIT_RES = [re.compile(p) for p in (
     r"m/s", r"m\^\(2\)/s\^\(2\)", r"m\^\(3\)", r"[²³]", r"/s", r"kg", r"J",
     r"eV", r"Hz", r"(?<![\w])W(?![\w])", r"(?<![\w])K(?![\w])", r"km/s",
     r"\bkm\b", r"Mpc", r"light-second", r"light-year", r"per year",
-    r"(?<![\w])years?(?![\w])", r"per cubic metre", r"per tonne", r"tonnes?",
+    r"(?<![\w])years?(?![\w])", r"per cubic meter", r"per tonne", r"tonnes?",
     r"\bmm\b", r"µm", r"nanoseconds?", r"(?<![\w])minutes?(?![\w])",
     r"(?<![\w])hours?(?![\w])", r"(?<![\w])seconds?(?![\w])",
     r"(?<![\wµ/])s(?![\w/])", r"(?<![\w/])m(?![\w/×])", r"MeV", r"keV", r"TeV",
@@ -332,7 +332,7 @@ def main():
     rho = 3 * (2.27e-18 / ureg.second) ** 2 / (8 * pi * G)
     check_unit("rho_c", rho, "kilogram/meter**3", r"= (9\.2 × 10\^\(-27\)) kg/m³")
     check_unit("atoms/m^3", rho / (1.67e-27 * ureg.kilogram), "1/meter**3",
-               r"= (5\.5) per cubic metre")
+               r"= (5\.5) per cubic meter")
 
     # 200-expanding-universe Planck
     lp2 = hbar * G / c ** 3

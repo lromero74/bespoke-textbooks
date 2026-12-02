@@ -87,8 +87,8 @@ def main():
     T = hbar * c ** 3 / (8 * pi * G * Msun * kB)
     check("Hawking temperature, 1 solar mass", T, r"= (6\.16 × 10\^\(-8\)) K")
     check("Hawking temperature, 1e12 kg", T * Msun / 1e12, r"= (1\.23 × 10\^\(11\)) K")
-    check("Schwarzschild radius of Earth (mm)", 2 * G * 5.97e24 / c ** 2 * 1000, r"about (\d+) millimetres", unit=1)
-    check("Schwarzschild radius of Sun (km)", 2 * G * Msun / c ** 2 / 1000, r"the Sun, about (\d+) kilometres", unit=1)
+    check("Schwarzschild radius of Earth (mm)", 2 * G * 5.97e24 / c ** 2 * 1000, r"about (\d+) millimeters", unit=1)
+    check("Schwarzschild radius of Sun (km)", 2 * G * Msun / c ** 2 / 1000, r"the Sun, about (\d+) kilometers", unit=1)
     # ---- Chapter 8: GPS
     v = 3870.0
     check("GPS special-relativity fraction", v ** 2 / (2 * c ** 2), r"= (8\.3 × 10\^\(-11\))")
@@ -152,7 +152,7 @@ def main():
     # ---- Chapter 16: precision
     check("one part in 1e12 of the Earth-Moon distance (mm)", 1e-12 * 384400e6, r"= (0\.38) mm")
     check("one part in 1e12 of Earth's diameter (um)", 1e-12 * 12742e9, r"= (12\.7) µm")
-    check("one part in 1e12 of 1.5e11 m (cm)", 1.5e11 * 1e-12 * 100, r"is (15) centimetres", unit=1)
+    check("one part in 1e12 of 1.5e11 m (cm)", 1.5e11 * 1e-12 * 100, r"is (15) centimeters", unit=1)
     # ---- Keeping Time (height corrections)
     g, day_s = 9.81, 86400.0
     check("1 km height correction", g * 1000 / c ** 2, r"= (1\.09 × 10\^\(-13\))", any_match=True)
@@ -161,7 +161,7 @@ def main():
     check("1,650 m height correction", g * 1650 / c ** 2, r"= (1\.80 × 10\^\(-13\))")
     check("1,650 m correction per day (s)", g * 1650 / c ** 2 * day_s, r"= (1\.55 × 10\^\(-8\)) s")
     check("1,650 m correction per day (ns)", g * 1650 / c ** 2 * day_s * 1e9, r"= (15\.5) nanoseconds")
-    check("height that gains 1 ns per day (try-it answer)", 1e-9 / day_s * c ** 2 / g, r"About (\d+) metres", unit=1)
+    check("height that gains 1 ns per day (try-it answer)", 1e-9 / day_s * c ** 2 / g, r"About (\d+) meters", unit=1)
     # ---- Journeying to the Stars
     ly_km, c_true, yr = 9.4607304725808e12, 299792458.0, 365.25 * 86400
     check("Proxima at Voyager 1's speed (years)", 4.24 * ly_km / 16.9 / yr, r"would take about ([\d,]+) years", unit=1000)
@@ -175,7 +175,7 @@ def main():
     a_g, d = 9.80665, 4.24 * ly_km * 1000
     ship = 2 * c_true / a_g * acosh(1 + a_g * d / (2 * c_true ** 2)) / yr
     earth = 2 * c_true / a_g * sinh(acosh(1 + a_g * d / (2 * c_true ** 2))) / yr
-    check("one-g trip, traveller's years", ship, r"arrive in about ([\d.]+) years of their own time", unit=0.1)
+    check("one-g trip, traveler's years", ship, r"arrive in about ([\d.]+) years of their own time", unit=0.1)
     check("one-g trip, Earth years", earth, r"while about ([\d.]+) years pass", unit=0.1)
     check("kinetic energy of a microgram dust grain (kg of TNT)", (gam2 - 1) * 1e-9 * c ** 2 / 4.184e6, r"as much energy as ([\d.]+) kilogram of TNT", unit=0.1)
     check("signal travel time", 4.24, r"need ([\d.]+) years to come home", unit=0.1)
@@ -230,9 +230,9 @@ def main():
     check("100 MHz wavelength", c / 1e8, r"= (3\.0) m")
     check("700 nm frequency (try-it answer)", c / 700e-9, r"About (4\.29 × 10\^\(14\)) Hz")
     check("now-line crossing of the worldline", 2.0 - 0.6 * 1.2, r"= (1\.28) s")
-    check("traveller's clock difference between B and A", 1.25 * 0.6 * 1.2, r"= (0\.90) s")
+    check("traveler's clock difference between B and A", 1.25 * 0.6 * 1.2, r"= (0\.90) s")
     check("now-line crossing at 0.8c (try-it answer)", 2.0 - 0.8 * 1.2, r"= 2\.0 - 0\.8 × 1\.2 = (1\.04) s")
-    check("clock difference at 0.8c (try-it answer)", (1 / sqrt(1 - 0.64)) * 0.8 * 1.2, r"= (1\.60) s in the traveller")
+    check("clock difference at 0.8c (try-it answer)", (1 / sqrt(1 - 0.64)) * 0.8 * 1.2, r"= (1\.60) s in the traveler")
     check("Mars light time (s)", 4.0e11 / c, r"= (1\.3 × 10\^\(3\)) s", unit=100)
     check("Mars light time (min)", 4.0e11 / c / 60, r"= (22) minutes")
     check("Voyager 1 light time (s), from the displayed d = 2.6e13 m", 2.6e13 / c, r"= (8\.7 × 10\^\(4\)) s")

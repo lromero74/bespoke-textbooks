@@ -86,8 +86,8 @@
    "match": "Bullet Cluster"
   },
   {
-   "term": "Caesium",
-   "match": "caesium|cesium"
+   "term": "Cesium",
+   "match": "cesium"
   },
   {
    "term": "Casimir effect",

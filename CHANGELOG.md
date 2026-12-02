@@ -6,6 +6,11 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.3.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: American spellings, front-matter figure, copyright holder)
+- American spellings throughout the book (color, behavior, traveler, center, meter, cesium, vapor, neighbor, signaling, labeled, canceling, aluminum; tonne kept as the metric ton), including the index entry and citation anchors; audit patterns updated to match. No numbers changed.
+- New GPS-constellation figure opening "Why this matters".
+- Copyright holder corrected to Louis Romero (lromero74 remains the GitHub handle).
+
 ## [13.3.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MINOR: new front-matter sections)
 - **Front matter:** new "Why this matters" opening (GPS clocks, the Sun, PET scans, Voyager 1, dark energy) and "Conventions used in this book" (units ride along, powers of ten, light-seconds, pure numbers, recurring elements, figures, sources).
 

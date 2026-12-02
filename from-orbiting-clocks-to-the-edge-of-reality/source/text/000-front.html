@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="author" content="AI-generated (Muse, Claude, Gemini); project maintained by lromero74">
+<meta name="author" content="AI-generated (Muse, Claude, Gemini); project maintained by Louis Romero">
 <meta name="description" content="A ground-up illustrated conceptual guide to relativity, orbital mechanics, cosmic expansion and the quantum fields, for curious readers; no advanced math required.">
 <meta name="keywords" content="special relativity, general relativity, GPS, black holes, cosmology, quantum mechanics, entanglement, quantum field theory">
 <meta name="dcterms.rights" content="CC BY-NC-SA 4.0">
@@ -23,7 +23,7 @@
 <p class="booktitle">From Orbiting Clocks to the Edge of Reality</p>
 <p class="booksub">An Illustrated Conceptual Physics Guide</p>
 <p><b>Version {{VERSION}}</b> (git tag <code>v{{VERSION}}</code>). What changed since earlier versions is listed in the CHANGELOG in the project repository.</p>
-<p>&copy; 2026 lromero74. This book is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">creativecommons.org/licenses/by-nc-sa/4.0</a>. You may share and adapt it with credit, not for commercial purposes, under the same license. The build code is released separately under the MIT license.</p>
+<p>&copy; 2026 Louis Romero. This book is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">creativecommons.org/licenses/by-nc-sa/4.0</a>. You may share and adapt it with credit, not for commercial purposes, under the same license. The build code is released separately under the MIT license.</p>
 <p><b>AI-generated content.</b> The text, worked examples and images were produced by AI models (Muse, Claude and Gemini) that wrote the book and reviewed and corrected one another; errors may persist. Photographs are AI-generated illustrations, not real photographs, and the line diagrams are drawn from the formulas in the text. Where a source could be found, claims are cited to it (primary sources wherever possible) in the Bibliography.</p>
 <p>Source, build instructions and the full record of where each image came from: <a href="https://github.com/lromero74/bespoke-textbooks">github.com/lromero74/bespoke-textbooks</a>. Released PDFs are attached to each release there.</p>
 <p>Typeset with WeasyPrint in DejaVu Serif and DejaVu Sans (free fonts under the Bitstream Vera license).</p>
@@ -46,13 +46,15 @@
 <p class="small">How to read this book: each chapter opens with a short introduction and a primer, builds one new idea on the last, and ends with two Quick Check questions. Try them before peeking at Appendix {{aref:answer-key}}. Numbers marked with &asymp; are rounded for readability; the exact values are in the text. Yellow Going Deeper boxes are optional detours into the mathematics: one equation, two worked examples shown step by step, and one exercise each. Skip them and the story still holds together.</p>
 
 <h2 class="fronthead" id="why">Why this matters</h2>
-<p>Your phone knows where you are because relativity is real. The GPS satellites above you carry atomic clocks, and those clocks would drift by kilometres a day if engineers ignored Einstein: motion slows them, altitude quickens them, and both effects are measured, corrected for, and forgotten about a billion times a day.</p>
+<p>Your phone knows where you are because relativity is real. The GPS satellites above you carry atomic clocks, and those clocks would drift by kilometers a day if engineers ignored Einstein: motion slows them, altitude quickens them, and both effects are measured, corrected for, and forgotten about a billion times a day.</p>
+<div class="figure photo"><img src="images/photos/gps.jpg" alt="GPS satellites above Earth at night">
+<div class="cap">The GPS constellation: atomic clocks in orbit, each corrected for relativity, keeping time for billions of phones.</div></div>
 <p>The same physics runs the extremes. Sunlight is mass turning into energy, about four million tonnes every second. Hospital scanners watch antimatter annihilating inside the human body. A spacecraft launched in 1977 is now a full day of light-travel from home and still whispering back. And the whole universe is expanding, pushed by something we have never seen and mostly made of something we cannot explain.</p>
 <p>This book follows one thread from your pocket to the edge of the measurable: light, time, gravity, orbit, stars, quanta, and the open questions at the end of it all. Nothing in it needs more mathematics than arithmetic with powers of ten, but everything in it has been measured.</p>
 
 <h2 class="fronthead" id="conventions">Conventions used in this book</h2>
 <ul>
-<li><b>Units ride along.</b> Every quantity carries SI units, and in the yellow boxes the units travel through each step of every calculation. Speeds are usually quoted in kilometres per second in the story and converted to metres per second for the arithmetic.</li>
+<li><b>Units ride along.</b> Every quantity carries SI units, and in the yellow boxes the units travel through each step of every calculation. Speeds are usually quoted in kilometers per second in the story and converted to meters per second for the arithmetic.</li>
 <li><b>Powers of ten.</b> Large and small numbers are written as powers of ten: 3.00 &times; 10<sup>8</sup> m/s, 1.09 &times; 10<sup>&minus;13</sup>. The digits shown are the digits the inputs justify, usually three. &asymp; means rounded for readability.</li>
 <li><b>Light-seconds.</b> Some boxes set c = 1 and measure distance in light-seconds; then speeds are fractions of c and times come out in seconds. Each such box says so up front.</li>
 <li><b>Pure numbers.</b> Where the units cancel, the result is dimensionless, and the text says it is a pure number.</li>
