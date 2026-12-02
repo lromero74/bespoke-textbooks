@@ -42378,5 +42378,2327 @@
   "url": "https://inspirehep.net/api/literature?q=a%20Zwicky%20and%20t%20%22Rotverschiebung%20von%20extragalaktischen%20Nebeln%22",
   "volume": "6",
   "year": 1933
+ },
+ "adams-laughlin-1997": {
+  "anchors": [
+   "Adams",
+   "evaporate"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Adams",
+    "given": "Fred C."
+   },
+   {
+    "collective": false,
+    "family": "Laughlin",
+    "given": "Gregory"
+   }
+  ],
+  "container": "Reviews of Modern Physics",
+  "doi": "10.1103/revmodphys.69.337",
+  "fetched": "2026-12-02",
+  "issue": "2",
+  "kind": "article",
+  "pages": "337-372",
+  "tier": "primary",
+  "title": "A dying universe: the long-term fate and evolutionof astrophysical objects",
+  "url": "https://doi.org/10.1103/revmodphys.69.337",
+  "volume": "69",
+  "year": 1997
+ },
+ "aegis-2023": {
+  "anchors": [
+   "antihydrogen",
+   "falls"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Anderson",
+    "given": "E. K."
+   },
+   {
+    "collective": false,
+    "family": "Baker",
+    "given": "C. J."
+   },
+   {
+    "collective": false,
+    "family": "Bertsche",
+    "given": "W."
+   },
+   {
+    "collective": false,
+    "family": "Bhatt",
+    "given": "N. M."
+   },
+   {
+    "collective": false,
+    "family": "Bonomi",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Capra",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Carli",
+    "given": "I."
+   },
+   {
+    "collective": false,
+    "family": "Cesar",
+    "given": "C. L."
+   },
+   {
+    "collective": false,
+    "family": "Charlton",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Christensen",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Collister",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Cridland Mathad",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Duque Quiceno",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Eriksson",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Evans",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Evetts",
+    "given": "N."
+   },
+   {
+    "collective": false,
+    "family": "Fabbri",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Fajans",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Ferwerda",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Friesen",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Fujiwara",
+    "given": "M. C."
+   },
+   {
+    "collective": false,
+    "family": "Gill",
+    "given": "D. R."
+   },
+   {
+    "collective": false,
+    "family": "Golino",
+    "given": "L. M."
+   },
+   {
+    "collective": false,
+    "family": "Gomes Gonçalves",
+    "given": "M. B."
+   },
+   {
+    "collective": false,
+    "family": "Grandemange",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Granum",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Hangst",
+    "given": "J. S."
+   },
+   {
+    "collective": false,
+    "family": "Hayden",
+    "given": "M. E."
+   },
+   {
+    "collective": false,
+    "family": "Hodgkinson",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Hunter",
+    "given": "E. D."
+   },
+   {
+    "collective": false,
+    "family": "Isaac",
+    "given": "C. A."
+   },
+   {
+    "collective": false,
+    "family": "Jimenez",
+    "given": "A. J. U."
+   },
+   {
+    "collective": false,
+    "family": "Johnson",
+    "given": "M. A."
+   },
+   {
+    "collective": false,
+    "family": "Jones",
+    "given": "J. M."
+   },
+   {
+    "collective": false,
+    "family": "Jones",
+    "given": "S. A."
+   },
+   {
+    "collective": false,
+    "family": "Jonsell",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Khramov",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Madsen",
+    "given": "N."
+   },
+   {
+    "collective": false,
+    "family": "Martin",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Massacret",
+    "given": "N."
+   },
+   {
+    "collective": false,
+    "family": "Maxwell",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "McKenna",
+    "given": "J. T. K."
+   },
+   {
+    "collective": false,
+    "family": "Menary",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Momose",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Mostamand",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Mullan",
+    "given": "P. S."
+   },
+   {
+    "collective": false,
+    "family": "Nauta",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Olchanski",
+    "given": "K."
+   },
+   {
+    "collective": false,
+    "family": "Oliveira",
+    "given": "A. N."
+   },
+   {
+    "collective": false,
+    "family": "Peszka",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Powell",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Rasmussen",
+    "given": "C. Ø."
+   },
+   {
+    "collective": false,
+    "family": "Robicheaux",
+    "given": "F."
+   },
+   {
+    "collective": false,
+    "family": "Sacramento",
+    "given": "R. L."
+   },
+   {
+    "collective": false,
+    "family": "Sameed",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Sarid",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Schoonwater",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Silveira",
+    "given": "D. M."
+   },
+   {
+    "collective": false,
+    "family": "Singh",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Smith",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "So",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Stracka",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Stutter",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Tharp",
+    "given": "T. D."
+   },
+   {
+    "collective": false,
+    "family": "Thompson",
+    "given": "K. A."
+   },
+   {
+    "collective": false,
+    "family": "Thompson",
+    "given": "R. I."
+   },
+   {
+    "collective": false,
+    "family": "Thorpe-Woods",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Torkzaban",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Urioni",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Woosaree",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Wurtele",
+    "given": "J. S."
+   }
+  ],
+  "container": "Nature",
+  "doi": "10.1038/s41586-023-06527-1",
+  "fetched": "2026-12-02",
+  "issue": "7980",
+  "kind": "article",
+  "pages": "716-722",
+  "tier": "primary",
+  "title": "Observation of the effect of gravity on the motion of antimatter",
+  "url": "https://doi.org/10.1038/s41586-023-06527-1",
+  "volume": "621",
+  "year": 2023
+ },
+ "alcubierre-1994": {
+  "anchors": [
+   "Alcubierre",
+   "warp"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Alcubierre",
+    "given": "Miguel"
+   }
+  ],
+  "container": "Classical and Quantum Gravity",
+  "doi": "10.1088/0264-9381/11/5/001",
+  "fetched": "2026-12-02",
+  "issue": "5",
+  "kind": "article",
+  "pages": "L73-L77",
+  "tier": "primary",
+  "title": "The warp drive: hyper-fast travel within general relativity",
+  "url": "https://doi.org/10.1088/0264-9381/11/5/001",
+  "volume": "11",
+  "year": 1994
+ },
+ "everett-2011": {
+  "anchors": [
+   "Gravity Probe",
+   "dragging"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Everitt",
+    "given": "C. W. F."
+   },
+   {
+    "collective": false,
+    "family": "DeBra",
+    "given": "D. B."
+   },
+   {
+    "collective": false,
+    "family": "Parkinson",
+    "given": "B. W."
+   },
+   {
+    "collective": false,
+    "family": "Turneaure",
+    "given": "J. P."
+   },
+   {
+    "collective": false,
+    "family": "Conklin",
+    "given": "J. W."
+   },
+   {
+    "collective": false,
+    "family": "Heifetz",
+    "given": "M. I."
+   },
+   {
+    "collective": false,
+    "family": "Keiser",
+    "given": "G. M."
+   },
+   {
+    "collective": false,
+    "family": "Silbergleit",
+    "given": "A. S."
+   },
+   {
+    "collective": false,
+    "family": "Holmes",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Kolodziejczak",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Al-Meshari",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Mester",
+    "given": "J. C."
+   },
+   {
+    "collective": false,
+    "family": "Muhlfelder",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Solomonik",
+    "given": "V. G."
+   },
+   {
+    "collective": false,
+    "family": "Stahl",
+    "given": "K."
+   },
+   {
+    "collective": false,
+    "family": "Worden",
+    "given": "P. W."
+   },
+   {
+    "collective": false,
+    "family": "Bencze",
+    "given": "W."
+   },
+   {
+    "collective": false,
+    "family": "Buchman",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Clarke",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Al-Jadaan",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Al-Jibreen",
+    "given": "H."
+   },
+   {
+    "collective": false,
+    "family": "Li",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Lipa",
+    "given": "J. A."
+   },
+   {
+    "collective": false,
+    "family": "Lockhart",
+    "given": "J. M."
+   },
+   {
+    "collective": false,
+    "family": "Al-Suwaidan",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Taber",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Wang",
+    "given": "S."
+   }
+  ],
+  "container": "Physical Review Letters",
+  "doi": "10.1103/physrevlett.106.221101",
+  "fetched": "2026-12-02",
+  "issue": "22",
+  "kind": "article",
+  "pages": "221101",
+  "tier": "primary",
+  "title": "Gravity Probe B: Final Results of a Space Experiment to Test General Relativity",
+  "url": "https://doi.org/10.1103/physrevlett.106.221101",
+  "volume": "106",
+  "year": 2011
+ },
+ "godel-1949": {
+  "anchors": [
+   "Gödel",
+   "looped"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Gödel",
+    "given": "Kurt"
+   }
+  ],
+  "container": "Reviews of Modern Physics",
+  "doi": "10.1103/revmodphys.21.447",
+  "fetched": "2026-12-02",
+  "issue": "3",
+  "kind": "article",
+  "pages": "447-450",
+  "tier": "primary",
+  "title": "An Example of a New Type of Cosmological Solutions of Einstein's Field Equations of Gravitation",
+  "url": "https://doi.org/10.1103/revmodphys.21.447",
+  "volume": "21",
+  "year": 1949
+ },
+ "hall-2005": {
+  "anchors": [
+   "Hall",
+   "comb"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Hall",
+    "given": "John L."
+   }
+  ],
+  "container": "Reviews of Modern Physics",
+  "doi": "10.1103/revmodphys.78.1279",
+  "fetched": "2026-12-02",
+  "issue": "4",
+  "kind": "article",
+  "pages": "1279-1295",
+  "tier": "primary",
+  "title": "Nobel Lecture: Defining and measuring optical frequencies",
+  "url": "https://doi.org/10.1103/revmodphys.78.1279",
+  "volume": "78",
+  "year": 2006
+ },
+ "hansch-2005": {
+  "anchors": [
+   "Hansch",
+   "comb"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Hänsch",
+    "given": "Theodor W."
+   }
+  ],
+  "container": "Reviews of Modern Physics",
+  "doi": "10.1103/revmodphys.78.1297",
+  "fetched": "2026-12-02",
+  "issue": "4",
+  "kind": "article",
+  "pages": "1297-1309",
+  "tier": "primary",
+  "title": "Nobel Lecture: Passion for precision",
+  "url": "https://doi.org/10.1103/revmodphys.78.1297",
+  "volume": "78",
+  "year": 2006
+ },
+ "hawking-1976": {
+  "anchors": [
+   "Hawking",
+   "paradox"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Hawking",
+    "given": "S. W."
+   }
+  ],
+  "container": "Physical Review D",
+  "doi": "10.1103/physrevd.14.2460",
+  "fetched": "2026-12-02",
+  "issue": "10",
+  "kind": "article",
+  "pages": "2460-2473",
+  "tier": "primary",
+  "title": "Breakdown of predictability in gravitational collapse",
+  "url": "https://doi.org/10.1103/physrevd.14.2460",
+  "volume": "14",
+  "year": 1976
+ },
+ "hawking-1992": {
+  "anchors": [
+   "Hawking",
+   "chronology"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Hawking",
+    "given": "S. W."
+   }
+  ],
+  "container": "Physical Review D",
+  "doi": "10.1103/physrevd.46.603",
+  "fetched": "2026-12-02",
+  "issue": "2",
+  "kind": "article",
+  "pages": "603-611",
+  "tier": "primary",
+  "title": "Chronology protection conjecture",
+  "url": "https://doi.org/10.1103/physrevd.46.603",
+  "volume": "46",
+  "year": 1992
+ },
+ "hoyle-1954": {
+  "anchors": [
+   "Hoyle",
+   "resonance"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Hoyle",
+    "given": "F."
+   }
+  ],
+  "container": "The Astrophysical Journal Supplement Series",
+  "doi": "10.1086/190005",
+  "fetched": "2026-12-02",
+  "issue": null,
+  "kind": "article",
+  "pages": "121",
+  "tier": "primary",
+  "title": "On Nuclear Reactions Occuring in Very Hot STARS.I. the Synthesis of Elements from Carbon to Nickel.",
+  "url": "https://doi.org/10.1086/190005",
+  "volume": "1",
+  "year": 1954
+ },
+ "muon-g-2-2023": {
+  "anchors": [
+   "muon",
+   "magnetism"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Aguillard",
+    "given": "D. P."
+   },
+   {
+    "collective": false,
+    "family": "Albahri",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Allspach",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Anisenkov",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Badgley",
+    "given": "K."
+   },
+   {
+    "collective": false,
+    "family": "Baeßler",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Bailey",
+    "given": "I."
+   },
+   {
+    "collective": false,
+    "family": "Bailey",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Baranov",
+    "given": "V. A."
+   },
+   {
+    "collective": false,
+    "family": "Barlas-Yucel",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Barrett",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Barzi",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Bedeschi",
+    "given": "F."
+   },
+   {
+    "collective": false,
+    "family": "Berz",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Bhattacharya",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Binney",
+    "given": "H. P."
+   },
+   {
+    "collective": false,
+    "family": "Bloom",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Bono",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Bottalico",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Bowcock",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Braun",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Bressler",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Cantatore",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Carey",
+    "given": "R. M."
+   },
+   {
+    "collective": false,
+    "family": "Casey",
+    "given": "B. C. K."
+   },
+   {
+    "collective": false,
+    "family": "Cauz",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Chakraborty",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Chapelain",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Chappa",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Charity",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Chen",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Cheng",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Chislett",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Chu",
+    "given": "Z."
+   },
+   {
+    "collective": false,
+    "family": "Chupp",
+    "given": "T. E."
+   },
+   {
+    "collective": false,
+    "family": "Claessens",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Convery",
+    "given": "M. E."
+   },
+   {
+    "collective": false,
+    "family": "Corrodi",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Cotrozzi",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Crnkovic",
+    "given": "J. D."
+   },
+   {
+    "collective": false,
+    "family": "Dabagov",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Debevec",
+    "given": "P. T."
+   },
+   {
+    "collective": false,
+    "family": "Di Falco",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Di Sciascio",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Drendel",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Driutti",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Duginov",
+    "given": "V. N."
+   },
+   {
+    "collective": false,
+    "family": "Eads",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Edmonds",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Esquivel",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Farooq",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Fatemi",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Ferrari",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Fertl",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Fienberg",
+    "given": "A. T."
+   },
+   {
+    "collective": false,
+    "family": "Fioretti",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Flay",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Foster",
+    "given": "S. B."
+   },
+   {
+    "collective": false,
+    "family": "Friedsam",
+    "given": "H."
+   },
+   {
+    "collective": false,
+    "family": "Froemming",
+    "given": "N. S."
+   },
+   {
+    "collective": false,
+    "family": "Gabbanini",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Gaines",
+    "given": "I."
+   },
+   {
+    "collective": false,
+    "family": "Galati",
+    "given": "M. D."
+   },
+   {
+    "collective": false,
+    "family": "Ganguly",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Garcia",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "George",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Gibbons",
+    "given": "L. K."
+   },
+   {
+    "collective": false,
+    "family": "Gioiosa",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Giovanetti",
+    "given": "K. L."
+   },
+   {
+    "collective": false,
+    "family": "Girotti",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Gohn",
+    "given": "W."
+   },
+   {
+    "collective": false,
+    "family": "Goodenough",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Gorringe",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Grange",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Grant",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Gray",
+    "given": "F."
+   },
+   {
+    "collective": false,
+    "family": "Haciomeroglu",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Halewood-Leagas",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Hampai",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Han",
+    "given": "F."
+   },
+   {
+    "collective": false,
+    "family": "Hempstead",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Hertzog",
+    "given": "D. W."
+   },
+   {
+    "collective": false,
+    "family": "Hesketh",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Hess",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Hibbert",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Hodge",
+    "given": "Z."
+   },
+   {
+    "collective": false,
+    "family": "Hong",
+    "given": "K. W."
+   },
+   {
+    "collective": false,
+    "family": "Hong",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Hu",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Hu",
+    "given": "Y."
+   },
+   {
+    "collective": false,
+    "family": "Iacovacci",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Incagli",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Kammel",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Kargiantoulakis",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Karuza",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Kaspar",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Kawall",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Kelton",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Keshavarzi",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Kessler",
+    "given": "D. S."
+   },
+   {
+    "collective": false,
+    "family": "Khaw",
+    "given": "K. S."
+   },
+   {
+    "collective": false,
+    "family": "Khechadoorian",
+    "given": "Z."
+   },
+   {
+    "collective": false,
+    "family": "Khomutov",
+    "given": "N. V."
+   },
+   {
+    "collective": false,
+    "family": "Kiburg",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Kiburg",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Kim",
+    "given": "O."
+   },
+   {
+    "collective": false,
+    "family": "Kinnaird",
+    "given": "N."
+   },
+   {
+    "collective": false,
+    "family": "Kraegeloh",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Krylov",
+    "given": "V. A."
+   },
+   {
+    "collective": false,
+    "family": "Kuchinskiy",
+    "given": "N. A."
+   },
+   {
+    "collective": false,
+    "family": "Labe",
+    "given": "K. R."
+   },
+   {
+    "collective": false,
+    "family": "LaBounty",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Lancaster",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Lee",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Li",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Li",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Li",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Logashenko",
+    "given": "I."
+   },
+   {
+    "collective": false,
+    "family": "Lorente Campos",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Lu",
+    "given": "Z."
+   },
+   {
+    "collective": false,
+    "family": "Lucà",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Lukicov",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Lusiani",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Lyon",
+    "given": "A. L."
+   },
+   {
+    "collective": false,
+    "family": "MacCoy",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Madrak",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Makino",
+    "given": "K."
+   },
+   {
+    "collective": false,
+    "family": "Mastroianni",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Miller",
+    "given": "J. P."
+   },
+   {
+    "collective": false,
+    "family": "Miozzi",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Mitra",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Morgan",
+    "given": "J. P."
+   },
+   {
+    "collective": false,
+    "family": "Morse",
+    "given": "W. M."
+   },
+   {
+    "collective": false,
+    "family": "Mott",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Nath",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Ng",
+    "given": "J. K."
+   },
+   {
+    "collective": false,
+    "family": "Nguyen",
+    "given": "H."
+   },
+   {
+    "collective": false,
+    "family": "Oksuzian",
+    "given": "Y."
+   },
+   {
+    "collective": false,
+    "family": "Omarov",
+    "given": "Z."
+   },
+   {
+    "collective": false,
+    "family": "Osofsky",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Park",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Pauletta",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Piacentino",
+    "given": "G. M."
+   },
+   {
+    "collective": false,
+    "family": "Pilato",
+    "given": "R. N."
+   },
+   {
+    "collective": false,
+    "family": "Pitts",
+    "given": "K. T."
+   },
+   {
+    "collective": false,
+    "family": "Plaster",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Počanić",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Pohlman",
+    "given": "N."
+   },
+   {
+    "collective": false,
+    "family": "Polly",
+    "given": "C. C."
+   },
+   {
+    "collective": false,
+    "family": "Price",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Quinn",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Qureshi",
+    "given": "M. U. H."
+   },
+   {
+    "collective": false,
+    "family": "Ramachandran",
+    "given": "S."
+   },
+   {
+    "collective": false,
+    "family": "Ramberg",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Reimann",
+    "given": "R."
+   },
+   {
+    "collective": false,
+    "family": "Roberts",
+    "given": "B. L."
+   },
+   {
+    "collective": false,
+    "family": "Rubin",
+    "given": "D. L."
+   },
+   {
+    "collective": false,
+    "family": "Santi",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Schlesier",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Schreckenberger",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Semertzidis",
+    "given": "Y. K."
+   },
+   {
+    "collective": false,
+    "family": "Shemyakin",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Sorbara",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Stöckinger",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Stapleton",
+    "given": "J."
+   },
+   {
+    "collective": false,
+    "family": "Still",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Stoughton",
+    "given": "C."
+   },
+   {
+    "collective": false,
+    "family": "Stratakis",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Swanson",
+    "given": "H. E."
+   },
+   {
+    "collective": false,
+    "family": "Sweetmore",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Sweigart",
+    "given": "D. A."
+   },
+   {
+    "collective": false,
+    "family": "Syphers",
+    "given": "M. J."
+   },
+   {
+    "collective": false,
+    "family": "Tarazona",
+    "given": "D. A."
+   },
+   {
+    "collective": false,
+    "family": "Teubner",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Tewsley-Booth",
+    "given": "A. E."
+   },
+   {
+    "collective": false,
+    "family": "Tishchenko",
+    "given": "V."
+   },
+   {
+    "collective": false,
+    "family": "Tran",
+    "given": "N. H."
+   },
+   {
+    "collective": false,
+    "family": "Turner",
+    "given": "W."
+   },
+   {
+    "collective": false,
+    "family": "Valetov",
+    "given": "E."
+   },
+   {
+    "collective": false,
+    "family": "Vasilkova",
+    "given": "D."
+   },
+   {
+    "collective": false,
+    "family": "Venanzoni",
+    "given": "G."
+   },
+   {
+    "collective": false,
+    "family": "Volnykh",
+    "given": "V. P."
+   },
+   {
+    "collective": false,
+    "family": "Walton",
+    "given": "T."
+   },
+   {
+    "collective": false,
+    "family": "Weisskopf",
+    "given": "A."
+   },
+   {
+    "collective": false,
+    "family": "Welty-Rieger",
+    "given": "L."
+   },
+   {
+    "collective": false,
+    "family": "Winter",
+    "given": "P."
+   },
+   {
+    "collective": false,
+    "family": "Wu",
+    "given": "Y."
+   },
+   {
+    "collective": false,
+    "family": "Yu",
+    "given": "B."
+   },
+   {
+    "collective": false,
+    "family": "Yucel",
+    "given": "M."
+   },
+   {
+    "collective": false,
+    "family": "Zeng",
+    "given": "Y."
+   },
+   {
+    "collective": false,
+    "family": "Zhang",
+    "given": "C."
+   },
+   {
+    "collective": true,
+    "family": "The Muon <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>g</mi><mo>−</mo><mn>2</mn></math> Collaboration",
+    "given": ""
+   }
+  ],
+  "container": "Physical Review Letters",
+  "doi": "10.1103/physrevlett.131.161802",
+  "fetched": "2026-12-02",
+  "issue": "16",
+  "kind": "article",
+  "pages": "161802",
+  "tier": "primary",
+  "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm",
+  "url": "https://doi.org/10.1103/physrevlett.131.161802",
+  "volume": "131",
+  "year": 2023
+ },
+ "nangrav-2023": {
+  "anchors": [
+   "pulsar",
+   "nanohertz"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Agazie",
+    "given": "Gabriella"
+   },
+   {
+    "collective": false,
+    "family": "Anumarlapudi",
+    "given": "Akash"
+   },
+   {
+    "collective": false,
+    "family": "Archibald",
+    "given": "Anne M."
+   },
+   {
+    "collective": false,
+    "family": "Arzoumanian",
+    "given": "Zaven"
+   },
+   {
+    "collective": false,
+    "family": "Baker",
+    "given": "Paul T."
+   },
+   {
+    "collective": false,
+    "family": "Bécsy",
+    "given": "Bence"
+   },
+   {
+    "collective": false,
+    "family": "Blecha",
+    "given": "Laura"
+   },
+   {
+    "collective": false,
+    "family": "Brazier",
+    "given": "Adam"
+   },
+   {
+    "collective": false,
+    "family": "Brook",
+    "given": "Paul R."
+   },
+   {
+    "collective": false,
+    "family": "Burke-Spolaor",
+    "given": "Sarah"
+   },
+   {
+    "collective": false,
+    "family": "Burnette",
+    "given": "Rand"
+   },
+   {
+    "collective": false,
+    "family": "Case",
+    "given": "Robin"
+   },
+   {
+    "collective": false,
+    "family": "Charisi",
+    "given": "Maria"
+   },
+   {
+    "collective": false,
+    "family": "Chatterjee",
+    "given": "Shami"
+   },
+   {
+    "collective": false,
+    "family": "Chatziioannou",
+    "given": "Katerina"
+   },
+   {
+    "collective": false,
+    "family": "Cheeseboro",
+    "given": "Belinda D."
+   },
+   {
+    "collective": false,
+    "family": "Chen",
+    "given": "Siyuan"
+   },
+   {
+    "collective": false,
+    "family": "Cohen",
+    "given": "Tyler"
+   },
+   {
+    "collective": false,
+    "family": "Cordes",
+    "given": "James M."
+   },
+   {
+    "collective": false,
+    "family": "Cornish",
+    "given": "Neil J."
+   },
+   {
+    "collective": false,
+    "family": "Crawford",
+    "given": "Fronefield"
+   },
+   {
+    "collective": false,
+    "family": "Cromartie",
+    "given": "H. Thankful"
+   },
+   {
+    "collective": false,
+    "family": "Crowter",
+    "given": "Kathryn"
+   },
+   {
+    "collective": false,
+    "family": "Cutler",
+    "given": "Curt J."
+   },
+   {
+    "collective": false,
+    "family": "DeCesar",
+    "given": "Megan E."
+   },
+   {
+    "collective": false,
+    "family": "DeGan",
+    "given": "Dallas"
+   },
+   {
+    "collective": false,
+    "family": "Demorest",
+    "given": "Paul B."
+   },
+   {
+    "collective": false,
+    "family": "Deng",
+    "given": "Heling"
+   },
+   {
+    "collective": false,
+    "family": "Dolch",
+    "given": "Timothy"
+   },
+   {
+    "collective": false,
+    "family": "Drachler",
+    "given": "Brendan"
+   },
+   {
+    "collective": false,
+    "family": "Ellis",
+    "given": "Justin A."
+   },
+   {
+    "collective": false,
+    "family": "Ferrara",
+    "given": "Elizabeth C."
+   },
+   {
+    "collective": false,
+    "family": "Fiore",
+    "given": "William"
+   },
+   {
+    "collective": false,
+    "family": "Fonseca",
+    "given": "Emmanuel"
+   },
+   {
+    "collective": false,
+    "family": "Freedman",
+    "given": "Gabriel E."
+   },
+   {
+    "collective": false,
+    "family": "Garver-Daniels",
+    "given": "Nate"
+   },
+   {
+    "collective": false,
+    "family": "Gentile",
+    "given": "Peter A."
+   },
+   {
+    "collective": false,
+    "family": "Gersbach",
+    "given": "Kyle A."
+   },
+   {
+    "collective": false,
+    "family": "Glaser",
+    "given": "Joseph"
+   },
+   {
+    "collective": false,
+    "family": "Good",
+    "given": "Deborah C."
+   },
+   {
+    "collective": false,
+    "family": "Gültekin",
+    "given": "Kayhan"
+   },
+   {
+    "collective": false,
+    "family": "Hazboun",
+    "given": "Jeffrey S."
+   },
+   {
+    "collective": false,
+    "family": "Hourihane",
+    "given": "Sophie"
+   },
+   {
+    "collective": false,
+    "family": "Islo",
+    "given": "Kristina"
+   },
+   {
+    "collective": false,
+    "family": "Jennings",
+    "given": "Ross J."
+   },
+   {
+    "collective": false,
+    "family": "Johnson",
+    "given": "Aaron D."
+   },
+   {
+    "collective": false,
+    "family": "Jones",
+    "given": "Megan L."
+   },
+   {
+    "collective": false,
+    "family": "Kaiser",
+    "given": "Andrew R."
+   },
+   {
+    "collective": false,
+    "family": "Kaplan",
+    "given": "David L."
+   },
+   {
+    "collective": false,
+    "family": "Kelley",
+    "given": "Luke Zoltan"
+   },
+   {
+    "collective": false,
+    "family": "Kerr",
+    "given": "Matthew"
+   },
+   {
+    "collective": false,
+    "family": "Key",
+    "given": "Joey S."
+   },
+   {
+    "collective": false,
+    "family": "Klein",
+    "given": "Tonia C."
+   },
+   {
+    "collective": false,
+    "family": "Laal",
+    "given": "Nima"
+   },
+   {
+    "collective": false,
+    "family": "Lam",
+    "given": "Michael T."
+   },
+   {
+    "collective": false,
+    "family": "Lamb",
+    "given": "William G."
+   },
+   {
+    "collective": false,
+    "family": "W. Lazio",
+    "given": "T. Joseph"
+   },
+   {
+    "collective": false,
+    "family": "Lewandowska",
+    "given": "Natalia"
+   },
+   {
+    "collective": false,
+    "family": "Littenberg",
+    "given": "Tyson B."
+   },
+   {
+    "collective": false,
+    "family": "Liu",
+    "given": "Tingting"
+   },
+   {
+    "collective": false,
+    "family": "Lommen",
+    "given": "Andrea"
+   },
+   {
+    "collective": false,
+    "family": "Lorimer",
+    "given": "Duncan R."
+   },
+   {
+    "collective": false,
+    "family": "Luo",
+    "given": "Jing"
+   },
+   {
+    "collective": false,
+    "family": "Lynch",
+    "given": "Ryan S."
+   },
+   {
+    "collective": false,
+    "family": "Ma",
+    "given": "Chung-Pei"
+   },
+   {
+    "collective": false,
+    "family": "Madison",
+    "given": "Dustin R."
+   },
+   {
+    "collective": false,
+    "family": "Mattson",
+    "given": "Margaret A."
+   },
+   {
+    "collective": false,
+    "family": "McEwen",
+    "given": "Alexander"
+   },
+   {
+    "collective": false,
+    "family": "McKee",
+    "given": "James W."
+   },
+   {
+    "collective": false,
+    "family": "McLaughlin",
+    "given": "Maura A."
+   },
+   {
+    "collective": false,
+    "family": "McMann",
+    "given": "Natasha"
+   },
+   {
+    "collective": false,
+    "family": "Meyers",
+    "given": "Bradley W."
+   },
+   {
+    "collective": false,
+    "family": "Meyers",
+    "given": "Patrick M."
+   },
+   {
+    "collective": false,
+    "family": "Mingarelli",
+    "given": "Chiara M. F."
+   },
+   {
+    "collective": false,
+    "family": "Mitridate",
+    "given": "Andrea"
+   },
+   {
+    "collective": false,
+    "family": "Natarajan",
+    "given": "Priyamvada"
+   },
+   {
+    "collective": false,
+    "family": "Ng",
+    "given": "Cherry"
+   },
+   {
+    "collective": false,
+    "family": "Nice",
+    "given": "David J."
+   },
+   {
+    "collective": false,
+    "family": "Ocker",
+    "given": "Stella Koch"
+   },
+   {
+    "collective": false,
+    "family": "Olum",
+    "given": "Ken D."
+   },
+   {
+    "collective": false,
+    "family": "Pennucci",
+    "given": "Timothy T."
+   },
+   {
+    "collective": false,
+    "family": "Perera",
+    "given": "Benetge B. P."
+   },
+   {
+    "collective": false,
+    "family": "Petrov",
+    "given": "Polina"
+   },
+   {
+    "collective": false,
+    "family": "Pol",
+    "given": "Nihan S."
+   },
+   {
+    "collective": false,
+    "family": "Radovan",
+    "given": "Henri A."
+   },
+   {
+    "collective": false,
+    "family": "Ransom",
+    "given": "Scott M."
+   },
+   {
+    "collective": false,
+    "family": "Ray",
+    "given": "Paul S."
+   },
+   {
+    "collective": false,
+    "family": "Romano",
+    "given": "Joseph D."
+   },
+   {
+    "collective": false,
+    "family": "Sardesai",
+    "given": "Shashwat C."
+   },
+   {
+    "collective": false,
+    "family": "Schmiedekamp",
+    "given": "Ann"
+   },
+   {
+    "collective": false,
+    "family": "Schmiedekamp",
+    "given": "Carl"
+   },
+   {
+    "collective": false,
+    "family": "Schmitz",
+    "given": "Kai"
+   },
+   {
+    "collective": false,
+    "family": "Schult",
+    "given": "Levi"
+   },
+   {
+    "collective": false,
+    "family": "Shapiro-Albert",
+    "given": "Brent J."
+   },
+   {
+    "collective": false,
+    "family": "Siemens",
+    "given": "Xavier"
+   },
+   {
+    "collective": false,
+    "family": "Simon",
+    "given": "Joseph"
+   },
+   {
+    "collective": false,
+    "family": "Siwek",
+    "given": "Magdalena S."
+   },
+   {
+    "collective": false,
+    "family": "Stairs",
+    "given": "Ingrid H."
+   },
+   {
+    "collective": false,
+    "family": "Stinebring",
+    "given": "Daniel R."
+   },
+   {
+    "collective": false,
+    "family": "Stovall",
+    "given": "Kevin"
+   },
+   {
+    "collective": false,
+    "family": "Sun",
+    "given": "Jerry P."
+   },
+   {
+    "collective": false,
+    "family": "Susobhanan",
+    "given": "Abhimanyu"
+   },
+   {
+    "collective": false,
+    "family": "Swiggum",
+    "given": "Joseph K."
+   },
+   {
+    "collective": false,
+    "family": "Taylor",
+    "given": "Jacob"
+   },
+   {
+    "collective": false,
+    "family": "Taylor",
+    "given": "Stephen R."
+   },
+   {
+    "collective": false,
+    "family": "Turner",
+    "given": "Jacob E."
+   },
+   {
+    "collective": false,
+    "family": "Unal",
+    "given": "Caner"
+   },
+   {
+    "collective": false,
+    "family": "Vallisneri",
+    "given": "Michele"
+   },
+   {
+    "collective": false,
+    "family": "van Haasteren",
+    "given": "Rutger"
+   },
+   {
+    "collective": false,
+    "family": "Vigeland",
+    "given": "Sarah J."
+   },
+   {
+    "collective": false,
+    "family": "Wahl",
+    "given": "Haley M."
+   },
+   {
+    "collective": false,
+    "family": "Wang",
+    "given": "Qiaohong"
+   },
+   {
+    "collective": false,
+    "family": "Witt",
+    "given": "Caitlin A."
+   },
+   {
+    "collective": false,
+    "family": "Young",
+    "given": "Olivia"
+   },
+   {
+    "collective": true,
+    "family": "The NANOGrav Collaboration",
+    "given": ""
+   }
+  ],
+  "container": "The Astrophysical Journal Letters",
+  "doi": "10.3847/2041-8213/acdac6",
+  "fetched": "2026-12-02",
+  "issue": "1",
+  "kind": "article",
+  "pages": "L8",
+  "tier": "primary",
+  "title": "The NANOGrav 15 yr Data Set: Evidence for a Gravitational-wave Background",
+  "url": "https://doi.org/10.3847/2041-8213/acdac6",
+  "volume": "951",
+  "year": 2023
+ },
+ "sikivie-1983": {
+  "anchors": [
+   "Sikivie",
+   "photon"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Sikivie",
+    "given": "P."
+   }
+  ],
+  "container": "Physical Review Letters",
+  "doi": "10.1103/physrevlett.51.1415",
+  "fetched": "2026-12-02",
+  "issue": "16",
+  "kind": "article",
+  "pages": "1415-1417",
+  "tier": "primary",
+  "title": "Experimental Tests of the \"Invisible\" Axion",
+  "url": "https://doi.org/10.1103/physrevlett.51.1415",
+  "volume": "51",
+  "year": 1983
  }
 }

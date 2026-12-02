@@ -45,9 +45,9 @@ All six were made with the session's image-generation tool (the "Nano Banana" im
 - `photos/primordial-plasma.jpg`: "Wide abstract photograph of glowing primordial plasma, seething orange and gold incandescent clouds with brighter white-hot knots and dark red cooler filaments, no distinct objects or stars, all-over texture of the hot early universe, photorealistic, no people, no text, no watermark"
 - `photos/shattering-glass.jpg`: "High-speed photograph of a drinking glass shattering mid-air, frozen shards and droplets suspended in a dark studio, single large crack propagating across the largest fragment, dramatic side lighting on black background, photorealistic, no people, no text, no watermark"
 
-## Line-art figures (figures/, 22 images)
+## Line-art figures (figures/, 23 images)
 
-**All 22 figures are reproducible.** Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the
+**All 23 figures are reproducible.** Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the
 root `requirements.txt`, bundled DejaVu Sans), and the shared type sizes live in one helper,
 `../figures-src/figstyle.py`. `make figures` regenerates them and `make figures-check` verifies the committed
 PNGs against a fresh run (pixel tolerance, since antialiasing differs by platform). Numbers in the quantitative
@@ -61,6 +61,8 @@ figures are computed in the script from the same formulas the text uses (`check_
 - **Illustrative, not data:** the scatter in `hubble.png` (52 points around H0 = 70 km/s/Mpc, a fixed seed) is a teaching
   illustration, not Hubble's or any survey's measurements; `well.png`, `vanallen.png` and `fields.png` are schematic shapes.
   Their captions say so (the Hubble caption was corrected in 13.1.0: it had called the simulated scatter "real").
+- Added after 13.3.4: `trilateration.png` (Chapter 9), three fixed-geometry range circles meeting at the receiver;
+  deterministic (no randomness), house type sizes via `figstyle.py`.
 
 ## Fonts
 

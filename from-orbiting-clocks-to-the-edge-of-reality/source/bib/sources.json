@@ -928,5 +928,109 @@
    "Zwicky"
   ],
   "tier": "primary"
+ },
+ "nangrav-2023": {
+  "doi": "10.3847/2041-8213/acdac6",
+  "anchors": [
+   "pulsar",
+   "nanohertz"
+  ],
+  "tier": "primary"
+ },
+ "aegis-2023": {
+  "doi": "10.1038/s41586-023-06527-1",
+  "anchors": [
+   "antihydrogen",
+   "falls"
+  ],
+  "tier": "primary"
+ },
+ "muon-g-2-2023": {
+  "doi": "10.1103/PhysRevLett.131.161802",
+  "anchors": [
+   "muon",
+   "magnetism"
+  ],
+  "tier": "primary"
+ },
+ "everett-2011": {
+  "doi": "10.1103/PhysRevLett.106.221101",
+  "anchors": [
+   "Gravity Probe",
+   "dragging"
+  ],
+  "tier": "primary"
+ },
+ "hoyle-1954": {
+  "doi": "10.1086/190005",
+  "anchors": [
+   "Hoyle",
+   "resonance"
+  ],
+  "tier": "primary"
+ },
+ "alcubierre-1994": {
+  "doi": "10.1088/0264-9381/11/5/001",
+  "anchors": [
+   "Alcubierre",
+   "warp"
+  ],
+  "tier": "primary"
+ },
+ "godel-1949": {
+  "doi": "10.1103/RevModPhys.21.447",
+  "anchors": [
+   "Gödel",
+   "looped"
+  ],
+  "tier": "primary"
+ },
+ "hawking-1992": {
+  "doi": "10.1103/PhysRevD.46.603",
+  "anchors": [
+   "Hawking",
+   "chronology"
+  ],
+  "tier": "primary"
+ },
+ "adams-laughlin-1997": {
+  "doi": "10.1103/RevModPhys.69.337",
+  "anchors": [
+   "Adams",
+   "evaporate"
+  ],
+  "tier": "primary"
+ },
+ "hawking-1976": {
+  "doi": "10.1103/PhysRevD.14.2460",
+  "anchors": [
+   "Hawking",
+   "paradox"
+  ],
+  "tier": "primary"
+ },
+ "hall-2005": {
+  "doi": "10.1103/RevModPhys.78.1279",
+  "anchors": [
+   "Hall",
+   "comb"
+  ],
+  "tier": "primary"
+ },
+ "hansch-2005": {
+  "doi": "10.1103/RevModPhys.78.1297",
+  "anchors": [
+   "Hansch",
+   "comb"
+  ],
+  "tier": "primary"
+ },
+ "sikivie-1983": {
+  "doi": "10.1103/PhysRevLett.51.1415",
+  "anchors": [
+   "Sikivie",
+   "photon"
+  ],
+  "tier": "primary"
  }
 }

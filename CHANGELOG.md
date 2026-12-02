@@ -6,6 +6,12 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.4.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MINOR: second knowledge-gap batch)
+- Four new "Going Deeper" boxes (lunar tides, GPS trilateration with a new line-art figure, the vacuum catastrophe at 10^122, black-hole evaporation and heat death), each with two worked examples and a Try-it with an answer-key entry.
+- Seven new subsections: Fermi's question, Alcubierre warp drive, closed timelike curves, blue-sky scattering, the pulsar-timing-array background, axions, and string theory's standing relative to field theory (plus the black-hole information paradox in the closing unknowns).
+- Inline additions: Gravity Probe B and the gravitational-wave speed (general relativity), the Kibble balance and the optical frequency comb (timekeeping), Olbers' paradox and the cosmic neutrino background (expansion), the CNO cycle and Hoyle's carbon-12 resonance (stars), AEgIS antihydrogen gravity and the muon g-2 gap (antimatter), Boltzmann brains (arrow of time).
+- Thirteen new primary-source citations, all fetched (NANOGrav 2023, AEgIS 2023, Fermilab g-2 2023, GP-B 2011, Hoyle 1954, Alcubierre 1994, Gödel 1949, Hawking 1976/1992, Adams-Laughlin 1997, Hall/Hänsch 2005 Nobel lectures, Sikivie 1983). Book now 191 pages, 30 boxes, 23 line diagrams, 114 cited sources.
+
 ## [13.3.4] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: fill the knowledge gaps)
 - Defined where first used: momentum, the atomic mass unit, exponential decay (with tau tied to the 880 seconds), nuclear binding energy, degeneracy pressure, the flatness and horizon problems, neutrinos, detector polarization, baryons, quasars, the alpha particle, the tesla, rubidium, plasma, ions, the arcsecond, SI prefixes, the light-second, red giants, the Type Ia mechanism, the Schwarzschild rule, rest energy, conservation of energy and momentum, quantum spin, the Sagnac effect, and the GPS/PET/LIGO/NIST acronyms plus CERN. American-spelling sweep completed (tunneling everywhere). the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
