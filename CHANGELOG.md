@@ -6,6 +6,10 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.3.3] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: honest arc statement)
+- The Why-this-matters opening now describes the arc the book actually has (out through relativity and cosmology, in through quanta and fields, synthesis at the stars) instead of claiming a single thread.
+ the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
+
 ## [13.3.2] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: Going Deeper boxes keep their framing across page breaks)
 - Going Deeper boxes use `box-decoration-break: clone`, so a box that spans two pages redraws its full border and background on each fragment instead of slicing mid-border, with orphans/widows guards so a fragment never strands just the title.
 
