@@ -6,6 +6,9 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [13.3.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MINOR: new front-matter sections)
+- **Front matter:** new "Why this matters" opening (GPS clocks, the Sun, PET scans, Voyager 1, dark energy) and "Conventions used in this book" (units ride along, powers of ten, light-seconds, pure numbers, recurring elements, figures, sources).
+
 ## [13.2.1] - 2026-12-01  (From Orbiting Clocks to the Edge of Reality; PATCH: README counts checked by the build)
 - The Going Deeper box count in both READMEs was stale (16 from the original edition import; the book has 26): corrected to 26 and now verified by `make check`, which fails if any README count or version drifts from the book (version, chapters, photographs, line diagrams, cited sources, boxes, git tag; page counts are verified by `make check-pdf` against the printed PDF).
 
