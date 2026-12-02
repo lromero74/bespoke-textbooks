@@ -210,8 +210,8 @@ class SourceChecks(CheckTests):
 
     # ---- READMEs: the counts and versions stated there must match the book
     def test_readme_box_count_wrong(self):
-        self.sb.edit("README.md", '30 "Going Deeper" boxes', '31 "Going Deeper" boxes')
-        self.fails("check_book.py", "but the book has 30")
+        self.sb.edit("README.md", '38 "Going Deeper" boxes', '39 "Going Deeper" boxes')
+        self.fails("check_book.py", "but the book has 38")
 
     def test_readme_version_wrong(self):
         v = (BOOK / "VERSION").read_text(encoding="utf-8").strip()
@@ -258,7 +258,7 @@ class SourceChecks(CheckTests):
         self.fails("check_book.py", "has no entry for the current version")
 
     def test_readme_count_out_of_date(self):
-        self.sb.edit("README.md", "22 chapters", "3 chapters")
+        self.sb.edit("README.md", "30 chapters", "3 chapters")
         self.fails("check_book.py", "but the book has")
 
     # ---- numbers
@@ -280,7 +280,7 @@ class SourceChecks(CheckTests):
         self.fails("check_units.py", "spends new unit(s) ['km'] with no accounting")
 
     def test_a_checked_number_removed_from_the_text(self):
-        self.sb.edit(self.t("100-puzzle-of-light.html"), "(the measured value is 299,792 km/s)", "")
+        self.sb.edit(self.t("100-puzzle-of-light.html"), "(the measured value is 299,792 km/s; &divide; 1000 from the m/s line, since 1 km = 1000 m)", "")
         self.fails("check_numbers.py", "printed result not found")
 
 

@@ -6,6 +6,9 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.0.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: repair the 14.0.0 release)
+- The 14.0.0 tag's CI build failed in `test-checks`: three meta-test fixtures pinned strings the 14.0.0 content moved (box count 30 to 38, chapter count 22 to 30, the Tier 3 accounting parenthetical in the c-from-constants line). Fixtures updated to the current text. No book content changed.
+
 ## [14.0.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MAJOR: eight new chapters)
 - New chapters, in place: How We Look (instruments), A New Sense (gravitational-wave astronomy), What Energy Is, What Banged (inflation), Islands (galaxies), The Ninety-Five Per Cent (dark matter and dark energy), Ghosts (neutrinos), What Information Is. Mid-book insertion renumbers later chapters, hence major.
 - Each new chapter ships the standard kit: Going Deeper box with two worked examples and a Try-it, Quick Check with answer-key entries, a line-art figure, fetched primary-source citations (Joule 1850, Guth 1981, Rubin-Ford 1970, Cowan-Reines 1956, Shannon 1948, Landauer 1961), and timeline rows.
