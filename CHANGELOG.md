@@ -6,6 +6,13 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.0.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MAJOR: eight new chapters)
+- New chapters, in place: How We Look (instruments), A New Sense (gravitational-wave astronomy), What Energy Is, What Banged (inflation), Islands (galaxies), The Ninety-Five Per Cent (dark matter and dark energy), Ghosts (neutrinos), What Information Is. Mid-book insertion renumbers later chapters, hence major.
+- Each new chapter ships the standard kit: Going Deeper box with two worked examples and a Try-it, Quick Check with answer-key entries, a line-art figure, fetched primary-source citations (Joule 1850, Guth 1981, Rubin-Ford 1970, Cowan-Reines 1956, Shannon 1948, Landauer 1961), and timeline rows.
+- New Tier 3 units check: any worked line spending a unit for the first time in its box must show conversion accounting (operator or stated identity); 14 previously silent restatements (m to km, s to microseconds, J to eV, and kin) now show their work, with a meta-test that strips accounting to prove the check bites.
+- Replaced two AI-generated instrument photos that misrepresented their instruments: a physically incoherent Michelson-Morley interferometer and a Pound-Rebka tower with light shining the wrong way, both now correct line-art diagrams verified part by part.
+- Book now 30 chapters, 227 pages, 38 boxes, 33 line diagrams, 81 photographs, 118 cited sources.
+
 ## [13.4.1] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: repair the 13.4.0 release)
 - The 13.4.0 tag's CI build failed in `test-checks`: the `test_readme_box_count_wrong` meta-test still injected the old 26-box count. Updated the fixture to the current 30 boxes. No book content changed.
 

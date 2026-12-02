@@ -20,6 +20,13 @@ target unit, regex matching the printed number with its unit.
 
 Boxes that use c = 1 with distances in light-seconds encode the convention
 explicitly (distances in light-seconds, c = 1 light-second per second).
+
+TIER 3 -- conversion accounting. Whenever a worked line uses a unit for the
+first time in its box, the line (or the one before it) must show the
+accounting: an operator (x, /) or a stated identity (since, because, per,
+1 eV = ..., pure number, dimensionless, ...). A line that restates a result
+in new units with no work shown ("= 11.2 km/s" after a line in m/s) is an
+error, even though Tier 1 passes it.
 """
 
 import re
@@ -76,7 +83,9 @@ UNIT_RES = [re.compile(p) for p in (
     r"(?<![\w])years?(?![\w])", r"per cubic meter", r"per tonne", r"tonnes?",
     r"\bmm\b", r"µm", r"nanoseconds?", r"(?<![\w])minutes?(?![\w])",
     r"(?<![\w])hours?(?![\w])", r"(?<![\w])seconds?(?![\w])",
-    r"(?<![\wµ/])s(?![\w/])", r"(?<![\w/])m(?![\w/×])", r"MeV", r"keV", r"TeV",
+    r"arcseconds?", r"arcminutes?",
+    r"(?<![\wµ/])s(?![\w/])", r"(?<![\w/])m(?![\w/×])", r"(?<![\w/])cm(?![\w/])",
+    r"(?<![\w])pc(?![\w])", r"MeV", r"keV", r"TeV",
     r"(?<![\w])u(?![\w/])", r"%", r"pure number", r"dimensionless", r"1/s", r"/s", r"s/m",
     r"\bnm\b", r"µ[ms]",
     r"(?<=\d)c(?![\w])", r"c\^\(", r"c[²³]", r"\bc\b",
@@ -168,6 +177,118 @@ def tier1():
     return n
 
 
+# ---------------------------------------------------------------- Tier 3
+# Canonical unit-words (lowercase). Deliberately no single letters except
+# m/s/c and the SI set below: bare t/g/h are somebody's variable.
+_T3_KNOWN = {
+    # Spelled-out units plus m. Single letters are somebody's variable
+    # (t, g, h, c, f, v, k, u, N, S, s): "S = ±2" is Bell's S, not seconds.
+    # The seconds-scale conversions this book actually restates (us/ns/min)
+    # are tracked under their own names; bare s always rides in with Setup.
+    "m", "km", "mm", "cm", "um", "\u00b5m", "nm", "lightsecond", "lightyear",
+    "au", "pc", "kpc", "mpc", "arcsecond", "ms", "us", "\u00b5s", "ns",
+    "minute", "hour", "day", "year", "yr", "hz", "khz", "mhz", "ghz",
+    "j", "kj", "ev", "kev", "mev", "gev", "tev", "kwh", "cal", "kcal",
+    "electronvolt", "kg", "gram", "tonne", "mol", "n", "w",
+    "a", "j", "percent", "%",
+}
+_T3_ALIAS = {
+    "metre": "m", "meter": "m", "metres": "m", "meters": "m",
+    "kilometre": "km", "kilometer": "km", "kilometres": "km",
+    "kilometers": "km", "second": "s", "seconds": "s",
+    "microsecond": "us", "microseconds": "us", "nanosecond": "ns",
+    "nanoseconds": "ns", "millisecond": "ms", "milliseconds": "ms",
+    "parsec": "pc",
+}
+_T3_WORD_RE = re.compile(
+    r"(?<!\w)(since|because|noting|with|using|where|per|"
+    r"divided|times|over|pure number|dimensionless)(?!\w)")
+# NOTE: "cancel(s)" is deliberately NOT a marker. Saying units cancel
+# explains what vanished, not what a new unit means: "metres cancel"
+# does not say why 1/s is called Hz. Name the new unit or show the work.
+
+
+def _t3_words(line):
+    """Canonical unit-words mentioned in a (plain-text) line."""
+    s = line.lower()
+    for a, b in (("light-seconds", "lightsecond"),
+                 ("light-second", "lightsecond"),
+                 ("light-years", "lightyear"),
+                 ("light-year", "lightyear"),
+                 ("per cubic meter", "m3"),
+                 ("per cubic metre", "m3")):
+        s = s.replace(a, b)
+    out = set()
+    for m in re.finditer(r"[a-z\u00b5\u03bc%]+", s):
+        w = m.group(0)
+        if len(w) == 1 and m.start() > 0 and s[m.start() - 1] in "\u0394\u03b4":
+            continue  # Δv, Δp: deltas, not units
+        c = w
+        if c not in _T3_KNOWN and c.endswith("s"):
+            c = c[:-1]
+        c = _T3_ALIAS.get(c, c)
+        if c in _T3_KNOWN:
+            out.add(c)
+    return out
+
+
+def _t3_accounted(line, prev):
+    """True if the line (or the one before it) shows conversion work."""
+    for cand in (line, prev):
+        if not cand:
+            continue
+        if _T3_WORD_RE.search(cand):
+            return True
+        if re.search(r"\u00d7(?!\s*10\^)", cand):      # × that is not ×10^
+            return True
+        if re.search(r"(?<=[\d)\]])\s*/\s*(?=[\d(])", cand):  # a / operator
+            return True
+        if "\u2192" in cand or "->" in cand:
+            return True
+        if re.search(r"(^|[^\d])1[ /]", cand):          # "1 km", "1/s", "1 eV"
+            return True
+    return False
+
+
+def tier3_block(html, label):
+    """Flag worked lines that spend new units with no accounting.
+
+    The seen-set is unit-words from the box's Setup segments plus earlier
+    worked lines. Prose mentions do not count: name-dropping "hertz" in
+    the story is not showing the 1/s = Hz step.
+    """
+    errors = []
+    declared = set()
+    for sm in re.finditer(r"<b>Setup:</b>(.*?)<b>Work:</b>", html, re.S):
+        declared |= _t3_words(plain(sm.group(1)))
+    for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
+        prev = ""
+        for raw in wm.group(1).split("<br>"):
+            line = re.sub(r"\s+", " ", plain(raw)).strip()
+            if not re.search(r"\d", line):
+                prev = line
+                continue  # symbolic definition lines convert nothing
+            novel = _t3_words(line) - declared
+            if novel and not _t3_accounted(line, prev):
+                errors.append(
+                    f"{label}: worked line spends new unit(s) "
+                    f"{sorted(novel)} with no accounting: {line[:150]}")
+            prev = line
+            declared |= _t3_words(line)
+    return errors
+    return errors
+
+
+def tier3():
+    n = 0
+    for f in sorted((checklib.SRC / "text").glob("*.html")):
+        for block in deeper_blocks(f):
+            for e in tier3_block(block, f"{f.name}"):
+                R.err(e)
+                n += 1
+    return n
+
+
 # ---------------------------------------------------------------- Tier 2
 def check_unit(label, qty, unit, pattern, any_match=False):
     found = re.findall(pattern, text)
@@ -208,6 +329,7 @@ def check_unit(label, qty, unit, pattern, any_match=False):
 def main():
     global text
     tier1()
+    tier3()
     text = plain(checklib.body_of(build.assemble()))
     text = re.sub(r"[ \t]+", " ", text)
 

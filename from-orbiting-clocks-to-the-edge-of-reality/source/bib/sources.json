@@ -301,7 +301,8 @@
  "rubin-ford-1970": {
   "doi": "10.1086/150317",
   "anchors": [
-   "Rubin"
+   "Rubin",
+   "rotation"
   ],
   "tier": "primary"
  },
@@ -705,7 +706,8 @@
  "guth-1981": {
   "doi": "10.1103/PhysRevD.23.347",
   "anchors": [
-   "Guth"
+   "Guth",
+   "inflation"
   ],
   "tier": "primary"
  },
@@ -1030,6 +1032,38 @@
   "anchors": [
    "Sikivie",
    "photon"
+  ],
+  "tier": "primary"
+ },
+ "joule-1850": {
+  "doi": "10.1098/rstl.1850.0004",
+  "anchors": [
+   "Joule",
+   "paddle"
+  ],
+  "tier": "primary"
+ },
+ "cowan-reines-1956": {
+  "doi": "10.1126/science.124.3212.103",
+  "anchors": [
+   "Cowan",
+   "antineutrino"
+  ],
+  "tier": "primary"
+ },
+ "shannon-1948": {
+  "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+  "anchors": [
+   "Shannon",
+   "bit"
+  ],
+  "tier": "primary"
+ },
+ "landauer-1961": {
+  "doi": "10.1147/rd.53.0183",
+  "anchors": [
+   "Landauer",
+   "erasing"
   ],
   "tier": "primary"
  }

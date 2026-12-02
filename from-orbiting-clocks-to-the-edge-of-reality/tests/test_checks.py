@@ -274,6 +274,11 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("180-escape.html"), "37,800 mph", "33,800 mph")
         self.fails("check_numbers.py", "mph")
 
+    # ---- units: Tier 3, conversion accounting
+    def test_unexplained_unit_conversion(self):
+        self.sb.edit(self.t("180-escape.html"), " (&divide; 1000, since 1 km = 1000 m)", "")
+        self.fails("check_units.py", "spends new unit(s) ['km'] with no accounting")
+
     def test_a_checked_number_removed_from_the_text(self):
         self.sb.edit(self.t("100-puzzle-of-light.html"), "(the measured value is 299,792 km/s)", "")
         self.fails("check_numbers.py", "printed result not found")

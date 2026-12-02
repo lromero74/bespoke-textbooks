@@ -38531,7 +38531,8 @@
  },
  "guth-1981": {
   "anchors": [
-   "Guth"
+   "Guth",
+   "inflation"
   ],
   "authors": [
    {
@@ -41968,7 +41969,8 @@
  },
  "rubin-ford-1970": {
   "anchors": [
-   "Rubin"
+   "Rubin",
+   "rotation"
   ],
   "authors": [
    {
@@ -44700,5 +44702,121 @@
   "url": "https://doi.org/10.1103/physrevlett.51.1415",
   "volume": "51",
   "year": 1983
+ },
+ "cowan-reines-1956": {
+  "anchors": [
+   "Cowan",
+   "antineutrino"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Cowan",
+    "given": "C. L."
+   },
+   {
+    "collective": false,
+    "family": "Reines",
+    "given": "F."
+   },
+   {
+    "collective": false,
+    "family": "Harrison",
+    "given": "F. B."
+   },
+   {
+    "collective": false,
+    "family": "Kruse",
+    "given": "H. W."
+   },
+   {
+    "collective": false,
+    "family": "McGuire",
+    "given": "A. D."
+   }
+  ],
+  "container": "Science",
+  "doi": "10.1126/science.124.3212.103",
+  "fetched": "2026-12-02",
+  "issue": "3212",
+  "kind": "article",
+  "pages": "103-104",
+  "tier": "primary",
+  "title": "Detection of the Free Neutrino: a Confirmation",
+  "url": "https://doi.org/10.1126/science.124.3212.103",
+  "volume": "124",
+  "year": 1956
+ },
+ "joule-1850": {
+  "anchors": [
+   "Joule",
+   "paddle"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Joule",
+    "given": "James Prescott"
+   }
+  ],
+  "container": "Philosophical Transactions of the Royal Society of London",
+  "doi": "10.1098/rstl.1850.0004",
+  "fetched": "2026-12-02",
+  "issue": "140",
+  "kind": "article",
+  "pages": "61-82",
+  "tier": "primary",
+  "title": "III. On the mechanical equivalent of heat",
+  "url": "https://doi.org/10.1098/rstl.1850.0004",
+  "volume": null,
+  "year": 1850
+ },
+ "landauer-1961": {
+  "anchors": [
+   "Landauer",
+   "erasing"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Landauer",
+    "given": "R."
+   }
+  ],
+  "container": "IBM Journal of Research and Development",
+  "doi": "10.1147/rd.53.0183",
+  "fetched": "2026-12-02",
+  "issue": "3",
+  "kind": "article",
+  "pages": "183-191",
+  "tier": "primary",
+  "title": "Irreversibility and Heat Generation in the Computing Process",
+  "url": "https://doi.org/10.1147/rd.53.0183",
+  "volume": "5",
+  "year": 1961
+ },
+ "shannon-1948": {
+  "anchors": [
+   "Shannon",
+   "bit"
+  ],
+  "authors": [
+   {
+    "collective": false,
+    "family": "Shannon",
+    "given": "C. E."
+   }
+  ],
+  "container": "Bell System Technical Journal",
+  "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+  "fetched": "2026-12-02",
+  "issue": "3",
+  "kind": "article",
+  "pages": "379-423",
+  "tier": "primary",
+  "title": "A Mathematical Theory of Communication",
+  "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+  "volume": "27",
+  "year": 1948
  }
 }
