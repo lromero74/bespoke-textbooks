@@ -294,7 +294,7 @@ class SourceChecks(CheckTests):
 
     # ---- units: Tier 3b, flip the divisor
     def test_unflipped_quotient_divisor(self):
-        self.sb.edit(self.t("190-talking-across-space.html"), ", since dividing by a fraction flips it", "")
+        self.sb.edit(self.t("190-talking-across-space.html"), "<br>&nbsp;&nbsp;= <script type=\"tex\" data-id=\"talking-mars-r3\">(4.0/3.00) \\times 10^{11-8} \\times \\mathrm{m} \\times (\\mathrm{s}/\\mathrm{m})</script>", "")
         self.fails("check_units.py", "with no flip shown")
 
     def test_a_checked_number_removed_from_the_text(self):
