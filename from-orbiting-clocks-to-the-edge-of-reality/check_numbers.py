@@ -98,7 +98,7 @@ def main():
     check("GPS general-relativity fraction", dU / c ** 2, r"= (5\.3 × 10\^\(-10\))")
     check("GPS general-relativity us/day (from the unrounded potential)", dU / c ** 2 * day * 1e6, r"= (45\.7) μs fast")  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     check("GPS net us/day", 45.7 - 7.2, r"= \+(38\.5) microseconds")
-    check("ISS speed slowdown us/day", 7660 ** 2 / (2 * c ** 2) * day * 1e6, r"or (28\.2) µs")
+    check("ISS speed slowdown us/day", 7660 ** 2 / (2 * c ** 2) * day * 1e6, r"or (28\.2) μs")  # μ is U+03BC: answer-key KaTeX pass renders \mu (same digits, same value)
     check("drift in km per day", 38e-6 * 299792.458, r"roughly (\d+) km", unit=1)
     # ---- Chapter 9: escape speeds
     check("Earth escape speed (km/s)", sqrt(2 * G * 5.97e24 / 6.37e6) / 1000, r"= (11\.2) km/s")
