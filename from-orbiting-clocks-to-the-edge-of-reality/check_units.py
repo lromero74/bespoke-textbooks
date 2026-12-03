@@ -99,8 +99,9 @@ UNIT_RES = [re.compile(p) for p in (
 # are pure numbers the text states as dimensionless (comment says why).
 ALLOW = [(re.compile(p), why) for p, why in (
     (r"c = 1 / √\(ε", "symbolic definition of c, no numbers computed"),
-    (r"1 / √\(1 - 0\.(36|96)\)", "v²/c² of an exact stipulated speed, dimensionless"),
-    (r"= 1 / 0\.8", "exact arithmetic on a dimensionless ratio"),
+    (r"\(Δs\)\^\(2\)=\(cΔt\)", "symbolic interval definition, no numbers computed"),
+    (r"1 / √\(1-0\.36\)", "v²/c² of an exact stipulated speed, dimensionless (KaTeX: no spaces inside TeX)"),
+    (r"= 1/0\.8", "exact arithmetic on a dimensionless ratio (KaTeX: no spaces inside TeX)"),
     (r"= 1\.25", "gamma of 0.6c, a pure number per the box note"),
     (r"= 1 / √0\.96$", "exact arithmetic on a dimensionless ratio"),
     (r"= 1\.02062", "gamma of 0.2c, a pure number per the Work line"),
@@ -692,10 +693,10 @@ def main():
 
     # 130-moving-clocks interval
     check_unit("(c dt)^2 ex1", (5 * ls) ** 2, "light_second**2",
-               r"(25) light-seconds²")
+               r"(25) light-seconds\^\(2\)")
     check_unit("ds ex1", 4 * ls, "light_second", r"Δs = (4) light-seconds")
     check_unit("(c dt)^2 ex2", (4 * ls) ** 2, "light_second**2",
-               r"(16) light-seconds²", any_match=True)
+               r"(16) light-seconds\^\(2\)", any_match=True)
     check_unit("ds ex2", 0 * ls, "light_second", r"Δs = (0) light-seconds")
 
     # 140-spacetime, c = 1 convention
