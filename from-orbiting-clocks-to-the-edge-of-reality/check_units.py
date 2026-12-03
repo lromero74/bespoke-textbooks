@@ -342,6 +342,173 @@ def _t3_accounted_flip(line, prev):
     return False
 
 
+_T3_NAMED_RE = re.compile(
+    r"(?<!\w)(cancel|cancels|cancelled|cancelling|flip|flips|flipped|"
+    r"flipping|reciprocal|struck|strikes|striking|strike|pure number|"
+    r"dimensionless|cross out|crosses out|crossed out)(?!\w)")
+
+_SUP = str.maketrans("²³⁴⁵⁶⁷⁸⁹⁰", "234567890")
+
+
+def _t3_read_exp(s, i):
+    """Read an exponent at index i; return (value, end_index)."""
+    n = len(s)
+    while i < n and s[i] == " ":
+        i += 1
+    if i < n and s[i] == "^":
+        i += 1
+        while i < n and s[i] == " ":
+            i += 1
+        if i < n and s[i] == "(":
+            d, j = 0, i
+            while j < n:
+                if s[j] == "(":
+                    d += 1
+                elif s[j] == ")":
+                    d -= 1
+                    if d == 0:
+                        break
+                j += 1
+            try:
+                return int(s[i + 1:j].translate(_SUP)), j + 1
+            except ValueError:
+                return 1, j + 1
+        if i < n and (s[i].isdigit() or s[i] in "²³⁴⁵⁶⁷⁸⁹⁰"):
+            return int(s[i].translate(_SUP)), i + 1
+        return 1, i
+    if i < n and s[i] in "²³⁴⁵⁶⁷⁸⁹⁰":
+        return int(s[i].translate(_SUP)), i + 1
+    return 1, i
+
+
+def _t3_net(line):
+    """Map unit to signed net exponent for one worked line.
+
+    Multiplication (juxtaposition or ×) keeps the sign; "/" negates
+    until the next ×; "+", "-", "=", ",", ";", ":" start a fresh
+    positive term; parens are transparent but their contents keep the
+    sign they inherit, and a ^N after a group scales the whole group.
+    Only _T3_KNOWN words count (bare "a" excluded: English article).
+    """
+    s = line.lower()
+    for a, b in (("light-seconds", "lightsecond"),
+                 ("light-second", "lightsecond"),
+                 ("light-years", "lightyear"),
+                 ("light-year", "lightyear"),
+                 ("cubic metres", "m^3"), ("cubic meters", "m^3"),
+                 ("cubic metre", "m^3"), ("cubic meter", "m^3")):
+        s = s.replace(a, b)
+    s = re.sub(r"\bper\b", "/", s)
+
+    def words(text, i, base):
+        t = {}
+        pending = +1
+        n = len(text)
+        while i < n:
+            c = text[i]
+            if c == "(":
+                sub, i = words(text, i + 1, base * pending)
+                exp, i = _t3_read_exp(text, i)
+                for k, v in sub.items():
+                    if v:
+                        t[k] = t.get(k, 0) + v * exp
+                pending = +1
+                continue
+            if c == ")":
+                return t, i + 1
+            if c == "/":
+                pending = -1
+                i += 1
+                continue
+            if c in "×*":
+                pending = +1
+                i += 1
+                continue
+            if c in "+−-=,;:":
+                pending = +1
+                i += 1
+                continue
+            m = re.match(r"[a-zµμ%]+", text[i:])
+            if m:
+                w = m.group(0)
+                i += len(w)
+                cu = w
+                if cu not in _T3_KNOWN and cu.endswith("s"):
+                    cu = cu[:-1]
+                cu = _T3_ALIAS.get(cu, cu)
+                if cu in _T3_KNOWN and cu != "a":
+                    exp, i = _t3_read_exp(text, i)
+                    t[cu] = t.get(cu, 0) + base * pending * exp
+                continue
+            if c.isdigit() or c in ".,":
+                while i < n and (text[i].isdigit() or text[i] in ".,"):
+                    i += 1
+                if i < n and text[i] == "^":
+                    _, i = _t3_read_exp(text, i)
+                continue
+            i += 1
+        return t, i
+
+    out, _ = words(s, 0, +1)
+    return out
+
+
+def _t3_read_exp(s, i):
+    """Read an exponent at index i; return (value, end_index)."""
+    n = len(s)
+    while i < n and s[i] == " ":
+        i += 1
+    if i < n and s[i] == "^":
+        i += 1
+        while i < n and s[i] == " ":
+            i += 1
+        if i < n and s[i] == "(":
+            d, j = 0, i
+            while j < n:
+                if s[j] == "(":
+                    d += 1
+                elif s[j] == ")":
+                    d -= 1
+                    if d == 0:
+                        break
+                j += 1
+            try:
+                return int(s[i + 1:j].translate(str.maketrans("²³⁴⁵⁶⁷⁸⁹⁰", "234567890"))), j + 1
+            except ValueError:
+                return 1, j + 1
+        if i < n and (s[i].isdigit() or s[i] in "²³⁴⁵⁶⁷⁸⁹⁰"):
+            return int(s[i].translate(str.maketrans("²³⁴⁵⁶⁷⁸⁹⁰", "234567890"))), i + 1
+        return 1, i
+    if i < n and s[i] in "²³⁴⁵⁶⁷⁸⁹⁰":
+        return int(s[i].translate(str.maketrans("²³⁴⁵⁶⁷⁸⁹⁰", "234567890"))), i + 1
+    return 1, i
+
+
+
+
+def tier3c_block(html, label):
+    """Flag net-zero units with no shown cancellation in a worked line.
+
+    A unit whose signed exponents sum to zero within one worked line
+    was cancelled on that line (multiplied and divided): the line must
+    say so (cancel/flip/strike wording, "pure number"/"dimensionless").
+    A unit that merely passes through (nonzero net) needs nothing.
+    """
+    errors = []
+    for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
+        for raw in wm.group(1).split("<br>"):
+            line = re.sub(r"\s+", " ", plain(raw)).strip()
+            if not re.search(r"\d", line):
+                continue
+            net = _t3_net(line)
+            cancelled = sorted(u for u, v in net.items() if v == 0)
+            if cancelled and not _T3_NAMED_RE.search(line):
+                errors.append(
+                    f"{label}: cancelled unit(s) {cancelled} with no "
+                    f"shown cancellation (say cancels/flips/strikes): {line[:150]}")
+    return errors
+
+
 def tier3_block(html, label):
     """Flag worked lines that spend new units with no accounting.
 
@@ -379,6 +546,9 @@ def tier3():
                 R.err(e)
                 n += 1
             for e in tier3b_block(block, f"{f.name}"):
+                R.err(e)
+                n += 1
+            for e in tier3c_block(block, f"{f.name}"):
                 R.err(e)
                 n += 1
     return n
