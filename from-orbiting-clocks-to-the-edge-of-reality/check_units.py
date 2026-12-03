@@ -106,7 +106,7 @@ ALLOW = [(re.compile(p), why) for p, why in (
     (r"= 1/√\(0\.96\)$", "exact arithmetic on a dimensionless ratio (KaTeX: no spaces inside TeX, sqrt takes parens)"),
     (r"= 1\.02062", "gamma of 0.2c, a pure number per the Work line"),
     (r"γ=1/√\(1-0\.2", "gamma of an exact stipulated speed, dimensionless (KaTeX: no spaces inside TeX)"),
-    (r"H\^\(2\) = \(8πG/3\) × 2ρ", "symbolic Friedmann terms, factor 2 exact"),
+    (r"H\^\(2\)=\(8πG/3\) × 2ρ", "symbolic Friedmann terms, factor 2 exact (KaTeX: no spaces inside TeX)"),
     (r"= 2 × \(8πG/3\)ρ", "symbolic Friedmann terms, factor 2 exact"),
     (r"= 2H", "symbolic Friedmann doubling, factor 2 exact"),
     (r"Y = 2 × \(1/7\) / \(1 \+ 1/7\)", "neutron/proton count ratio, dimensionless"),
@@ -116,6 +116,7 @@ ALLOW = [(re.compile(p), why) for p, why in (
     (r"ΔU=GM\(1/R", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX)"),
     (r"v=√\(2GM/r\)", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX)"),
     (r"tidal pull = 2GMd/R\^\(3\)", "symbolic definition, no numbers computed"),
+    (r"M=v\^\(2\)r/G", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX; old soup ² carried no ASCII digit)"),
     (r"\(3\.91 × 10\^\(2\)\)\^\(3\)", "distance-ratio cube of two pure ratios, a pure number per the Work line above"),
     (r"Δp ≥ ℏ/\(2Δx\)", "symbolic definition, no numbers computed"),
     (r"≈ 1\.1 × 10", "rounded restatement of the dimensionless result above"),
@@ -775,9 +776,9 @@ def main():
 
     # 200-expanding-universe critical density
     H0 = 70000 * ureg.meter / ureg.second / (3.09e22 * ureg.meter)
-    check_unit("H0", H0, "1/second", r"= (2\.27 × 10\^\(-18\)) /s")
+    check_unit("H0", H0, "1/second", r"= (2\.27 × 10\^\(-18\))/s")  # KaTeX: no space before /s inside TeX (same digits, same value)
     rho = 3 * (2.27e-18 / ureg.second) ** 2 / (8 * pi * G)
-    check_unit("rho_c", rho, "kilogram/meter**3", r"= (9\.2 × 10\^\(-27\)) kg/m³")
+    check_unit("rho_c", rho, "kilogram/meter**3", r"= (9\.2 × 10\^\(-27\)) kg/m\^\(3\)")  # KaTeX: msup always reads ^(3) (same digits, same value)
     check_unit("atoms/m^3", rho / (1.67e-27 * ureg.kilogram), "1/meter**3",
                r"= (5\.5) per cubic meter")
 

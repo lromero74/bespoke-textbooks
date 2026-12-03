@@ -116,9 +116,9 @@ def main():
     check("light-year in trillion miles", 299792.458 * 365.25 * day / 1.609344 / 1e12, r"or (5\.88) trillion miles", unit=0.01)
     # ---- Chapter 11: cosmology, Planck units
     H0 = 70000 / 3.09e22
-    check("Hubble constant in 1/s", H0, r"= (2\.27 × 10\^\(-18\)) /s")
+    check("Hubble constant in 1/s", H0, r"= (2\.27 × 10\^\(-18\))/s")  # KaTeX: no space before /s inside TeX (same digits, same value)
     rho = 3 * (2.27e-18) ** 2 / (8 * pi * G)
-    check("critical density", rho, r"= (9\.2 × 10\^\(-27\)) kg/m³")
+    check("critical density", rho, r"= (9\.2 × 10\^\(-27\)) kg/m\^\(3\)")  # KaTeX: msup always reads ^(3) (same digits, same value)
     check("hydrogen atoms per m^3", 9.2e-27 / 1.67e-27, r"= (5\.5)\s")
     check("twice the density", sqrt(2) * 70, r"= (99) km/s per Mpc", unit=1)
     check("41% faster", (sqrt(2) - 1) * 100, r"about (41)% faster", unit=1)

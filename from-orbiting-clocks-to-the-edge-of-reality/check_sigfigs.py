@@ -248,9 +248,9 @@ def main():
 
     # ---- 200-expanding-universe (H0 flagged ambiguous for the author)
     check("H0", [("km/s/Mpc", "70", "m"), ("Mpc/m", "3.09e22", "m")], ("2.27", "sf"), "mult",
-          r"= (2\.27 × 10\^\(-18\)) /s", 70000 / 3.09e22)
+          r"= (2\.27 × 10\^\(-18\))/s", 70000 / 3.09e22)  # KaTeX: no space before /s inside TeX
     check("rho_c", [("H0", "2.27e-18", "m"), ("G", "6.67", "m")], ("9.2", "sf"), "mult",
-          r"= (9\.2 × 10\^\(-27\)) kg/m³", 3 * (2.27e-18) ** 2 / (8 * 3.141592653589793 * G))
+          r"= (9\.2 × 10\^\(-27\)) kg/m\^\(3\)", 3 * (2.27e-18) ** 2 / (8 * 3.141592653589793 * G))  # KaTeX: msup always reads ^(3)
     check("atoms/m^3", [("rho", "9.2", "m"), ("proton", "1.67", "m")], ("5.5", "sf"), "mult",
           r"= (5\.5)\s", 9.2e-27 / 1.67e-27)
 
