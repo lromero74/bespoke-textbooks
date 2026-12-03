@@ -356,37 +356,43 @@ def _t3_top_level(text, chars):
 def tier3b_block(html, label):
     """Flag divide-by-a-quotient steps with no flip shown.
 
-    Dividing by (Y/Z) must show the flip to multiplying by Z/Y (or say
-    flip/reciprocal): "J/(J/s) = J x (s/J) = s", not just the cancelled
-    result. Sums and differences in the divisor evaluate first, so a
-    top-level + or - in the divisor exempts the line; so does a real
-    multiplication (x outside scientific notation), which makes the
-    divisor a compound, not a quotient.
+    Dividing by (Y/Z) must SHOW the flip: either say flip/reciprocal, or
+    put the flipped multiplication on its own following step
+    ("= (m/s)/(1/s)" then "= (m/s) x (s/1)"). The shown step is preferred;
+    words alone are grandfathered, not the convention. Sums and
+    differences in the divisor evaluate first, so a top-level + or - in
+    the divisor exempts the line; so does a real multiplication (x
+    outside scientific notation), which makes the divisor a compound,
+    not a quotient.
     """
     errors = []
     for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
-        prev = ""
-        for raw in wm.group(1).split("<br>"):
-            line = re.sub(r"\s+", " ", plain(raw)).strip()
+        raws = wm.group(1).split("<br>")
+        lines = [re.sub(r"\s+", " ", plain(raw)).strip() for raw in raws]
+        for idx, line in enumerate(lines):
             if re.search(r"\d", line):
                 for inner in _t3_divisor_quotients(line):
                     bare = re.sub(r"×\s*10\^\(-?\d+\)", "", inner)
                     if (_t3_top_level(bare, "/")
                             and not _t3_top_level(bare, "+-\u2212")
                             and "×" not in bare
-                            and not _t3_accounted_flip(line, prev)):
+                            and not _t3_accounted_flip(line, lines[idx - 1] if idx else "", lines[idx + 1:idx + 3])):
                         errors.append(
                             f"{label}: worked line divides by a quotient "
-                            f"({inner[:60]}...) with no flip shown (say flip/reciprocal): "
+                            f"({inner[:60]}...) with no flip shown (show the x-reciprocal step): "
                             f"{line[:150]}")
-            prev = line
     return errors
 
 
-def _t3_accounted_flip(line, prev):
-    """True if the line (or the one before it) shows the flip step."""
+def _t3_accounted_flip(line, prev, following=()):
+    """True if the flip is shown: flip/reciprocal said on the line or the
+    one before it, or a flipped-multiplication step (x that is not x10^,
+    against a fraction) on one of the next two lines."""
     for cand in (line, prev):
         if cand and _T3_FLIP_RE.search(cand):
+            return True
+    for cand in following:
+        if cand and re.search(r"×(?!\s*10\^)", cand) and "/" in cand:
             return True
     return False
 
