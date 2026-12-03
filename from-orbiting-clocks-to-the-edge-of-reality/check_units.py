@@ -87,6 +87,7 @@ UNIT_RES = [re.compile(p) for p in (
     r"(?<![\wµ/])s(?![\w/])", r"(?<![\w/])m(?![\w/×])", r"(?<![\w/])cm(?![\w/])",
     r"(?<![\w])pc(?![\w])", r"MeV", r"keV", r"TeV",
     r"(?<![\w])u(?![\w/])", r"farads?", r"coulombs?", r"volts?", r"newtons?", r"amperes?", r"watts?",
+    r"F/m", r"N/A",
     r"%", r"pure number", r"dimensionless", r"1/s", r"/s", r"s/m",
     r"\bnm\b", r"µ[ms]",
     r"(?<=\d)c(?![\w])", r"c\^\(", r"c[²³]", r"\bc\b",
@@ -666,7 +667,7 @@ def main():
     eps0 = 8.8542e-12 * ureg.farad / ureg.meter
     mu0 = 4 * pi * 1e-7 * ureg.newton / ureg.ampere ** 2
     check_unit("eps0*mu0", eps0 * mu0, "second**2/meter**2",
-               r"= 1 / √\((1\.1127) × 10\^\(-17\) s²/m²\)")
+               r"= 1 / √\((1\.1127) × 10\^\(-17\) s\^\(2\)/m\^\(2\)\)")
     check_unit("c from eps0,mu0", 1 / (eps0 * mu0) ** 0.5, "meter/second",
                r"= (2\.9979 × 10\^\(8\)) m/s")
 
@@ -719,9 +720,9 @@ def main():
     num = hbar * (3.00e8 * ureg.meter / ureg.second) ** 3
     den = 8 * pi * G * Msun * kB
     check_unit("Hawking numerator", num, "joule*meter**3/second**2",
-               r"\((2\.84) × 10\^\(-9\) J m³/s²\)")
+               r"\((2\.84) × 10\^\(-9\) J m\^\(3\)/s\^\(2\)\)")
     check_unit("Hawking denominator", den, "meter**3*joule/(second**2*kelvin)",
-               r"\((4\.60) × 10\^\(-2\) m³ J/\(s² K\)\)")
+               r"\((4\.60) × 10\^\(-2\) m\^\(3\) J/\(s\^\(2\) K\)\)")
     check_unit("Hawking T", num / den, "kelvin", r"= (6\.16 × 10\^\(-8\)) K")
 
     # 170-orbit-tug-of-war GPS

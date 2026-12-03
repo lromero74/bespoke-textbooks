@@ -45,9 +45,11 @@ class PlainKaTeX(unittest.TestCase):
         html = render_tex(r"2.84 \times 10^{-9}\,\mathrm{J}")
         self.assertIn("2.84 × 10^(-9) J", plain(html))
 
-    def test_superscript_single_digit_stays_single(self):
+    def test_superscript_single_digit_matches_sup_rule(self):
+        # KaTeX output must read back exactly like the <sup> entity soup it
+        # replaces: TeX m^3 surfaces as m^(3), just as m<sup>3</sup> did.
         html = render_tex(r"\mathrm{m}^3/(\mathrm{kg}\,\mathrm{s}^2)")
-        self.assertIn("m³/(kg s²)", plain(html))
+        self.assertIn("m^(3)/(kg s^(2))", plain(html))
 
     def test_subscript(self):
         html = render_tex(r"k_{B}")
@@ -76,7 +78,7 @@ class PlainKaTeX(unittest.TestCase):
         # HTML5 &hbar; is U+210F, the same glyph KaTeX \hbar renders.
         self.assertEqual("T = \u210fc³ / (8πGMk_(B))",
                          plain("T = &hbar;c&sup3; / (8&pi;GMk<sub>B</sub>)"))
-        self.assertEqual("T=\u210fc³/(8πGMk_(B))",
+        self.assertEqual("T=\u210fc^(3)/(8πGMk_(B))",
                          plain(render_tex(r"T = \hbar c^3 / (8\pi G M k_{B})")))
 
 
@@ -96,7 +98,7 @@ class BuildSubstitution(unittest.TestCase):
         out = build.substitute_katex(src, rendered)
         self.assertNotIn("<script", out)
         self.assertIn("katex", out)
-        self.assertIn("E=mc²", plain(out).replace(" ", "").replace("\n", ""))
+        self.assertIn("E=mc^(2)", plain(out).replace(" ", "").replace("\n", ""))
 
     def test_duplicate_id_fails_loudly(self):
         src = ('<script type="tex" data-id="d">a</script>'

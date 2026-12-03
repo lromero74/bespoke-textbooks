@@ -89,13 +89,16 @@ _SUP1 = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
 
 
 def _sup_mark(exp):
-    """Superscript exponent in plain text: a single digit stays one character
-    (mirroring &sup2;/&sup3; -> ²/³), anything longer takes the ^(...) form
-    (mirroring the <sup> rule)."""
-    e = exp.strip()
-    if len(e) == 1 and e in "0123456789−":
-        return e.translate(_SUP1)
-    return "^(" + e + ")"
+    """Superscript exponent in plain text: always the ^(x) form, mirroring
+    the <sup> rule exactly.
+
+    KaTeX output must read back exactly like the <sup> entity soup it
+    replaces, so converted lines keep matching the existing check patterns
+    with no edits: TeX 10^8 surfaces as 10^(8), just as 10<sup>8</sup> did.
+    (Literal &sup2;/&sup3; entities in unconverted prose still decode to
+    \u00b2/\u00b3 via html.unescape on a separate path; that surface is
+    unchanged.)"""
+    return "^(" + exp.strip() + ")"
 
 
 def _mathml_to_text(s):
