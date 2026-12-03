@@ -1,5 +1,8 @@
 # generated
 book.html
+.katex-cache.json
+# KaTeX node runtime: reinstall with `npm install` in source/katex (see build.py)
+node_modules/
 # built PDFs are CI release assets, not tracked (see README / CHANGELOG)
 *.pdf
 __pycache__/

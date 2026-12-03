@@ -137,9 +137,8 @@ ALLOW = [(re.compile(p), why) for p, why in (
 )]
 
 
-def deeper_blocks(path):
-    """Yield the raw HTML of each <div class="deeper"> block, nesting-aware."""
-    html = path.read_text(encoding="utf8")
+def deeper_block_htmls(html):
+    """The raw HTML of each <div class="deeper"> block, nesting-aware."""
     out = []
     for m in re.finditer(r'<div class="deeper">', html):
         depth, i = 0, m.start()
@@ -149,6 +148,25 @@ def deeper_blocks(path):
                 out.append(html[m.start():m.start() + tm.end()])
                 break
     return out
+
+
+def deeper_blocks(path):
+    """Yield the raw HTML of each <div class="deeper"> block, nesting-aware."""
+    return deeper_block_htmls(path.read_text(encoding="utf8"))
+
+
+def rendered_sources(files):
+    """{path: source HTML with every TeX block pre-rendered}, one node call.
+
+    The Tier-1/3 lints read the math the reader sees, not the TeX source:
+    a converted line's numbers and units must satisfy the same rules as the
+    entity soup it replaced."""
+    raws = {f: f.read_text(encoding="utf8") for f in files}
+    blocks = []
+    for html in raws.values():
+        blocks.extend(build.collect_katex(html))
+    rendered = build.render_katex(blocks)
+    return {f: build.substitute_katex(html, rendered) for f, html in raws.items()}
 
 
 def lint_html(fragment, label):
@@ -170,8 +188,8 @@ def lint_html(fragment, label):
 def tier1():
     files = sorted((checklib.SRC / "text").glob("*.html"))
     n = 0
-    for f in files:
-        for block in deeper_blocks(f):
+    for f, html in rendered_sources(files).items():
+        for block in deeper_block_htmls(html):
             for e in lint_html(block, f"{f.name}"):
                 R.err(e)
                 n += 1
@@ -254,6 +272,32 @@ def _t3_accounted(line, prev):
 
 _T3_FLIP_RE = re.compile(
     r"(?<!\w)(flip|flips|flipped|flipping|reciprocal)(?!\w)")
+
+_T3_SINCE_RE = re.compile(r"(?<!\w)(since|because)(?!\w)")
+_T3_PAIR_OP_RE = re.compile(r"×(?!\s*10\^)|/")
+
+
+def _t3_computation(line):
+    """The line minus a trailing since/because justification.
+
+    A justification restates units to explain; it does not spend them.
+    Tier 3 already accepts "since 1 km = 1000 m" as accounting, so this
+    gate must not punish the same words by counting them as spends."""
+    m = _T3_SINCE_RE.search(line)
+    return line[:m.start()] if m else line
+
+
+def _t3_paired(line):
+    """Units the reader can SEE cancel: named on both sides of a written
+    division or multiplication ("(m/s)^2 / (m/s)^2", "G(kg^-1) x M(kg)").
+
+    A fully written-out A/B shows the combination the way Tier 3's "/", "x"
+    and "1 X" accounting shows the work; only a unit that vanishes with no
+    visible counterpart is a silent cancellation."""
+    paired = set()
+    for m in _T3_PAIR_OP_RE.finditer(line):
+        paired |= _t3_words(line[:m.start()]) & _t3_words(line[m.end():])
+    return paired
 
 
 def _t3_divisor_quotients(line):
@@ -493,6 +537,10 @@ def tier3c_block(html, label):
     was cancelled on that line (multiplied and divided): the line must
     say so (cancel/flip/strike wording, "pure number"/"dimensionless").
     A unit that merely passes through (nonzero net) needs nothing.
+    Two things are not cancellations: units restated in a since/because
+    justification (they explain, they do not spend), and units visibly
+    paired across a written division or multiplication (the reader can see
+    kg over kg; only a vanishing with no visible counterpart is silent).
     """
     errors = []
     for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
@@ -500,8 +548,9 @@ def tier3c_block(html, label):
             line = re.sub(r"\s+", " ", plain(raw)).strip()
             if not re.search(r"\d", line):
                 continue
-            net = _t3_net(line)
+            net = _t3_net(_t3_computation(line))
             cancelled = sorted(u for u, v in net.items() if v == 0)
+            cancelled = [u for u in cancelled if u not in _t3_paired(line)]
             if cancelled and not _T3_NAMED_RE.search(line):
                 errors.append(
                     f"{label}: cancelled unit(s) {cancelled} with no "
@@ -518,7 +567,7 @@ def tier3_block(html, label):
     """
     errors = []
     declared = set()
-    for sm in re.finditer(r"<b>Setup:</b>(.*?)<b>Work:</b>", html, re.S):
+    for sm in re.finditer(r"<b[^>]*>Setup:</b>(.*?)<b[^>]*>Work:</b>", html, re.S):
         declared |= _t3_words(plain(sm.group(1)))
     for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
         prev = ""
@@ -540,8 +589,8 @@ def tier3_block(html, label):
 
 def tier3():
     n = 0
-    for f in sorted((checklib.SRC / "text").glob("*.html")):
-        for block in deeper_blocks(f):
+    for f, html in rendered_sources(sorted((checklib.SRC / "text").glob("*.html"))).items():
+        for block in deeper_block_htmls(html):
             for e in tier3_block(block, f"{f.name}"):
                 R.err(e)
                 n += 1
@@ -551,7 +600,14 @@ def tier3():
             for e in tier3c_block(block, f"{f.name}"):
                 R.err(e)
                 n += 1
-    return n
+    # Strike-through completeness (check_strikes.py) rides the same
+    # fail-the-build path: the TeX in each Work source line must strike
+    # every shared unit on both sides of its fractions. It lives here,
+    # with the other conversion-accounting gates, because a cancelled unit
+    # with no shown strike is Tier 3's blind spot: the words ("cancels")
+    # say something vanished, but only the strikes show what went where.
+    import check_strikes
+    return n + check_strikes.tier_strikes(R)
 
 
 # ---------------------------------------------------------------- Tier 2

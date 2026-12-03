@@ -113,6 +113,14 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("110-light.html"), "<p>", "<p>An opening (parenthesis never closed. ", 1)
         self.fails("check_book.py", "unbalanced parentheses")
 
+    def test_inline_example_heading(self):
+        self.sb.edit(self.t("110-light.html"), '.<br><b class="hd-ex">Example 1:', '. <b class="hd-ex">Example 1:')
+        self.fails("check_book.py", "shares its line")
+
+    def test_example_numbering_gap(self):
+        self.sb.edit(self.t("110-light.html"), '<b class="hd-ex">Example 2:', '<b class="hd-ex">Example 3:')
+        self.fails("check_book.py", "out of sequence")
+
     # ---- images
     def test_image_without_alt_text(self):
         p = self.sb.text / "110-light.html"
@@ -306,6 +314,11 @@ class RenderedPdfChecks(CheckTests):
         self.sb.edit("source/build.py", 'f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else ""', '""')
         self.build()
         self.fails("check_pdf.py", "folio")
+
+    def test_orphaned_example_heading(self):
+        self.sb.edit("source/style.css", ".deeper b.hd-ex { display: block; break-after: avoid; }", "")
+        self.build()
+        self.fails("check_pdf.py", "orphaned")
 
     def test_index_prints_wrong_page_numbers(self):
         self.sb.edit("source/style.css", "/* index */", '/* index */\n.ix .pgref::after { content: "7"; }')

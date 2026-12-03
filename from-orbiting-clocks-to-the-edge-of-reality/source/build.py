@@ -29,8 +29,10 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -93,6 +95,100 @@ def resolve_part(path, text, numbers, letters):
 
 def link(href, inner):
     return f'<a href="#{href}">{inner}</a>'
+
+
+# ----------------------------------------------------------------------- KaTeX
+# Authoring convention: math lives in <script type="tex" data-id="..."> blocks
+# (data-display="true" for display math, inline otherwise) and is pre-rendered
+# to static KaTeX HTML at build time. No <script> tag may reach book.html.
+KATEX_DIR = SRC / "katex"
+KATEX_RENDER = KATEX_DIR / "render.js"
+KATEX_CSS = KATEX_DIR / "katex.min.css"
+KATEX_CACHE = SRC / ".katex-cache.json"   # generated; git-ignored
+TEX_RE = re.compile(
+    r'<script\s+type="tex"\s+data-id="([^"]+)"'
+    r'(?:\s+data-display="(true|false)")?[^>]*>(.*?)</script\s*>', re.S)
+
+
+def find_node():
+    """A node binary, or die loudly: without it no TeX can be rendered."""
+    found = shutil.which("node") or shutil.which("nodejs")
+    if not found:
+        fallback = Path.home() / ".local" / "bin" / "node"
+        if fallback.exists():
+            found = str(fallback)
+    if not found:
+        die("node is required to pre-render TeX (source/katex/); install node >= 18")
+    return found
+
+
+def collect_katex(text):
+    """All TeX blocks in the assembled text, as [{id, tex, display}]."""
+    blocks, seen = [], set()
+    for m in TEX_RE.finditer(text):
+        bid, display, tex = m.group(1), m.group(2) == "true", m.group(3).strip()
+        if bid in seen:
+            die(f"duplicate TeX block id {bid!r}")
+        seen.add(bid)
+        if not tex:
+            die(f"TeX block {bid!r} is empty")
+        blocks.append({"id": bid, "tex": tex, "display": display})
+    return blocks
+
+
+def render_katex(blocks):
+    """Pre-render TeX blocks via source/katex/render.js (cached by content hash).
+
+    Fails loudly when node/katex is missing or any block does not render."""
+    if not blocks:
+        return {}
+    if not (KATEX_DIR / "node_modules" / "katex" / "package.json").exists():
+        die("KaTeX is not installed (source/katex/node_modules is missing); run "
+            "`npm install` in source/katex to vend it, then rebuild")
+    with tempfile.TemporaryDirectory(prefix="katex-") as tmp:
+        bp, op = Path(tmp) / "blocks.json", Path(tmp) / "out.json"
+        bp.write_text(json.dumps(blocks), encoding="utf8")
+        try:
+            proc = subprocess.run([find_node(), str(KATEX_RENDER), str(bp), str(op), str(KATEX_CACHE)],
+                                  capture_output=True, text=True)
+        except OSError as e:
+            die(f"could not run node to pre-render TeX: {e}")
+        if proc.returncode != 0:
+            die(f"TeX pre-render failed:\n{proc.stderr.strip() or proc.stdout.strip() or proc}")
+        try:
+            return json.loads(op.read_text(encoding="utf8"))
+        except (OSError, ValueError) as e:
+            die(f"TeX pre-render produced no usable output: {e}")
+
+
+def substitute_katex(text, rendered):
+    """Replace every <script type="tex"> block with its rendered KaTeX HTML."""
+    def swap(m):
+        bid = m.group(1)
+        if bid not in rendered:
+            die(f"TeX block {bid!r} was not rendered")
+        return rendered[bid]
+
+    text = TEX_RE.sub(swap, text)
+    if re.search(r"<script\b", text, flags=re.I):
+        die("a <script> tag survived TeX substitution; no scripts may reach book.html")
+    return text
+
+
+def katex_css():
+    """Vendored katex.min.css (font URLs rewritten to fonts/katex/) plus the
+    strike-through rule for cancelled units, plus hiding the semantic MathML
+    copy from the print pipeline.
+
+    KaTeX ships two copies: the visual HTML one and a semantic MathML one
+    (with the raw TeX in <annotation>) that browsers hide with clip rules
+    WeasyPrint does not support. Un-hidden, the print renderer dumps all
+    three copies as overlapping text, so book.html hides the MathML copy:
+    the visual copy is what prints, and the MathML copy is what the checks
+    read back in checklib.plain()."""
+    css = KATEX_CSS.read_text(encoding="utf8")
+    return (css + "\n.kcancel{text-decoration:line-through;text-decoration-color:#c02727}\n"
+            + ".katex .katex-mathml{display:none;}\n")
 
 
 def toc_rows(files, numbers, letters, parts):
@@ -234,7 +330,14 @@ def index_matches(text, pattern):
     out, skip = [], 0
     for i, tok in enumerate(re.split(r"(<[^>]+>|\{\{[^}]*\}\})", text)):
         if tok.startswith("<"):
-            if re.match(r"<(script|style)\b", tok, flags=re.I):
+            # TeX source blocks are never indexed: they are substituted away
+            # after the index plan is made, so only the rendered math (and
+            # never the raw \commands) could ever be visible here.
+            if re.match(r"<script\b[^>]*\btype=\"tex\"", tok, flags=re.I):
+                skip += 1
+            elif re.match(r"</script\b", tok, flags=re.I):
+                skip = max(0, skip - 1)
+            elif re.match(r"<(script|style)\b", tok, flags=re.I):
                 skip += 1
             elif re.match(r"</(script|style)\b", tok, flags=re.I):
                 skip = max(0, skip - 1)
@@ -345,7 +448,7 @@ def assemble(body_start=None):
     text = text.replace("{{TOC}}", toc_rows(files, numbers, letters, parts))
     text = text.replace("{{LOF}}", lof_rows(parts))
     text = text.replace("{{INDEX}}", index_html(plan))
-    css = (SRC / "style.css").read_text(encoding="utf8")
+    css = (SRC / "style.css").read_text(encoding="utf8") + "\n" + katex_css()
     # the body's page numbers restart at 1 on its first physical page (found by a first pass)
     css = css.replace("/*BODYSTART*/", f"@page :nth({body_start}) {{ counter-reset: page 1; }}" if body_start else "")
     text = text.replace("{{STYLE}}", css)
@@ -368,6 +471,9 @@ def assemble(body_start=None):
     text = re.sub(r"\{\{ref:([a-z0-9-]+)\}\}", ref, text)
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     text, _order = process_citations(text, lock)
+    # TeX renders last: index anchors and citations never land inside a
+    # TeX source block, and no <script> tag survives into book.html.
+    text = substitute_katex(text, render_katex(collect_katex(text)))
     left = re.findall(r"\{\{[^}]*\}\}", text)
     if left:
         die(f"unresolved placeholders: {sorted(set(left))}")

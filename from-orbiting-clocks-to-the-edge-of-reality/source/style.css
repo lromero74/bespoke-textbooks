@@ -62,6 +62,17 @@ li { margin: 4pt 0; }
 .quick { background: #f5f3ff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 10px 12px; margin: 12px 0; page-break-inside: avoid; }
 .deeper { background: #fefce8; border: 1px solid #facc15; border-left: 4px solid #a16207; border-radius: 6px; padding: 10px 12px; margin: 10px 0; box-decoration-break: clone; orphans: 3; widows: 3; }
 .deeper b.t { color: #854d0e; }
+/* Box sub-headings that share their line with content (Setup, Try it) get a
+   best-effort keep: inline-block preserves the flow, though the engine may
+   still break after them in tight spots (the PDF orphan gate reports those).
+   Standalone headings (Example, Work) use b.hd-ex below. */
+.deeper b.t, .deeper b.hd { display: inline-block; break-after: avoid; }
+/* Example and Work headings always stand alone on their line (the worked
+   steps live in the div that follows), so they get the keep rule in
+   block-level form: break-after:avoid is only honored on blocks, and the
+   inline-block variant demonstrably failed to move real orphans. Setup and
+   Try-it share their line with content and stay inline-block best-effort. */
+.deeper b.hd-ex { display: block; break-after: avoid; }
 .worked { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
 .quick b.t { color: #6d28d9; }
 .figure { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 12px 0; page-break-inside: avoid; }

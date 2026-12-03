@@ -81,8 +81,8 @@ def main():
         name, emb = cols[0], cols[-5] if len(cols) >= 5 else "?"
         if "yes" not in ln.split()[-6:-3] and emb != "yes":
             R.err(f"font not embedded: {name}")
-        if "DejaVu" not in name:
-            R.err(f"unexpected font {name}: only the bundled DejaVu fonts may be used (layout must not depend on the machine)")
+        if "DejaVu" not in name and "KaTeX" not in name:
+            R.err(f"unexpected font {name}: only the bundled DejaVu and vendored KaTeX fonts may be used (layout must not depend on the machine)")
 
     # ------------------------------------------------------------- parts and page positions
     heads = {}      # key -> (title, physical page)
@@ -279,6 +279,23 @@ def main():
                 word = words[slug][term]              # the word the anchor wraps; table cells can scramble longer phrases
                 if not re.search(r"(?<![A-Za-z0-9])" + re.escape(word) + r"(?![A-Za-z0-9])", re.sub(r"-\n", "-", flat[phys - 1])):
                     R.err(f"index: '{term}' is listed on page {fol}, but its word '{word}' does not occur there")
+
+    # ------------------------------------------------- no orphaned box headings
+    # A box sub-heading (Example / Try it / Setup / Work) may never be the
+    # last line on a page: the CSS keep rules (style.css, b.hd / b.hd-ex)
+    # should have moved it, so a hit here means the engine could not comply
+    # and a human must reword or split the box. Never fix by hand-breaking
+    # the content; fix the keep rules or the prose.
+    for i, pg in enumerate(layout):
+        lines = [ln.strip() for ln in pg.splitlines() if ln.strip()]
+        # skip running heads: folio + title line sit above the body text
+        body = [ln for ln in lines if not re.fullmatch(r"\d+|From Orbiting Clocks to the Edge of Reality", ln)]
+        # An Example heading owns its whole line, so as the last line it
+        # always strands its content; Setup/Work/Try-it share their line
+        # with content, so only the bare heading (nothing after the colon)
+        # counts as orphaned.
+        if body and re.match(r"Example \d+:|(?:Try it:|Setup:|Work:)\s*$", body[-1]):
+            R.err(f"page {i + 1}: box heading orphaned at the bottom: {body[-1][:80]!r}")
 
     for readme in (HERE / "README.md", HERE.parent / "README.md"):
         for m in re.finditer(r"(\d+) pages", readme.read_text(encoding="utf8")):

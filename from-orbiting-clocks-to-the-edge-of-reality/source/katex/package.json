@@ -1,0 +1,9 @@
+{
+  "name": "book-katex",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned KaTeX used by source/build.py to pre-render <script type=tex> blocks to static HTML.",
+  "dependencies": {
+    "katex": "0.19.1"
+  }
+}

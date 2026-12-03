@@ -37,14 +37,136 @@ def body_of(book_html):
     return book_html.split("<body>", 1)[1]
 
 
+_TAG_RE = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9]*)\b[^>]*?(/?)>", re.S)
+
+
+def _drop_spans(fragment, cls):
+    """Remove every <span ... class="... cls ...">...</span>, nesting-aware."""
+    open_re = re.compile(r"<span\b[^>]*\b" + cls + r"\b[^>]*>", re.S)
+    out, pos = [], 0
+    while True:
+        m = open_re.search(fragment, pos)
+        if not m:
+            out.append(fragment[pos:])
+            break
+        out.append(fragment[pos:m.start()])
+        depth, i = 1, m.end()
+        while depth:
+            n = _TAG_RE.search(fragment, i)
+            if not n:
+                raise ValueError(f"unclosed <span> for class {cls}")
+            if n.group(2).lower() == "span":
+                if n.group(1):
+                    depth -= 1
+                elif not n.group(3):
+                    depth += 1
+            i = n.end()
+        pos = i
+    return "".join(out)
+
+
+def _balanced_inner(s, i):
+    """Inner HTML and end index of the element whose open tag starts at i."""
+    m = _TAG_RE.match(s, i)
+    if not m or m.group(1) or m.group(3):
+        raise ValueError("not an open tag")
+    tag, depth, j, start = m.group(2).lower(), 1, m.end(), m.end()
+    while depth:
+        n = _TAG_RE.search(s, j)
+        if not n:
+            raise ValueError(f"unclosed <{tag}>")
+        if n.group(2).lower() == tag:
+            if n.group(1):
+                depth -= 1
+            elif not n.group(3):
+                depth += 1
+        j = n.end()
+    return s[start:n.start()], j
+
+
+_MATHML_OPEN = re.compile(r"<(msup|msub|msqrt|mfrac|annotation)\b[^>]*>", re.S)
+_SUP1 = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
+
+
+def _sup_mark(exp):
+    """Superscript exponent in plain text: a single digit stays one character
+    (mirroring &sup2;/&sup3; -> ²/³), anything longer takes the ^(...) form
+    (mirroring the <sup> rule)."""
+    e = exp.strip()
+    if len(e) == 1 and e in "0123456789−":
+        return e.translate(_SUP1)
+    return "^(" + e + ")"
+
+
+def _mathml_to_text(s):
+    """KaTeX MathML copy -> the plain-text surface the checks regex.
+
+    Only the semantic (MathML) copy is converted; the presentational
+    katex-html copy is aria-hidden duplication and is dropped by the caller.
+    msup/msub mirror the <sup>/<sub> rules, mfrac reads as a spaced slash,
+    msqrt as √(...), and <annotation> (raw TeX source) is dropped so
+    backslash commands never leak into check text."""
+    out, pos = [], 0
+    while True:
+        m = _MATHML_OPEN.search(s, pos)
+        if not m:
+            out.append(s[pos:])
+            break
+        out.append(s[pos:m.start()])
+        kind = m.group(1)
+        inner, pos = _balanced_inner(s, m.start())
+        if kind == "annotation":
+            continue
+        if kind == "msqrt":
+            out.append("√(" + _mathml_to_text(inner) + ")")
+            continue
+        # msup / msub / mfrac hold exactly two child elements (KaTeX emits no
+        # whitespace between them): convert each child, then join.
+        kids = []
+        j = 0
+        while True:
+            t = _TAG_RE.search(inner, j)
+            if not t:
+                break
+            if t.group(1) or t.group(3):
+                j = t.end()
+                continue
+            kid, j = _balanced_inner(inner, t.start())
+            kids.append(_mathml_to_text(kid))
+        kids = [k for k in kids if k.strip()]
+        if kind == "msup" and len(kids) == 2:
+            out.append(kids[0] + _sup_mark(kids[1]))
+        elif kind == "msub" and len(kids) == 2:
+            out.append(kids[0] + "_(" + kids[1] + ")")
+        elif kind == "mfrac" and len(kids) == 2:
+            out.append(kids[0] + " / " + kids[1])
+        else:
+            out.append(_mathml_to_text(inner))
+    return "".join(out)
+
+
 def plain(fragment):
-    """Readable text of an HTML fragment: <sup>8</sup> -> ^(8), minus sign normalised, entities decoded."""
-    s = re.sub(r"<sup>(.*?)</sup>", r"^(\1)", fragment)
+    """Readable text of an HTML fragment: <sup>8</sup> -> ^(8), minus sign normalised, entities decoded.
+
+    KaTeX output maps back onto the same surface: the aria-hidden katex-html
+    copy is dropped (it duplicates the semantic copy), the MathML copy reads
+    msup/single-digit -> ²/³ (as &sup2;/&sup3; decode), msup/longer -> ^(x),
+    msub -> _(x), mfrac -> spaced slash, msqrt -> √(...), and × is spaced as
+    in the authored entity text. The checks' regexes then read converted
+    lines exactly as they read the old <sup>/entity soup."""
+    s = _drop_spans(fragment, "katex-html")
+    s = _mathml_to_text(s)
+    s = re.sub(r"<sup>(.*?)</sup>", r"^(\1)", s)
     s = re.sub(r"<sub>(.*?)</sub>", r"_(\1)", s)
     s = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>|</h\d>|</table>", "\n", s)
     s = re.sub(r"<[^>]+>", "", s)
     s = html.unescape(s)
-    return s.replace("−", "-").replace(" ", " ")
+    s = s.replace("\u2212", "-")
+    s = s.replace("\u22c5", "\u00b7")  # KaTeX \cdot reads as the book's middot
+    for _thin in ("\u00a0", "\u2009", "\u200a", "\u202f"):
+        s = s.replace(_thin, " ")
+    s = re.sub(r"\s*\u00d7\s*", " \u00d7 ", s)
+    return s
 
 
 def pdf_pages(pdf, layout=False):
