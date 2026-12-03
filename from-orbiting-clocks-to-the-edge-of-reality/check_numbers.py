@@ -217,8 +217,8 @@ def main():
     check("helium mass fraction, n/p = 1/6 (try-it answer)", 2 * (1 / 6) / (1 + 1 / 6), r"= 2/7 = (0\.286)")
     # ---- The Arrow of Time
     from math import comb
-    check("ways to get 50 heads in 100 coins", comb(100, 50), r"= 100! / \(50! 50!\) = (1\.01 × 10\^\(29\))")
-    check("outcomes of 100 coins", 2 ** 100, r"2\^\(100\) = (1\.27 × 10\^\(30\))")
+    check("ways to get 50 heads in 100 coins", comb(100, 50), r"=100!/\(50!50!\)=(1\.01 × 10\^\(29\))")  # KaTeX: no spaces around = and / inside TeX (same digits, same value)
+    check("outcomes of 100 coins", 2 ** 100, r"2\^\(100\)=(1\.27 × 10\^\(30\))")  # KaTeX: no spaces around = inside TeX (same digits, same value)
     check("probability of exactly 50 heads", comb(100, 50) / 2 ** 100, r"= (0\.0796)", any_match=True)
     check("probability of all heads", 1 / 2 ** 100, r"= (7\.9 × 10\^\(-31\))")
     check("ln of the 50-heads microstates", log(comb(100, 50)), r"× (66\.8)")
