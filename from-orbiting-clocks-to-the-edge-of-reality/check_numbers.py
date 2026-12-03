@@ -151,7 +151,7 @@ def main():
     check("proton rest energy (MeV), from the printed 1.50e-10 J", 1.50e-10 / 1.60e-13, r"you get (938) MeV", unit=1)
     # ---- Chapter 16: precision
     check("one part in 1e12 of the Earth-Moon distance (mm)", 1e-12 * 384400e6, r"= (0\.38) mm")
-    check("one part in 1e12 of Earth's diameter (um)", 1e-12 * 12742e9, r"= (12\.7) µm")
+    check("one part in 1e12 of Earth's diameter (um)", 1e-12 * 12742e9, r"= (12\.7) μm")  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     check("one part in 1e12 of 1.5e11 m (cm)", 1.5e11 * 1e-12 * 100, r"is (15) centimeters", unit=1)
     # ---- Keeping Time (height corrections)
     g, day_s = 9.81, 86400.0

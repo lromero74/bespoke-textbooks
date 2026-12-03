@@ -371,7 +371,7 @@ def main():
     check("Earth 1e-12 km", [("km", "12,742", "m"), ("scale", "1e-12", "e")], ("1.2742", "sf"),
           "mult", r"= (1\.2742 × 10\^\(-8\)) km", 1e-12 * 12742e3 / 1000)
     check("Earth um", [("m", "1.2742e-5", "m"), ("um", "1e6", "x")], ("12.7", "sf"), "mult",
-          r"= (12\.7) µm", 1.2742e-5 * 1e6)
+          r"= (12\.7) μm", 1.2742e-5 * 1e6)  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     check("Sun 1e-12 try-it", [("m", "1.5", "m"), ("scale", "1e-12", "e")], ("15", "sf"), "mult",
           r"is (15) centimeters", 1.5e11 * 1e-12 * 100)
 

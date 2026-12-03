@@ -867,7 +867,7 @@ def main():
     check_unit("Earth diameter 1e-12 m", 1e-12 * 12742e3 * ureg.meter, "meter",
                r"= (1\.2742 × 10\^\(-5\)) m")
     check_unit("Earth diameter 1e-12 um", 1e-12 * 12742e3 * ureg.meter, "micrometer",
-               r"= (12\.7) µm")
+               r"= (12\.7) μm")  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
 
     R.finish("every Work line carries units and every unit checks dimensionally")
 
