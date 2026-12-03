@@ -26,6 +26,7 @@ setup:
 	python3 -m venv $(VENV)
 	$(VENV)/bin/pip install --upgrade pip
 	$(VENV)/bin/pip install -r requirements.txt
+	npm ci --prefix $(BOOK)/source/katex
 	@command -v pdftotext >/dev/null || echo "WARNING: pdftotext not found (install poppler)"
 
 pdf:

@@ -6,6 +6,10 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.1.2] - 2026-12-03  (From Orbiting Clocks to the Edge of Reality; PATCH: CI installs the KaTeX renderer)
+- The v14.1.1 tag's CI build failed in `make check`: KaTeX's `node_modules` is git-ignored, and CI never installed it. The workflow now pins Node 22 and runs `npm ci` (lockfile) before the checks; `make setup` does the same for fresh clones. No book content changed.
+- Book now 30 chapters, 243 pages, 6 appendices, 38 boxes, 33 line diagrams, 81 photographs, 118 cited sources.
+
 ## [14.1.1] - 2026-12-03  (From Orbiting Clocks to the Edge of Reality; PATCH: production KaTeX math)
 - Every formula in the book now renders as real KaTeX instead of entity soup: all equation divs and Work, Setup, Try-it and box-prose lines in all 30 Going Deeper boxes, all chapter body prose, the formula/unit/notation appendices, the glossary, and the answer key. No numbers, units, results, or physics changed anywhere.
 - Units cancel with visible red strike-throughs in print (strike-through gate fails the build on any shared unit struck on only one side of a fraction); Example, Work, primer, warn and analogy headings can no longer orphan at page bottoms (CSS keep rules plus a PDF orphan detector); three meta-test fixtures re-pinned from entity soup to the TeX source they inject into.

@@ -25,6 +25,15 @@ jobs:
       - name: Install pinned Python dependencies
         run: pip install -r requirements.txt
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: from-orbiting-clocks-to-the-edge-of-reality/source/katex/package-lock.json
+
+      - name: Install pinned KaTeX renderer (pre-rendered at build time; node_modules is git-ignored)
+        run: npm ci --prefix from-orbiting-clocks-to-the-edge-of-reality/source/katex
+
       - name: Source checks and numbers audit
         run: make check
 
