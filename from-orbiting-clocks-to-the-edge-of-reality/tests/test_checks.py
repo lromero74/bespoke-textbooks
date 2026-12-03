@@ -284,7 +284,12 @@ class SourceChecks(CheckTests):
 
     # ---- units: Tier 3, conversion accounting
     def test_unexplained_unit_conversion(self):
-        self.sb.edit(self.t("180-escape.html"), " (&divide; 1000, since 1 km = 1000 m)", "")
+        # The 1 km = 1000 m identity lives in each example's Setup (rewritten
+        # boxes show the conversion as a step instead of narrating it); the
+        # block shares Setup declarations, so BOTH copies must go before the
+        # km in the answers spends unexplained.
+        self.sb.edit(self.t("180-escape.html"), "<br>&nbsp;&nbsp;<script type=\"tex\" data-id=\"esc-earth-r2\">1\\,\\mathrm{km} = 1000\\,\\mathrm{m}</script>.", "")
+        self.sb.edit(self.t("180-escape.html"), "<br>&nbsp;&nbsp;<script type=\"tex\" data-id=\"esc-moon-r2\">1\\,\\mathrm{km} = 1000\\,\\mathrm{m}</script>.", "")
         self.fails("check_units.py", "spends new unit(s) ['km'] with no accounting")
 
     # ---- units: Tier 3b, flip the divisor
