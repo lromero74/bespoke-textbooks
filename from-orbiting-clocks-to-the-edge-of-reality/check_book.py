@@ -305,6 +305,36 @@ def check_citations(files, numbers, letters, raw):
 
 
 # ------------------------------------------------------------------------------------ text
+def check_deeper_layout(raw):
+    """Example and Try-it headings in Going Deeper boxes must start their own line.
+
+    A heading that shares its line with the preceding sentence (...frequency.
+    Example 1: ...) is an error; write ...frequency.<br>Example 1: ... so the
+    reader can scan the examples. Operates on raw source (headings are literal
+    HTML outside any TeX block), split the way a reader sees it: one line per
+    <br>. Also guards Example numbering: 1, 2, ... in order, no gaps or
+    repeats. Mirrors check_units.deeper_block_htmls; kept local so this module
+    never imports check_units."""
+    for f, text in raw.items():
+        for m in re.finditer(r'<div class="deeper">', text):
+            depth, start = 0, m.start()
+            for tm in re.finditer(r"</?div\b[^>]*>", text[m.start():]):
+                depth += -1 if tm.group(0).startswith("</") else 1
+                if depth == 0:
+                    end = m.start() + tm.end()
+                    break
+            else:
+                continue
+            block = plain(text[start:end])
+            for line in block.splitlines():
+                hm = re.search(r"[.?!] (Example \d+:|Try it:)", line)
+                if hm:
+                    R.err(f"{f.name}: {hm.group(1)!r} shares its line with prose, start it on a new line: ...{line.strip()[:90]!r}")
+            nums = re.findall(r"(?:^|\n)\s*Example (\d+):", block)
+            if nums != [str(i) for i in range(1, len(nums) + 1)]:
+                R.err(f"{f.name}: Example numbering out of sequence: {nums}")
+
+
 def prose_nodes(full):
     body = checklib.body_of(full)
     body = re.sub(r'<p class="ref".*?</p>', "", body, flags=re.S)  # bibliography formatting is generated
@@ -408,6 +438,7 @@ def main():
     check_images(full)
     check_citations(files, numbers, letters, raw)
     check_text(full, raw)
+    check_deeper_layout(raw)
     check_index(files, numbers, letters, raw, full)
     check_counts(full, numbers)
     check_changelog()
