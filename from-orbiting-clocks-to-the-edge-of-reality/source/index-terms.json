@@ -444,7 +444,7 @@
   },
   {
    "term": "Mass–energy equivalence",
-   "match": "E\\s*=\\s*mc|mass.{0,3}energy"
+   "match": "E\\s*=\\s*mc|mass.{0,3}energy|mass itself is an entry|matter made from motion|strong-force energy"
   },
   {
    "term": "Maxwell, James Clerk",
@@ -670,7 +670,7 @@
   },
   {
    "term": "Second, definition of",
-   "match": "9,192,631,770"
+   "match": "9,192,631,770|official second|cycles of cesium radiation|cesium-133 atom"
   },
   {
    "term": "Semiconductor",
