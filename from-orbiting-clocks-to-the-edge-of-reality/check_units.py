@@ -89,7 +89,7 @@ UNIT_RES = [re.compile(p) for p in (
     r"(?<![\w])u(?![\w/])", r"farads?", r"coulombs?", r"volts?", r"newtons?", r"amperes?", r"watts?",
     r"F/m", r"N/A",
     r"%", r"pure number", r"dimensionless", r"1/s", r"/s", r"s/m",
-    r"\bnm\b", r"µ[ms]",
+    r"\bnm\b", r"[µμ][ms]",  # μ is U+03BC: KaTeX \mu renders it (U+00B5 has no KaTeX metrics)
     r"(?<=\d)c(?![\w])", r"c\^\(", r"c[²³]", r"\bc\b",
 )]
 # Degree-marked angle lines are NOT auto-passing; the Bell E values are
@@ -113,7 +113,7 @@ ALLOW = [(re.compile(p), why) for p, why in (
     (r"\(2/7\) / \(8/7\)", "count ratio, dimensionless"),
     (r"T = 6\.16 × 10\^\(-8\) ×", "mass-ratio scaling of the 6.16e-8 K result, per box note"),
     (r"= 6\.16 × 10\^\(-8\) × 1\.99", "mass-ratio scaling of the 6.16e-8 K result, per box note"),
-    (r"ΔU = GM\(1/R", "symbolic definition, no numbers computed"),
+    (r"ΔU=GM\(1/R", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX)"),
     (r"v = √\(2GM/r\)", "symbolic definition, no numbers computed"),
     (r"Δp ≥ ℏ/\(2Δx\)", "symbolic definition, no numbers computed"),
     (r"≈ 1\.1 × 10", "rounded restatement of the dimensionless result above"),

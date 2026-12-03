@@ -92,11 +92,11 @@ def main():
     # ---- Chapter 8: GPS
     v = 3870.0
     check("GPS special-relativity fraction", v ** 2 / (2 * c ** 2), r"= (8\.3 × 10\^\(-11\))")
-    check("GPS special-relativity us/day", v ** 2 / (2 * c ** 2) * day * 1e6, r"= (7\.2) µs slow")
+    check("GPS special-relativity us/day", v ** 2 / (2 * c ** 2) * day * 1e6, r"= (7\.2) μs slow")  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     dU = 3.99e14 * (1 / 6.37e6 - 1 / 2.66e7)
     check("GPS potential difference", dU, r"= (4\.76 × 10\^\(7\)) J/kg")
     check("GPS general-relativity fraction", dU / c ** 2, r"= (5\.3 × 10\^\(-10\))")
-    check("GPS general-relativity us/day (from the unrounded potential)", dU / c ** 2 * day * 1e6, r"= (45\.7) µs fast")
+    check("GPS general-relativity us/day (from the unrounded potential)", dU / c ** 2 * day * 1e6, r"= (45\.7) μs fast")  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     check("GPS net us/day", 45.7 - 7.2, r"= \+(38\.5) microseconds")
     check("ISS speed slowdown us/day", 7660 ** 2 / (2 * c ** 2) * day * 1e6, r"or (28\.2) µs")
     check("drift in km per day", 38e-6 * 299792.458, r"roughly (\d+) km", unit=1)

@@ -196,13 +196,13 @@ def main():
     check("GPS fraction", [("v", "3,870", "m"), ("c", "3.00", "m")], ("8.3", "sf"), "mult",
           r"= (8\.3 × 10\^\(-11\))", 3870.0 ** 2 / (2 * c ** 2))
     check("GPS us/day", [("v", "3,870", "m"), ("c", "3.00", "m"), ("day", "86,400", "x")],
-          ("7.2", "sf"), "mult", r"= (7\.2) µs slow", 3870.0 ** 2 / (2 * c ** 2) * day * 1e6)
+          ("7.2", "sf"), "mult", r"= (7\.2) μs slow", 3870.0 ** 2 / (2 * c ** 2) * day * 1e6)  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
     check("GPS dU", [("GM,R,r", "3.99,6.37,2.66", "m")], ("4.76", "sf"), "mult",
           r"= (4\.76 × 10\^\(7\)) J/kg", 3.99e14 * (1 / 6.37e6 - 1 / 2.66e7))
     check("GPS GR fraction", [("dU", "4.76", "m"), ("c", "3.00", "m")], ("5.3", "sf"), "mult",
           r"= (5\.3 × 10\^\(-10\))", 4.76e7 / c ** 2)
     check("GPS net/day", [("dU", "4.76", "m"), ("c", "3.00", "m"), ("day", "86,400", "x")],
-          ("45.7", "sf"), "mult", r"= (45\.7) µs fast", 4.76e7 / c ** 2 * day * 1e6)
+          ("45.7", "sf"), "mult", r"= (45\.7) μs fast", 4.76e7 / c ** 2 * day * 1e6)  # μ is U+03BC: KaTeX \mu (U+00B5 has no KaTeX metrics, fell back to a system font)
 
     # ---- 175-keeping-time (g and c restated)
     check("1km fraction", [("g", "9.81", "m"), ("h", "1,000", "s"), ("c", "3.00", "m")],
