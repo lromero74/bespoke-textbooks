@@ -6,6 +6,11 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.1.0] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; MINOR: formulas-and-units appendix)
+- New Appendix: Formulas and Units — every worked equation by name, form and job; every unit spent in the Work lines by symbol, name and components; every constant as printed. A dedicated lookup spot for the dimensional-analysis method the boxes now show step by step.
+- New Tier 3b units check: dividing by a parenthesized quotient must show the flip (multiply by the reciprocal) — J/(J/s) = J x (s/J), (m/s)/(1/s) = (m/s) x s, and kin — with a meta-test that strips a flip to prove it bites. All 28 previously silent flips now shown.
+- Book now 30 chapters, 233 pages, 4 appendices, 38 boxes, 33 line diagrams, 81 photographs, 118 cited sources.
+
 ## [14.0.2] - 2026-12-02  (From Orbiting Clocks to the Edge of Reality; PATCH: dimensional-analysis walkthroughs)
 - Every Going Deeper box now names each unit it spends (farad, coulomb, volt, newton, ampere, joule, hertz, watt, electronvolt), expands it into components, and shows every cancellation step: F/m times N/A2 worked out to s2/m2, kg times (m/s)2 worked out to J, J/(J s) worked out to 1/s, and kin, for each problem and each step. No numbers or results changed.
 - The units checklist learned four real unit names it was missing (arcsecond, arcminute, parsec, centimetre); Tier 3 accounting covers the new names too.

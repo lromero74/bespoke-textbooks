@@ -252,6 +252,96 @@ def _t3_accounted(line, prev):
     return False
 
 
+_T3_FLIP_RE = re.compile(
+    r"(?<!\w)(flip|flips|flipped|flipping|reciprocal)(?!\w)")
+
+
+def _t3_divisor_quotients(line):
+    """Inner texts of parenthesized divisors of depth-0 divisions.
+
+    Only a "/" at paren-depth 0 that is immediately followed by "(" counts:
+    slashes inside groups (m/s), roots (1 / sqrt(...)), or bare symbols
+    (t = d/c) are not divisions by a displayed quotient.
+    """
+    out, n = [], len(line)
+    depth, i = 0, 0
+    while i < n:
+        c = line[i]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth = max(0, depth - 1)
+        elif c == "/" and depth == 0:
+            j = i + 1
+            while j < n and line[j] == " ":
+                j += 1
+            if j < n and line[j] == "(":
+                d, k = 0, j
+                while k < n:
+                    if line[k] == "(":
+                        d += 1
+                    elif line[k] == ")":
+                        d -= 1
+                        if d == 0:
+                            break
+                    k += 1
+                out.append(line[j + 1:k])
+                i = k
+        i += 1
+    return out
+
+
+def _t3_top_level(text, chars):
+    """True if any char in chars occurs at paren-depth 0 of text."""
+    depth = 0
+    for c in text:
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth = max(0, depth - 1)
+        elif depth == 0 and c in chars:
+            return True
+    return False
+
+
+def tier3b_block(html, label):
+    """Flag divide-by-a-quotient steps with no flip shown.
+
+    Dividing by (Y/Z) must show the flip to multiplying by Z/Y (or say
+    flip/reciprocal): "J/(J/s) = J x (s/J) = s", not just the cancelled
+    result. Sums and differences in the divisor evaluate first, so a
+    top-level + or - in the divisor exempts the line; so does a real
+    multiplication (x outside scientific notation), which makes the
+    divisor a compound, not a quotient.
+    """
+    errors = []
+    for wm in re.finditer(r'<div class="worked">(.*?)</div>', html, re.S):
+        prev = ""
+        for raw in wm.group(1).split("<br>"):
+            line = re.sub(r"\s+", " ", plain(raw)).strip()
+            if re.search(r"\d", line):
+                for inner in _t3_divisor_quotients(line):
+                    bare = re.sub(r"×\s*10\^\(-?\d+\)", "", inner)
+                    if (_t3_top_level(bare, "/")
+                            and not _t3_top_level(bare, "+-\u2212")
+                            and "×" not in bare
+                            and not _t3_accounted_flip(line, prev)):
+                        errors.append(
+                            f"{label}: worked line divides by a quotient "
+                            f"({inner[:60]}...) with no flip shown (say flip/reciprocal): "
+                            f"{line[:150]}")
+            prev = line
+    return errors
+
+
+def _t3_accounted_flip(line, prev):
+    """True if the line (or the one before it) shows the flip step."""
+    for cand in (line, prev):
+        if cand and _T3_FLIP_RE.search(cand):
+            return True
+    return False
+
+
 def tier3_block(html, label):
     """Flag worked lines that spend new units with no accounting.
 
@@ -286,6 +376,9 @@ def tier3():
     for f in sorted((checklib.SRC / "text").glob("*.html")):
         for block in deeper_blocks(f):
             for e in tier3_block(block, f"{f.name}"):
+                R.err(e)
+                n += 1
+            for e in tier3b_block(block, f"{f.name}"):
                 R.err(e)
                 n += 1
     return n

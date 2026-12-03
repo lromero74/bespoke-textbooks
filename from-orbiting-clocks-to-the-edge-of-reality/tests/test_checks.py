@@ -279,6 +279,11 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("180-escape.html"), " (&divide; 1000, since 1 km = 1000 m)", "")
         self.fails("check_units.py", "spends new unit(s) ['km'] with no accounting")
 
+    # ---- units: Tier 3b, flip the divisor
+    def test_unflipped_quotient_divisor(self):
+        self.sb.edit(self.t("190-talking-across-space.html"), ", since dividing by a fraction flips it", "")
+        self.fails("check_units.py", "with no flip shown")
+
     def test_a_checked_number_removed_from_the_text(self):
         self.sb.edit(self.t("100-puzzle-of-light.html"), "(the measured value is 299,792 km/s; &divide; 1000 from the m/s line, since 1 km = 1000 m)", "")
         self.fails("check_numbers.py", "printed result not found")
