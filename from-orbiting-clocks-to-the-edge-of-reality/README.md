@@ -2,7 +2,7 @@
 
 A bespoke relativity textbook, written for one reader.
 
-- Version 14.1.0 (git tag `v14.1.0`); 30 chapters, 243 pages, bibliography of 118 cited sources (primary wherever one exists)
+- Version 14.1.1 (git tag `v14.1.1`); 30 chapters, 243 pages, bibliography of 118 cited sources (primary wherever one exists)
 - 81 photographs, 33 line diagrams (including a drawn spacetime diagram)
 - 38 "Going Deeper" boxes, each with two worked examples in textbook format: story, setup, step-by-step work
 - Glossary and Try-it answer key in the appendices
