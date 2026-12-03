@@ -6,11 +6,12 @@ PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(abspath $(VENV)/bin/python),pyth
 # figstyle.py is the shared type-size helper imported by the generators, not a generator itself.
 FIGS   := $(filter-out %/figstyle.py,$(wildcard $(BOOK)/source/figures-src/*.py))
 
-.PHONY: help setup pdf html figures figures-check check check-pdf test-checks bib seek version release-check clean
+.PHONY: help setup pdf html htmldist figures figures-check check check-pdf test-checks bib seek version release-check clean
 help:
 	@echo "make setup    create .venv and install the pinned Python dependencies (needs pdftotext + pango; see requirements.txt)"
 	@echo "make pdf      build $(BOOK)/From_Orbiting_Clocks_to_the_Edge_of_Reality.pdf (fills the Contents page numbers)"
 	@echo "make html     assemble source/book.html only"
+	@echo "make htmldist  offline HTML edition zip next to the PDF (book.html + vendored fonts + images)"
 	@echo "make figures  regenerate the line-art figures that have a generator script"
 	@echo "make figures-check  regenerate the figures and compare them with the committed ones (pixel tolerance)"
 	@echo "make check    source checks + numbers audit (citations, numbering, images, text hygiene, every worked example)"
@@ -34,6 +35,16 @@ pdf:
 
 html:
 	cd $(BOOK)/source && $(PYTHON) build.py --html
+
+HTMLZIP := $(BOOK)/From_Orbiting_Clocks_to_the_Edge_of_Reality_HTML.zip
+htmldist: html
+	rm -rf $(BOOK)/html-dist
+	mkdir -p $(BOOK)/html-dist
+	cp $(BOOK)/source/book.html $(BOOK)/html-dist/index.html
+	cp -R $(BOOK)/source/fonts $(BOOK)/html-dist/fonts
+	cp -R $(BOOK)/source/images $(BOOK)/html-dist/images
+	cd $(BOOK)/html-dist && zip -qr ../From_Orbiting_Clocks_to_the_Edge_of_Reality_HTML.zip index.html fonts images
+	@unzip -l $(HTMLZIP) | tail -2
 
 figures:
 	@for f in $(FIGS); do echo "== $$f"; $(PYTHON) $$f || exit 1; done

@@ -1,5 +1,7 @@
 # generated
 book.html
+html-dist/
+From_Orbiting_Clocks_to_the_Edge_of_Reality_HTML.zip
 .katex-cache.json
 # KaTeX node runtime: reinstall with `npm install` in source/katex (see build.py)
 node_modules/
