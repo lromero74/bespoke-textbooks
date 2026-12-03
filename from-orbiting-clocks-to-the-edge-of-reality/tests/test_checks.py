@@ -271,15 +271,15 @@ class SourceChecks(CheckTests):
 
     # ---- numbers
     def test_wrong_rounding_of_a_worked_example(self):
-        self.sb.edit(self.t("180-escape.html"), "<b>2.37 km/s</b>", "<b>2.38 km/s</b>")      # the actual slip found in v10
+        self.sb.edit(self.t("180-escape.html"), "2.37\\,\\mathrm{km}/\\mathrm{s}", "2.38\\,\\mathrm{km}/\\mathrm{s}")      # the actual slip found in v10
         self.fails("check_numbers.py", "Moon escape speed (km/s)")
 
     def test_wrong_arithmetic_in_a_worked_example(self):
-        self.sb.edit(self.t("150-general-relativity.html"), "2.07 &times; 10<sup>&minus;43</sup>", "2.70 &times; 10<sup>&minus;43</sup>")
+        self.sb.edit(self.t("150-general-relativity.html"), "2.07 \\times 10^{-43}", "2.70 \\times 10^{-43}")
         self.fails("check_numbers.py", "8piG/c^4")
 
     def test_unit_conversion_mismatch(self):
-        self.sb.edit(self.t("180-escape.html"), "37,800 mph", "33,800 mph")
+        self.sb.edit(self.t("180-escape.html"), "37{,}800", "33{,}800")
         self.fails("check_numbers.py", "mph")
 
     # ---- units: Tier 3, conversion accounting

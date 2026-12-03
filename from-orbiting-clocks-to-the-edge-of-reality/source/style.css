@@ -73,6 +73,12 @@ li { margin: 4pt 0; }
    inline-block variant demonstrably failed to move real orphans. Setup and
    Try-it share their line with content and stay inline-block best-effort. */
 .deeper b.hd-ex { display: block; break-after: avoid; }
+/* Short intro boxes must not split across pages either: a stranded primer
+   title or a box cut mid-sentence reads as a printing error. Same proven
+   pattern as the Deeper headings (block-level keep is honored; inline
+   avoid is not). Titles here always stand alone on their line. */
+.primer, .warn, .analogy { break-inside: avoid; }
+.primer b.t, .analogy b.t { display: block; break-after: avoid; }
 .worked { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
 .quick b.t { color: #6d28d9; }
 .figure { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 12px 0; page-break-inside: avoid; }
