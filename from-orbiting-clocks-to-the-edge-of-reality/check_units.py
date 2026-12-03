@@ -114,7 +114,9 @@ ALLOW = [(re.compile(p), why) for p, why in (
     (r"T = 6\.16 × 10\^\(-8\) ×", "mass-ratio scaling of the 6.16e-8 K result, per box note"),
     (r"= 6\.16 × 10\^\(-8\) × 1\.99", "mass-ratio scaling of the 6.16e-8 K result, per box note"),
     (r"ΔU=GM\(1/R", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX)"),
-    (r"v = √\(2GM/r\)", "symbolic definition, no numbers computed"),
+    (r"v=√\(2GM/r\)", "symbolic definition, no numbers computed (KaTeX: no spaces inside TeX)"),
+    (r"tidal pull = 2GMd/R\^\(3\)", "symbolic definition, no numbers computed"),
+    (r"\(3\.91 × 10\^\(2\)\)\^\(3\)", "distance-ratio cube of two pure ratios, a pure number per the Work line above"),
     (r"Δp ≥ ℏ/\(2Δx\)", "symbolic definition, no numbers computed"),
     (r"≈ 1\.1 × 10", "rounded restatement of the dimensionless result above"),
     (r"= 2 / 8", "count ratio, dimensionless"),
@@ -753,10 +755,10 @@ def main():
 
     # 180-escape
     e1 = 2 * G * 5.97e24 * ureg.kilogram / (6.37e6 * ureg.meter)
-    check_unit("2GM/r Earth", e1, "meter**2/second**2", r"√\((1\.25) × 10\^\(8\) m²/s²\)")
+    check_unit("2GM/r Earth", e1, "meter**2/second**2", r"√\((1\.25) × 10\^\(8\) m\^\(2\)/s\^\(2\)\)")  # KaTeX uniform ^() surface (same digits, same quantity)
     check_unit("v Earth", e1 ** 0.5, "meter/second", r"= (1\.12 × 10\^\(4\)) m/s")
     e2 = 2 * G * 7.34e22 * ureg.kilogram / (1.74e6 * ureg.meter)
-    check_unit("2GM/r Moon", e2, "meter**2/second**2", r"√\((5\.63) × 10\^\(6\) m²/s²\)")
+    check_unit("2GM/r Moon", e2, "meter**2/second**2", r"√\((5\.63) × 10\^\(6\) m\^\(2\)/s\^\(2\)\)")  # KaTeX uniform ^() surface (same digits, same quantity)
     check_unit("v Moon", e2 ** 0.5, "meter/second", r"= (2\.37 × 10\^\(3\)) m/s")
 
     # 185-journey
