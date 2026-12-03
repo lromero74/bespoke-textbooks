@@ -6,6 +6,11 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.1.4] - 2026-12-03  (From Orbiting Clocks to the Edge of Reality; PATCH: evergreen web edition)
+- New: an offline HTML edition of the book ships with every release (pre-rendered KaTeX, vendored fonts, all figures — no scripts, no network needed). `make htmldist` builds it; CI attaches it next to the PDF.
+- Cleanup: Mars flip and Hawking box rewritten as pure math chains (shown steps, no narrated operations); primer/warn/analogy boxes cannot split or strand headings across pages (same keep rules as the Deeper boxes); two Tier-3 fixture wordings re-pinned to TeX source. No numbers, units, results, values or physics changed anywhere.
+- Book now 30 chapters, 253 pages, 6 appendices, 38 boxes, 33 line diagrams, 81 photographs, 118 cited sources.
+
 ## [14.1.3] - 2026-12-03  (From Orbiting Clocks to the Edge of Reality; PATCH: worked math reads as pure chains)
 - Every Going Deeper box now shows its work the way school taught it: Setup is a one-given-per-line list, conversion identities and sub-evaluations live in Setup, and Work is a pure a = b = c chain where each flip, reciprocal and division is its own shown step instead of narrated prose ("flipping…", "since 1 km = …" clauses are gone). No numbers, units, results, values or physics changed anywhere.
 - Tier-3b now accepts a shown flipped-multiplication step as well as flip/reciprocal wording; the unexplained-unit meta-test covers both Setup identity copies (Earth and Moon twins); primer/warn/analogy boxes cannot split or strand headings across pages, with a PDF orphan detector failing the build if one ever does.
