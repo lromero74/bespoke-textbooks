@@ -16,6 +16,7 @@ or a page is filled in here; nothing is renumbered by hand:
 
     {{N}}            this chapter's number           {{S}}  next section number "N.k"
     {{F}}            next figure number "N.k"        {{A}}  this appendix's letter
+    {{F:k}}          k-th figure of THIS chapter, as a link; write "Figure {{F:k}}"
     {{ref:slug}}     chapter number of text/NNN-slug.html, as a link
     {{cite:key,...}} numbered citation(s) [n]; numbers follow first appearance in the book
     {{BIBLIOGRAPHY}} the cited sources, formatted from bib/lock.json only
@@ -83,6 +84,12 @@ def resolve_part(path, text, numbers, letters):
         count = iter(range(1, text.count("{{F}}") + 1))
         text = re.sub(r"<b>Figure \{\{F\}\}:</b>",
                       lambda m: (lambda lab: f'<b id="{fig_id(lab)}">Figure {lab}:</b>')(f"{n}.{next(count)}"), text)
+
+        def figref(m):
+            k = int(m.group(1))
+            return f'<a class="xref" href="#{fig_id(f"{n}.{k}")}">{n}.{k}</a>'
+
+        text = re.sub(r"\{\{F:(\d+)\}\}", figref, text)
         count = iter(range(1, text.count("{{S}}") + 1))
         text = re.sub(r"\{\{S\}\}", lambda m: f"{n}.{next(count)}", text)
     elif kind == "appendix":

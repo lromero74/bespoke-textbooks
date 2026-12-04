@@ -158,6 +158,10 @@ def check_images(full):
         with Image.open(p) as im:
             if im.width < 600:
                 R.err(f"photo {p.name} is only {im.width}px wide")
+    ids = set(re.findall(r'<b id="(fig-[\d-]+)">', full))
+    for m in re.finditer(r'href="#(fig-[\d-]+)"', full):
+        if m.group(1) not in ids:
+            R.err(f"figure link #{m.group(1)} goes nowhere (no such figure: the click would not reach an image)")
     if shutil.which("tesseract"):
         for p in sorted((SRC / "images" / "figures").glob("*.png")):
             tsv = subprocess.run(["tesseract", str(p), "-", "--psm", "11", "tsv"], capture_output=True, text=True).stdout
@@ -173,6 +177,23 @@ def check_images(full):
                 R.err(f"figure {p.name}: lettering is too small to print legibly (median text height {statistics.median(hs):.2f}% of the image width, needs >= {MIN_TEXT_WIDTH_PCT}%)")
     else:
         R.warn("tesseract not installed: skipped the check for chapter numbers drawn into figures")
+
+
+def check_figure_refs(files, numbers, raw):
+    """Every figure must be referenced from its own chapter's prose ({{F:k}}),
+    so each figure is associated with the chapter that carries it."""
+    for f in files:
+        if build.kind_of(f) != "chapter":
+            continue
+        n, src = numbers[build.slug_of(f)], raw[f]
+        defined = src.count("<b>Figure {{F}}:</b>")
+        refs = sorted({int(k) for k in re.findall(r"\{\{F:(\d+)\}\}", src)})
+        for k in refs:
+            if not 1 <= k <= defined:
+                R.err(f"chapter {n} ({f.name}): refers to Figure {n}.{k}, which does not exist (it has {defined} figures)")
+        for k in range(1, defined + 1):
+            if k not in refs:
+                R.err(f"chapter {n} ({f.name}): Figure {n}.{k} has no in-chapter reference (cite it in the prose with {{{{F:{k}}}}})")
 
 
 # ----------------------------------------------------------------------------------------- index
@@ -436,6 +457,7 @@ def main():
     raw = {f: f.read_text(encoding="utf8") for f in files}
     full = check_structure(files, numbers, letters, raw)
     check_images(full)
+    check_figure_refs(files, numbers, raw)
     check_citations(files, numbers, letters, raw)
     check_text(full, raw)
     check_deeper_layout(raw)

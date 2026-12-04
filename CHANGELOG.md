@@ -6,6 +6,11 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.2.1] - 2026-12-04  (From Orbiting Clocks to the Edge of Reality; PATCH: every figure cited in-text)
+- Removed the Chapter 1 interferometer schematic (`figures/interferometer.png` + generator) at the author's request: the Blender reconstruction `photos/mm-apparatus.jpg` now carries that figure alone.
+- New: every figure is now cited from its own chapter's prose (`Figure {{F:k}}` renders as a linked "Figure N.k"). The build fails on any figure without an in-chapter callout, any out-of-range reference, and any figure link that lands nowhere — in the HTML and in the PDF. 113 callouts added across all 30 chapters, each woven into its sentence rather than restating its caption.
+- Book now 30 chapters, 253 pages, 6 appendices, 38 boxes, 32 line diagrams, 82 photographs, 118 cited sources.
+
 ## [14.2.0] - 2026-12-04  (From Orbiting Clocks to the Edge of Reality; MINOR: Michelson-Morley apparatus reconstruction)
 - New: a reconstructed 1887 Michelson-Morley apparatus joins Figure 1.1's schematic in Chapter 1 (`photos/mm-apparatus.jpg`) — sandstone slab on a mercury float, lamp, half-silvered plate, folding mirror pairs, telescope, with the beam path drawn working. Blender Cycles render from the committed script `source/images/photos-src/mm-apparatus.py`; dimensions and diagonal layout from the 1887 paper, cross-checked against the 1887 apparatus photograph; one fold stage drawn per arm (caption says so). No numbers, units, results, values or physics changed anywhere.
 - Book now 30 chapters, 253 pages, 6 appendices, 38 boxes, 33 line diagrams, 82 photographs, 118 cited sources.

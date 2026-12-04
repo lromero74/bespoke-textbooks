@@ -69,9 +69,9 @@ All six were made with the session's image-generation tool (the "Nano Banana" im
 - `photos/primordial-plasma.jpg`: "Wide abstract photograph of glowing primordial plasma, seething orange and gold incandescent clouds with brighter white-hot knots and dark red cooler filaments, no distinct objects or stars, all-over texture of the hot early universe, photorealistic, no people, no text, no watermark"
 - `photos/shattering-glass.jpg`: "High-speed photograph of a drinking glass shattering mid-air, frozen shards and droplets suspended in a dark studio, single large crack propagating across the largest fragment, dramatic side lighting on black background, photorealistic, no people, no text, no watermark"
 
-## Line-art figures (figures/, 33 images)
+## Line-art figures (figures/, 32 images)
 
-**All 33 figures are reproducible.** Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the
+**All 32 figures are reproducible.** Each has a generator in `../figures-src/<name>.py` (matplotlib, pinned in the
 root `requirements.txt`, bundled DejaVu Sans), and the shared type sizes live in one helper,
 `../figures-src/figstyle.py`. `make figures` regenerates them and `make figures-check` verifies the committed
 PNGs against a fresh run (pixel tolerance, since antialiasing differs by platform). Numbers in the quantitative
@@ -90,7 +90,9 @@ figures are computed in the script from the same formulas the text uses (`check_
 - Replaced after 13.4.1: the AI-generated `interferometer.jpg` showed a physically incoherent light path
   (arms not at right angles, no recombination), so `interferometer.png` (Chapter 1) draws the Michelson
   interferometer correctly instead: source, 45-degree beam splitter, two equal perpendicular arms with end
-  mirrors, recombined output to a fringe detector. The `tower.jpg` photo showed light shining DOWN the shaft
+  mirrors, recombined output to a fringe detector. (`interferometer.png` itself was removed after 14.2.0:
+  the Blender reconstruction `photos/mm-apparatus.jpg` now carries the Chapter 1 figure, and the author
+  did not want the schematic.) The `tower.jpg` photo showed light shining DOWN the shaft
   while Pound and Rebka's gamma rays climb UP, so `pound-rebka.png` (Chapter 7) draws the tower cross-section
   correctly instead: source in the basement, detector at the top, upward arrow, 22.5 m bracket.
 - Added with the eight new chapters (14.0.0): `resolution.png` (diffraction limit vs aperture, computed),

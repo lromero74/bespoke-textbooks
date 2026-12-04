@@ -89,6 +89,18 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("110-light.html"), "<p>", "<p>As Figure 99.9 shows, ", 1)
         self.fails("check_book.py", "Figure 99.9, which does not exist")
 
+    def test_figure_reference_out_of_range(self):
+        self.sb.edit(self.t("110-light.html"), "(Figure {{F:1}})", "(Figure {{F:9}})")
+        self.fails("check_book.py", "refers to Figure 2.9, which does not exist")
+
+    def test_figure_without_in_chapter_reference(self):
+        self.sb.edit(self.t("110-light.html"), "(Figure {{F:1}})", "")
+        self.fails("check_book.py", "Figure 2.1 has no in-chapter reference")
+
+    def test_figure_link_to_nowhere(self):
+        self.sb.edit(self.t("110-light.html"), "<p>", '<p>See <a class="xref" href="#fig-2-99">2.99</a>. ', 1)
+        self.fails("check_book.py", "goes nowhere")
+
     def test_chapter_missing_its_going_deeper_box(self):
         import re as _re
         p = self.sb.text / "130-moving-clocks.html"
