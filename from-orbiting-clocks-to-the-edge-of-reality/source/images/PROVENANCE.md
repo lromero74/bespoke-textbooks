@@ -4,7 +4,7 @@ Everything in this folder is committed as a **source asset**; the build never re
 That is what lets anyone who clones the repo rebuild the same book. This file says honestly
 where each kind of image came from and what can and cannot be regenerated.
 
-## Photographs (photos/, 81 images)
+## Photographs (photos/, 82 images)
 
 All photographs in the book are AI-generated illustrations (the book says so to readers).
 They cannot be regenerated: image generation is not deterministic, and for 75 of the 76 the
@@ -32,6 +32,30 @@ No other edits. No text, people, or watermarks in the image.
 
 Suggested credit line: "Chapter art: AI-generated illustration."
 ```
+
+
+### photos/mm-apparatus.jpg (Chapter 1, version 14.2.0)
+
+NOT a diffusion-model image. Blender 5.3.0 Cycles render (1400x1000, 128
+samples, Khronos PBR Neutral) from the committed deterministic build script
+`photos-src/mm-apparatus.py` (one idempotent script; rerun with
+`blender -b --factory-startup --python-exit-code 1 -P photos-src/mm-apparatus.py -- --final`;
+writes to /tmp/mm/, convert to JPEG). `photos-src/mm-apparatus-HANDOFF.md`
+records the experiment history. Dimensions from the 1887 paper (1.5 m square
+x 0.3 m Berea sandstone slab; annular wooden float; cast-iron mercury trough;
+brick pier); layout follows the paper's text ("light reaching diagonally from
+mirror to mirror", four mirrors dd ee at corners, plane-parallel glass at
+center, argand burner) cross-checked against the 1887 apparatus photograph.
+Deliberate simplifications, all stated in the caption: one fold stage drawn
+per arm (the real 11 m path came from repeated folds); beam paths glow so the
+working can be seen (no such glow existed); unidentified off-slab box in the
+photo omitted. Blind-reviewed against the photo before shipping (placement
+7/10, construction 4/10; kept geometry is paper-corroborated, finishes are
+clean studio renders, not period materials).
+
+Post-processing: PNG converted to JPEG quality 90 with PIL, no other edits.
+
+Suggested credit line: "Reconstruction rendered in Blender from the 1887 paper."
 
 
 ### Version 13.0.0 hero photographs (AI-generated; recorded by the Muse seat, 2026-11-30)

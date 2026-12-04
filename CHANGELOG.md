@@ -6,6 +6,10 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.2.0] - 2026-12-04  (From Orbiting Clocks to the Edge of Reality; MINOR: Michelson-Morley apparatus reconstruction)
+- New: a reconstructed 1887 Michelson-Morley apparatus joins Figure 1.1's schematic in Chapter 1 (`photos/mm-apparatus.jpg`) — sandstone slab on a mercury float, lamp, half-silvered plate, folding mirror pairs, telescope, with the beam path drawn working. Blender Cycles render from the committed script `source/images/photos-src/mm-apparatus.py`; dimensions and diagonal layout from the 1887 paper, cross-checked against the 1887 apparatus photograph; one fold stage drawn per arm (caption says so). No numbers, units, results, values or physics changed anywhere.
+- Book now 30 chapters, 253 pages, 6 appendices, 38 boxes, 33 line diagrams, 82 photographs, 118 cited sources.
+
 ## [14.1.4] - 2026-12-03  (From Orbiting Clocks to the Edge of Reality; PATCH: evergreen web edition)
 - New: an offline HTML edition of the book ships with every release (pre-rendered KaTeX, vendored fonts, all figures — no scripts, no network needed). `make htmldist` builds it; CI attaches it next to the PDF.
 - Cleanup: Mars flip and Hawking box rewritten as pure math chains (shown steps, no narrated operations); primer/warn/analogy boxes cannot split or strand headings across pages (same keep rules as the Deeper boxes); two Tier-3 fixture wordings re-pinned to TeX source. No numbers, units, results, values or physics changed anywhere.
