@@ -6,6 +6,10 @@ printed in the book. Not every change is a major one: see the bump policy in eac
 ## [Unreleased]
 - Still uncited: the 1912 Leavitt period-luminosity claim in Chapter 13 (no verifiable record yet; see 13.1.1).
 
+## [14.2.2] - 2026-12-04  (From Orbiting Clocks to the Edge of Reality; PATCH: figure callouts out of captions)
+- Fixed: 31 of the new in-text figure callouts had landed inside their own figures' captions (quoting e.g. Figure 8.2 to itself). All moved into genuine chapter prose, each rewritten to its own words rather than the caption's. The build now fails on any `{{F:k}}` inside a caption, with an injection test proving it bites.
+- Book now 30 chapters, 253 pages, 6 appendices, 38 boxes, 32 line diagrams, 82 photographs, 118 cited sources.
+
 ## [14.2.1] - 2026-12-04  (From Orbiting Clocks to the Edge of Reality; PATCH: every figure cited in-text)
 - Removed the Chapter 1 interferometer schematic (`figures/interferometer.png` + generator) at the author's request: the Blender reconstruction `photos/mm-apparatus.jpg` now carries that figure alone.
 - New: every figure is now cited from its own chapter's prose (`Figure {{F:k}}` renders as a linked "Figure N.k"). The build fails on any figure without an in-chapter callout, any out-of-range reference, and any figure link that lands nowhere — in the HTML and in the PDF. 113 callouts added across all 30 chapters, each woven into its sentence rather than restating its caption.

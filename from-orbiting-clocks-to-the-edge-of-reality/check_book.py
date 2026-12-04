@@ -194,6 +194,9 @@ def check_figure_refs(files, numbers, raw):
         for k in range(1, defined + 1):
             if k not in refs:
                 R.err(f"chapter {n} ({f.name}): Figure {n}.{k} has no in-chapter reference (cite it in the prose with {{{{F:{k}}}}})")
+        for m in re.finditer(r'<div class="cap">(.*?)</div>', src, flags=re.S):
+            for r in re.finditer(r"\{\{F:(\d+)\}\}", m.group(1)):
+                R.err(f"chapter {n} ({f.name}): Figure {{{{F:{r.group(1)}}}}} sits inside a figure caption, quoting Figure {n}.{r.group(1)} to itself (move it into the prose)")
 
 
 # ----------------------------------------------------------------------------------------- index

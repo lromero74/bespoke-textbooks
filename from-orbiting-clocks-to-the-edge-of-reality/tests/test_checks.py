@@ -101,6 +101,13 @@ class SourceChecks(CheckTests):
         self.sb.edit(self.t("110-light.html"), "<p>", '<p>See <a class="xref" href="#fig-2-99">2.99</a>. ', 1)
         self.fails("check_book.py", "goes nowhere")
 
+    def test_figure_reference_inside_its_own_caption(self):
+        self.sb.edit(self.t("110-light.html"), "is a measurement of light (Figure {{F:1}}).",
+                     "is a measurement of light.", 1)
+        self.sb.edit(self.t("110-light.html"), "lighting dust in the air.",
+                     "lighting dust in the air (Figure {{F:1}}).", 1)
+        self.fails("check_book.py", "quoting Figure 2.1 to itself")
+
     def test_chapter_missing_its_going_deeper_box(self):
         import re as _re
         p = self.sb.text / "130-moving-clocks.html"
